@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · 标准式博弈与纳什均衡 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 02</p>
+<h1>标准式博弈与纳什均衡</h1>
+<p class="lede">这是整门课的心脏。学完这章，你就掌握了博弈论 70% 的日常用法。
+剩下的章节都只是把它搬到不同的信息结构里。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">策略式（标准式）表示法</a></li>
+    <li><a href="#s2">占优策略：不需要猜对手的那部分</a></li>
+    <li><a href="#s3">囚徒困境：博弈论最有名的两行表格</a></li>
+    <li><a href="#s4">最佳响应与纳什均衡的定义</a></li>
+    <li><a href="#s5">下划线法：手算均衡的三步流程</a></li>
+    <li><a href="#s6">四个经典博弈：多重均衡怎么办</a></li>
+    <li><a href="#s7">迭代剔除与可理性化</a></li>
+    <li><a href="#s8">均衡的困境：效率、多重性与聚点</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">2.1 策略式（标准式）表示法</h2>
+<p>同时行动的博弈，最自然的写法就是一张表：行是一个人的策略，列是另一个人的策略，
+格子里写两个人的支付。这叫<strong>策略式</strong>或<strong>标准式（normal form / strategic form）</strong>。</p>
+
+<div class="formula">
+  G = ⟨ N, (S<sub>i</sub>)<sub>i∈N</sub>, (u<sub>i</sub>)<sub>i∈N</sub> ⟩
+  　其中 u<sub>i</sub> : S<sub>1</sub> × … × S<sub>n</sub> → ℝ
+</div>
+<p>翻译成人话：<strong>一堆人 N，每人一堆可选策略 S<sub>i</sub>，一个把"所有人选了什么"映射到"每个人拿多少"的支付函数 u<sub>i</sub></strong>。
+这就是全部。Osborne &amp; Rubinstein 的教材正是从这三元组开始展开的<sup class="cite"><a href="refs.html#r11">[11]</a></sup>。</p>
+
+<div class="note tip">
+  <span class="note-title">读表的约定（务必记住）</span>
+  每个格子写成 <code>行参与者的支付, 列参与者的支付</code>。第一个数永远给行，第二个数永远给列。
+  这是全世界的统一约定，没有任何例外。
+</div>
+
+<h2 id="s2">2.2 占优策略：不需要猜对手的那部分</h2>
+<p>如果你有个策略，<strong>不管对手干什么，它都比你其他所有策略好</strong>——那你就不需要分析对手了。
+这是博弈论里最爽的情况，可惜很少见。</p>
+
+<h3>严格占优（Strictly Dominant Strategy）</h3>
+<div class="formula">
+  s<sub>i</sub>* 严格占优于 s<sub>i</sub>′　⟺　对所有 s<sub>−i</sub> ∈ S<sub>−i</sub>：
+  u<sub>i</sub>(s<sub>i</sub>*, s<sub>−i</sub>) &gt; u<sub>i</sub>(s<sub>i</sub>′, s<sub>−i</sub>)
+</div>
+<p>注意严格不等号。<strong>弱占优</strong>用 ≥ 且至少一处严格 &gt;。
+这个区别很要命：剔除严格劣策略不会删掉任何纳什均衡，而剔除弱劣策略时顺序会影响结果（详见 2.7）。</p>
+
+<div class="note math">
+  <span class="note-title">为什么"严格"这么重要</span>
+  如果存在严格占优策略（它必然唯一），那<strong>所有理性人都会选它，而且大家都知道大家会选它</strong>——
+  不需要任何关于对手的信念。这就是为什么它是博弈论里最稳健的预测。
+  弱占优做不到这点：因为"等于"的时候你无所谓，别人就猜不透你。
+</div>
+
+<h2 id="s3">2.3 囚徒困境：博弈论最有名的两行表格</h2>
+<p>两个嫌疑人被分开审讯。都沉默（合作）各判 1 年；一人招供（背叛）则招供者释放、另一人判 10 年；
+都招供各判 5 年。把刑期换成"效用"（越少越好 → 取负号），得到下面这张表。
+为了好算，我用标准参数 <strong>T=5（背叛的诱惑）, R=3（合作报酬）, P=1（互相惩罚）, S=0（当傻瓜）</strong>。</p>
+
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>乙：沉默（合作 C）</th><th>乙：招供（背叛 D）</th></tr></thead>
+  <tbody>
+    <tr><th>甲：沉默（合作 C）</th><td>3, 3</td><td class="brc">0, 5</td></tr>
+    <tr><th>甲：招供（背叛 D）</th><td class="br">5, 0</td><td class="br brc">1, 1</td></tr>
+  </tbody>
+</table>
+<p class="matrix-cap">囚徒困境。左下三角＝甲的最佳响应；右下三角（红）＝乙的最佳响应；两角俱全＝纳什均衡。</p>
+</div>
+
+<p>逐格检查一下甲的想法：</p>
+<ul>
+  <li>如果乙沉默：甲招供得 5，沉默得 3 → <strong>招供</strong></li>
+  <li>如果乙招供：甲招供得 1，沉默得 0 → <strong>招供</strong></li>
+</ul>
+<p>甲<strong>无论乙怎么做，招供都更好</strong>——招供是严格占优策略。乙面对完全对称的局面，结论一样。
+于是均衡是 <strong>(招供, 招供)，各得 1</strong>。</p>
+
+<div class="note warn">
+  <span class="note-title">困境在哪里</span>
+  (沉默, 沉默) 给每个人 3，比均衡的 1 好得多，而两个人都心知肚明。
+  但任何一方单方面改成沉默，就会从 1 掉到 0——<strong>所以没人会先动</strong>。
+  这就是"困境"：<em>个体理性的汇总结果是集体非理性的</em>。
+</div>
+
+<h3>这件事有多普遍</h3>
+<p>囚徒困境不是个数学玩具，它是大量现实问题的骨架：</p>
+<table class="plain">
+  <tr><th>场景</th><th>"合作"</th><th>"背叛"</th></tr>
+  <tr><td>价格战</td><td>维持高价</td><td>偷偷降价抢份额</td></tr>
+  <tr><td>军备竞赛</td><td>裁军</td><td>扩军</td></tr>
+  <tr><td>气候减排</td><td>减排</td><td>搭便车</td></tr>
+  <tr><td>广告投放</td><td>都少投</td><td>砸钱抢曝光</td></tr>
+  <tr><td>团队项目</td><td>认真干</td><td>摸鱼搭便车</td></tr>
+  <tr><td>公地放牧</td><td>节制</td><td>多放一头</td></tr>
+</table>
+<p>认出"这是个囚徒困境"，你就知道：靠道德呼吁没用，<strong>要改支付结构或改变博弈的次数</strong>——
+后者正是第五章重复博弈要解决的问题。</p>
+
+<h2 id="s4">2.4 最佳响应与纳什均衡</h2>
+<p>占优太奢侈了。大多数时候，你的最优选择<strong>取决于对手做什么</strong>。这时候要用"最佳响应"。</p>
+
+<h3>最佳响应（Best Response, BR）</h3>
+<div class="formula">
+  BR<sub>i</sub>(s<sub>−i</sub>) = arg max<sub>s<sub>i</sub>∈S<sub>i</sub></sub> u<sub>i</sub>(s<sub>i</sub>, s<sub>−i</sub>)
+</div>
+<p>读作："给定别人选 s<sub>−i</sub>，能让 i 拿到最高的那些策略"。
+可能不止一个（支付相等时），所以 BR 是个<strong>集合</strong>。</p>
+
+<h3>纳什均衡（Nash Equilibrium）</h3>
+<div class="formula">
+  s* = (s<sub>1</sub>*, …, s<sub>n</sub>*) 是纳什均衡 ⟺
+  对所有 i、所有 s<sub>i</sub> ∈ S<sub>i</sub>：
+  u<sub>i</sub>(s<sub>i</sub>*, s<sub>−i</sub>*) ≥ u<sub>i</sub>(s<sub>i</sub>, s<sub>−i</sub>*)
+</div>
+<p>用大白话说：<strong>没有人能通过单方面改变自己的策略变得更好</strong>。
+这就是 Nash (1950, 1951) 的定义<sup class="cite"><a href="refs.html#r2">[2]</a></sup><sup class="cite"><a href="refs.html#r3">[3]</a></sup>，
+整个现代经济学最常被引用的一个不等式。</p>
+
+<div class="note tip">
+  <span class="note-title">纳什均衡在说什么，不在说什么</span>
+  <strong>它在说</strong>：这是一个"稳定点"——到了这里，没有人有理由主动离开。<br>
+  <strong>它没说</strong>：结果好不好（囚徒困境的均衡很差）；结果唯一（常常有好几个）；
+  参与者是怎么到这儿的（博弈论不描述动态过程，那是第八章的事）。
+  这三个"没说"，分别催生了效率分析、均衡精炼和学习理论。
+</div>
+
+<h2 id="s5">2.5 下划线法：手算纯策略均衡的三步流程</h2>
+<p>对 2×2 的表格，有个傻瓜式流程，叫<strong>下划线法</strong>。任何教材讲完定义都会立刻教你这个。
+（在实验馆的 <a href="labs.html#lab-solver">2×2 求解器</a> 里，你可以改数字实时看它工作。）</p>
+
+<ol>
+  <li><strong>固定列，跨行比较。</strong>对每一列，在行参与者的最大支付下面画线。</li>
+  <li><strong>固定行，跨列比较。</strong>对每一行，在列参与者的最大支付下面画线。</li>
+  <li><strong>找双线格。</strong>两个数下面都有线的格子，就是纯策略纳什均衡。</li>
+</ol>
+
+<p>拿囚徒困境验证：第 1 列（乙沉默），甲的最大值是 5（招供）→ 画线；
+第 2 列（乙招供），甲的最大值是 1（招供）→ 画线。
+第 1 行（甲沉默），乙的最大值是 5（招供）→ 画线；第 2 行（甲招供），乙的最大值 1（招供）→ 画线。
+只有 (招供, 招供) 双线。✓</p>
+
+<h2 id="s6">2.6 四个经典博弈：多重均衡怎么办</h2>
+<p>博弈论真正难缠的地方不是"没均衡"，而是<strong>有好几个均衡</strong>——
+理论说不清会走到哪个。下面四个博弈，你必须认识一辈子。</p>
+
+<h3>① 性别之战（Battle of the Sexes）— 协调 + 冲突</h3>
+<p>两个人想一起过周末，一个想看歌剧，一个想看球赛。<strong>最重要的是在一起，其次才是看什么。</strong></p>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>乙：歌剧</th><th>乙：球赛</th></tr></thead>
+  <tbody>
+    <tr><th>甲：歌剧</th><td class="br brc">3, 2</td><td>0, 0</td></tr>
+    <tr><th>甲：球赛</th><td>0, 0</td><td class="br brc">2, 3</td></tr>
+  </tbody>
+</table>
+<p class="matrix-cap">两个纯策略均衡：(歌剧,歌剧) 和 (球赛,球赛)。甲偏好前者，乙偏好后者。</p>
+</div>
+<p>这里没有占优策略——你的最优完全取决于对方。两个均衡都是帕累托有效的，
+但<strong>分配不同</strong>：谁让步谁吃亏。这解释了现实里大量的"僵持"。</p>
+
+<h3>② 猎鹿博弈（Stag Hunt）— 信任与风险</h3>
+<p>出自卢梭：两个人可以合伙抓鹿（大收益，但需要对方也出力），也可以各自抓兔子（小收益，稳赚）。</p>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>乙：猎鹿</th><th>乙：抓兔</th></tr></thead>
+  <tbody>
+    <tr><th>甲：猎鹿</th><td class="br brc">4, 4</td><td>0, 3</td></tr>
+    <tr><th>甲：抓兔</th><td>3, 0</td><td class="br brc">3, 3</td></tr>
+  </tbody>
+</table>
+<p class="matrix-cap">两个均衡：(猎鹿,猎鹿) 支付占优，(抓兔,抓兔) 风险占优。</p>
+</div>
+<p>关键洞察：<strong>(猎鹿,猎鹿) 更好，但更危险</strong>——只要对方动摇，你就从 4 掉到 0（损失 4）；
+而选抓兔，对方动摇你也只从 3 掉到 3（损失 0）。所以抓兔叫<strong>风险占优（risk dominant）</strong>，
+猎鹿叫<strong>支付占优（payoff dominant）</strong>。这个区分由 Harsanyi &amp; Selten (1988) 的均衡选择理论系统化<sup class="cite"><a href="refs.html#r108">[108]</a></sup>。</p>
+<p>上面"损失 4 vs 损失 0"只是直觉。正式的<strong>风险占优</strong>判据是比较<em>偏离损失之积</em>：
+在 (猎鹿,猎鹿)，每人单方面改抓兔的损失是 4−3＝1，乘积 1×1＝1；在 (抓兔,抓兔)，每人改猎鹿的损失是 3−0＝3，乘积 3×3＝9。
+乘积更大的 (抓兔,抓兔) 风险占优——等价地说，只要你认为对方猎鹿的概率低于 3/4，抓兔就是你的最佳响应。</p>
+
+<h3>③ 斗鸡博弈（Chicken / Hawk-Dove）— 谁先怂</h3>
+<p>两辆车对撞，谁先转向谁是胆小鬼；都不转则同归于尽。</p>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>乙：直行</th><th>乙：转向</th></tr></thead>
+  <tbody>
+    <tr><th>甲：直行</th><td>−6, −6</td><td class="br brc">2, 0</td></tr>
+    <tr><th>甲：转向</th><td class="br brc">0, 2</td><td>1, 1</td></tr>
+  </tbody>
+</table>
+<p class="matrix-cap">两个纯策略均衡：(甲直行,乙转向) 和 (甲转向,乙直行)。</p>
+</div>
+<p>这里<strong>双方都想要对方让步</strong>——冲突最强。古巴导弹危机、价格战中的"比谁现金多"、
+以及生物学的鹰鸽博弈（第八章），都是这同一个结构。</p>
+
+<h3>④ 猜硬币（Matching Pennies）— 没有纯策略均衡</h3>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>乙：正面</th><th>乙：反面</th></tr></thead>
+  <tbody>
+    <tr><th>甲：正面</th><td class="br">1, −1</td><td class="brc">−1, 1</td></tr>
+    <tr><th>甲：反面</th><td class="brc">−1, 1</td><td class="br">1, −1</td></tr>
+  </tbody>
+</table>
+<p class="matrix-cap">四个格子，没有一个"双线"——<strong>不存在纯策略纳什均衡</strong>。</p>
+</div>
+<p>直觉：如果甲出正面，乙就出反面；乙出反面，甲就想改出反面；甲出反面，乙就想改出正面……
+永远在转圈。唯一的出路是<strong>随机化</strong>——这就是第四章的主题。</p>
+
+<div class="note tip">
+  <span class="note-title">去玩一下</span>
+  <a href="labs.html#lab-penny">实验 8 · 猜硬币</a> 里的机器会统计你的历史频率并做最佳响应。
+  只要你稍微有点规律，它就能系统性地赢你。被榨几次之后，"必须随机"这件事就刻进骨头里了。
+</div>
+
+<h2 id="s7">2.7 迭代剔除与可理性化</h2>
+<h3>迭代剔除严格劣策略（IESDS）</h3>
+<p>思路：先把严格劣策略删掉，然后<strong>假装大家都知道没人会用被删掉的策略</strong>，
+在这个更小的博弈里再删一轮，循环到删不动为止。</p>
+<p><strong>关键定理</strong>：IESDS <strong>不会删掉任何纳什均衡</strong>，而且如果它最后只剩一个策略组合，
+那<em>这个组合就是唯一的纳什均衡</em>。这是它比"弱占优剔除"可靠得多的原因。</p>
+
+<div class="note warn">
+  <span class="note-title">弱占优剔除是有顺序依赖的</span>
+  用 ≥ 剔除时，先删 A 还是先删 B 会导致不同的最终结果，甚至可能删掉纳什均衡。
+  所以 IESDS 里的 S 是 <strong>Strictly</strong>。这个 S 不是装饰。
+</div>
+
+<h3>可理性化（Rationalizability）</h3>
+<p>与 IESDS 密切相关的概念：一个策略是<strong>可理性化的</strong>，
+如果存在某个关于对手的信念（概率分布），使得它是最佳响应——
+并且这个信念本身只给对手的可理性化策略赋正概率，如此递归。</p>
+<p>这是 Bernheim (1984)<sup class="cite"><a href="refs.html#r44">[44]</a></sup> 与
+Pearce (1984)<sup class="cite"><a href="refs.html#r45">[45]</a></sup> 各自独立提出的，
+是"共同知识 + 理性"单独能推出的最强预测。
+<strong>两人博弈中</strong>，可理性化策略恰好等于 IESDS 的幸存者（剔除时允许被混合策略严格占优）；
+三人及以上时，由于原始定义要求对不同对手的信念相互独立，可理性化集合可能更小。</p>
+<p><strong>包含关系</strong>：IESDS 幸存策略 ⊇ 可理性化策略 ⊇ 纳什均衡策略。
+也就是说，<strong>纳什均衡是最强的要求，IESDS 最弱</strong>（剩下的策略最多），可理性化介于两者之间。</p>
+
+<h2 id="s8">2.8 均衡的困境：效率、多重性与聚点</h2>
+<h3>困境一：均衡不等于好结果</h3>
+<p>均衡是"没人想改"，不是"大家最满意"。判断好坏要用<strong>帕累托效率</strong>：
+找不到任何其他结果能让某个人变好而不损害别人。</p>
+<ul>
+  <li>囚徒困境的均衡 (D,D)：<strong>帕累托无效</strong>（(C,C) 让双方都更好）</li>
+  <li>猎鹿的 (猎鹿,猎鹿)：<strong>帕累托有效</strong>且是均衡——但还是可能走不到那儿</li>
+  <li>性别之战的两个均衡：<strong>都有效</strong>，只是分配不同</li>
+</ul>
+
+<h3>困境二：多重均衡怎么选</h3>
+<p>理论给出了好几个均衡，但没说去哪个。三个补救方向：</p>
+<ol>
+  <li><strong>精炼（Refinement）</strong>：加额外的合理性要求砍掉一些。（第三、四章）</li>
+  <li><strong>聚点（Focal Point）</strong>：Schelling 指出，某些均衡因为<strong>显著性</strong>而被选中——
+    比如"中午在纽约中央车站见面"，大家会想到大钟下面<sup class="cite"><a href="refs.html#r7">[7]</a></sup>。
+    这是文化、惯例、历史在起作用，博弈论本身给不出答案。</li>
+  <li><strong>学习与演化</strong>：不看"应该"去哪，看真实的人"会"走到哪。（第八章）</li>
+</ol>
+
+<h3>困境三：均衡未必唯一，也可能不存在（纯策略下）</h3>
+<p>猜硬币就是反例。Nash 的伟大之处在于：他证明了<strong>只要允许混合策略（随机化），
+有限博弈的均衡必然存在</strong>。这是第四章的核心定理。</p>
+
+<div class="note math">
+  <span class="note-title">本章的收束</span>
+  记住三个判断标准，你就能处理绝大多数静态博弈：<br>
+  ① 有没有占优策略 → 用它；<br>
+  ② 没有 → 找最佳响应的交点（下划线法）；<br>
+  ③ 找不到交点 → 一定存在混合策略均衡（第四章）。
+</div>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-solver">
+    <span class="num">LAB 02</span><h3>2×2 博弈求解器</h3>
+    <p>改任意数字，实时看纯策略均衡、混合策略均衡和最佳响应图的交点。五个经典博弈预设一键切换。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-pd">
+    <span class="num">LAB 01</span><h3>迭代囚徒困境</h3>
+    <p>一次性博弈里背叛是理性的。玩几轮，看看"理性"把你带到哪里。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[2]</span>Nash, J. (1950). "Equilibrium Points in N-Person Games." <em>PNAS</em> 36(1), 48–49.</li>
+  <li><span class="refnum">[3]</span>Nash, J. (1951). "Non-Cooperative Games." <em>Annals of Mathematics</em> 54(2), 286–295. — 存在性定理（Brouwer 不动点证明；1950 年 PNAS 版用的是 Kakutani 不动点）。</li>
+  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 2 章策略式博弈，最简洁的标准参考。</li>
+  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 1 章策略式与纳什均衡，第 2 章 IESDS 与可理性化。</li>
+  <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press. — 第 3 章占优、可理性化与均衡。</li>
+  <li><span class="refnum">[17]</span>Gibbons, R. (1992). <em>Game Theory for Applied Economists</em>. Princeton University Press. — 第 1 章，应用导向的最短路径。</li>
+  <li><span class="refnum">[19]</span>Dixit, A., Skeath, S. &amp; Reiley, D. (2015). <em>Games of Strategy</em> (4th ed.). W.W. Norton.（第一作者普林斯顿大学）</li>
+  <li><span class="refnum">[108]</span>Harsanyi, J.C. &amp; Selten, R. (1988). <em>A General Theory of Equilibrium Selection in Games</em>. MIT Press. — 风险占优与支付占优。</li>
+  <li><span class="refnum">[44]</span>Bernheim, B.D. (1984). "Rationalizable Strategic Behavior." <em>Econometrica</em> 52(4), 1007–1028.</li>
+  <li><span class="refnum">[45]</span>Pearce, D.G. (1984). "Rationalizable Strategic Behavior and the Problem of Perfection." <em>Econometrica</em> 52(4), 1029–1050.</li>
+  <li><span class="refnum">[7]</span>Schelling, T.C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press. — 聚点、承诺。</li>
+  <li><span class="refnum">[14]</span>Mas-Colell, A., Whinston, M.D. &amp; Green, J.R. (1995). <em>Microeconomic Theory</em>. Oxford University Press. — 第 8 章博弈论基础。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch1.html">← 上一章：什么是博弈</a></span>
+  <span class="next"><a href="ch3.html">下一章：动态博弈与逆向归纳 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>02 · 标准式博弈与纳什均衡 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表 · 中英对照 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Glossary</p>
+<h1>术语表 · 中英对照</h1>
+<p class="lede">读原版教材时最卡人的不是数学，是术语对不上。
+这张表覆盖九章全部关键概念，附一句话释义和出处章节。</p>
+
+<div class="row" style="margin:28px 0">
+  <input type="text" id="gSearch" placeholder="搜索中文或英文术语…" style="flex:1;max-width:420px">
+  <span class="badge" id="gCount"></span>
+</div>
+
+<div class="note tip">
+  <span class="note-title">三对最容易搞混的词</span>
+  <b>完全信息 complete</b>（知道彼此的支付函数）≠ <b>完美信息 perfect</b>（知道之前发生过的行动）。<br>
+  <b>策略 strategy</b>（完整的行动计划）≠ <b>行动 action</b>（某个决策点上的选择）。<br>
+  <b>合作博弈 cooperative</b>（能签有约束力的合同）≠ <b>非零和博弈</b>（不是你赢我输）。
+</div>
+
+<h2>基础概念</h2>
+<table class="plain">
+  <thead><tr><th style="width:150px">中文</th><th style="width:230px">English</th><th>简释</th><th style="width:70px">章节</th></tr></thead>
+  <tbody>
+  <tr><td><b>博弈</b></td><td>Game</td><td>多个决策者相互作用的结构化情境，结果取决于所有人的选择</td><td><a href="ch1.html">CH1</a></td></tr>
+  <tr><td><b>参与人</b></td><td>Player</td><td>博弈中做决策的个体或组织</td><td>CH1</td></tr>
+  <tr><td><b>策略</b></td><td>Strategy</td><td>完整的行动计划：在每个可能情况下怎么做</td><td>CH1, CH3</td></tr>
+  <tr><td><b>行动</b></td><td>Action / Move</td><td>在某个具体决策点上的选择</td><td>CH3</td></tr>
+  <tr><td><b>支付</b></td><td>Payoff</td><td>每种结果下参与人得到的效用</td><td>CH1</td></tr>
+  <tr><td><b>策略式 / 标准式</b></td><td>Normal form / Strategic form</td><td>用矩阵表示同时行动博弈</td><td><a href="ch2.html">CH2</a></td></tr>
+  <tr><td><b>扩展式</b></td><td>Extensive form</td><td>用博弈树表示有先后顺序的博弈</td><td><a href="ch3.html">CH3</a></td></tr>
+  <tr><td><b>信息集</b></td><td>Information set</td><td>一组参与人分不清自己在哪里的节点</td><td>CH3</td></tr>
+  <tr><td><b>完全信息</b></td><td>Complete information</td><td>所有人的支付函数是共同知识</td><td>CH1</td></tr>
+  <tr><td><b>完美信息</b></td><td>Perfect information</td><td>轮到行动时知道此前发生过的一切</td><td>CH1, CH3</td></tr>
+  <tr><td><b>共同知识</b></td><td>Common knowledge</td><td>大家都知道、且大家都知道大家都知道…的无限递归</td><td>CH1</td></tr>
+  <tr><td><b>共同先验</b></td><td>Common prior</td><td>所有人对世界状态有同一个先验概率分布</td><td>CH6</td></tr>
+  <tr><td><b>零和博弈</b></td><td>Zero-sum game</td><td>所有人的支付之和恒为 0</td><td>CH1, CH4</td></tr>
+  <tr><td><b>合作博弈</b></td><td>Cooperative game</td><td>可以签订有约束力合同的博弈（核、Shapley 值）</td><td>CH1</td></tr>
+  <tr><td><b>非合作博弈</b></td><td>Non-cooperative game</td><td>不能签有约束力合同的博弈</td><td>CH1</td></tr>
+  </tbody>
+</table>
+
+<h2>均衡与精炼</h2>
+<table class="plain">
+  <thead><tr><th style="width:150px">中文</th><th style="width:230px">English</th><th>简释</th><th style="width:70px">章节</th></tr></thead>
+  <tbody>
+  <tr><td><b>占优策略</b></td><td>Dominant strategy</td><td>不管对手做什么都最好的策略（严格 / 弱）</td><td><a href="ch2.html">CH2</a></td></tr>
+  <tr><td><b>劣策略</b></td><td>Dominated strategy</td><td>不管对手做什么都更差的策略</td><td>CH2</td></tr>
+  <tr><td><b>最佳响应</b></td><td>Best response</td><td>给定对手策略时使自己支付最大的策略</td><td>CH2</td></tr>
+  <tr><td><b>纳什均衡</b></td><td>Nash equilibrium (NE)</td><td>没有人能通过单方面改变而变得更好</td><td>CH2</td></tr>
+  <tr><td><b>纯策略</b></td><td>Pure strategy</td><td>确定地选择某个行动</td><td>CH2, CH4</td></tr>
+  <tr><td><b>混合策略</b></td><td>Mixed strategy</td><td>在自己策略上的概率分布</td><td><a href="ch4.html">CH4</a></td></tr>
+  <tr><td><b>无差异原理</b></td><td>Indifference principle</td><td>混合均衡中以正概率使用的策略必须支付相等</td><td>CH4</td></tr>
+  <tr><td><b>迭代剔除严格劣策略</b></td><td>IESDS</td><td>反复删除严格劣策略直到删不动</td><td>CH2</td></tr>
+  <tr><td><b>可理性化</b></td><td>Rationalizability</td><td>"共同知识 + 理性"单独能推出的最强预测</td><td>CH2</td></tr>
+  <tr><td><b>逆向归纳</b></td><td>Backward induction</td><td>从最后一个决策点往回推</td><td><a href="ch3.html">CH3</a></td></tr>
+  <tr><td><b>子博弈</b></td><td>Subgame</td><td>从单点信息集开始的完整子树</td><td>CH3</td></tr>
+  <tr><td><b>子博弈精炼均衡</b></td><td>SPNE</td><td>在每个子博弈上都构成纳什均衡</td><td>CH3</td></tr>
+  <tr><td><b>序贯理性</b></td><td>Sequential rationality</td><td>在任何可能被到达的地方都最优</td><td>CH3</td></tr>
+  <tr><td><b>不可置信威胁</b></td><td>Incredible threat</td><td>真到了那一步不会真的执行的威胁</td><td>CH3</td></tr>
+  <tr><td><b>颤抖手完美均衡</b></td><td>Trembling-hand perfect equilibrium</td><td>对手有小概率犯错时依然稳健的均衡</td><td>CH4</td></tr>
+  <tr><td><b>适当均衡</b></td><td>Proper equilibrium</td><td>代价越大的错误概率越小（按损失排序）的更强精炼</td><td>CH4</td></tr>
+  <tr><td><b>贝叶斯纳什均衡</b></td><td>Bayesian Nash equilibrium (BNE)</td><td>每种类型在给定信念下都最优</td><td><a href="ch6.html">CH6</a></td></tr>
+  <tr><td><b>精炼贝叶斯均衡</b></td><td>Perfect Bayesian equilibrium (PBE)</td><td>信念 + 序贯理性，信念尽可能由贝叶斯法则给出</td><td>CH6</td></tr>
+  <tr><td><b>直觉准则</b></td><td>Intuitive criterion</td><td>剔除信号博弈中不合理的均衡</td><td>CH6</td></tr>
+  <tr><td><b>相关均衡</b></td><td>Correlated equilibrium</td><td>有相关装置给建议时，没人想偏离</td><td><a href="ch8.html">CH8</a></td></tr>
+  </tbody>
+</table>
+
+<h2>动态与重复博弈</h2>
+<table class="plain">
+  <thead><tr><th style="width:150px">中文</th><th style="width:230px">English</th><th>简释</th><th style="width:70px">章节</th></tr></thead>
+  <tbody>
+  <tr><td><b>阶段博弈</b></td><td>Stage game</td><td>被重复的那一局基础博弈</td><td><a href="ch5.html">CH5</a></td></tr>
+  <tr><td><b>重复博弈</b></td><td>Repeated game / Supergame</td><td>把阶段博弈重复多次构成的博弈</td><td>CH5</td></tr>
+  <tr><td><b>折现因子</b></td><td>Discount factor (δ)</td><td>未来支付的权重；也等价于关系继续的概率</td><td>CH5</td></tr>
+  <tr><td><b>冷酷触发</b></td><td>Grim trigger</td><td>一次背叛后永远背叛</td><td>CH5</td></tr>
+  <tr><td><b>一报还一报</b></td><td>Tit-for-tat (TFT)</td><td>首轮合作，之后复制对手上一轮</td><td>CH5</td></tr>
+  <tr><td><b>赢定输变</b></td><td>Win-stay lose-shift (WSLS)</td><td>上轮结果好就重复，不好就改变</td><td>CH5</td></tr>
+  <tr><td><b>无名氏定理</b></td><td>Folk theorem</td><td>δ 足够大时任何可行且个体理性的支付都能被支撑</td><td>CH5</td></tr>
+  <tr><td><b>声誉效应</b></td><td>Reputation effect</td><td>极小的"疯狂"概率就能改变有限重复的结论</td><td>CH5</td></tr>
+  <tr><td><b>不完美监督</b></td><td>Imperfect monitoring</td><td>看不到对手真实行动，只看得到噪声信号</td><td>CH5</td></tr>
+  <tr><td><b>再谈判防御</b></td><td>Renegotiation-proofness</td><td>要求继续博弈中的均衡不能被另一个均衡帕累托改进，防止双方"集体原谅"使惩罚失效</td><td>CH5</td></tr>
+  </tbody>
+</table>
+
+<h2>信息、拍卖与机制设计</h2>
+<table class="plain">
+  <thead><tr><th style="width:150px">中文</th><th style="width:230px">English</th><th>简释</th><th style="width:70px">章节</th></tr></thead>
+  <tbody>
+  <tr><td><b>类型</b></td><td>Type</td><td>参与人的私有特征（估值、成本、能力）</td><td><a href="ch6.html">CH6</a></td></tr>
+  <tr><td><b>Harsanyi 转换</b></td><td>Harsanyi transformation</td><td>引入"自然"先抽取类型，把不完全信息变可分析</td><td>CH6</td></tr>
+  <tr><td><b>逆向选择</b></td><td>Adverse selection</td><td>信息不对称导致高质量方被挤出市场</td><td>CH6</td></tr>
+  <tr><td><b>信号博弈</b></td><td>Signaling game</td><td>有信息方先发信号，无信息方据此行动</td><td>CH6</td></tr>
+  <tr><td><b>分离 / 混同均衡</b></td><td>Separating / pooling equilibrium</td><td>不同类型发不同信号 / 发相同信号</td><td>CH6</td></tr>
+  <tr><td><b>显示原理</b></td><td>Revelation principle</td><td>任何机制的效果都可由"说真话的直接机制"复制</td><td><a href="ch7.html">CH7</a></td></tr>
+  <tr><td><b>激励相容</b></td><td>Incentive compatibility (IC)</td><td>如实报告是最优的</td><td>CH7</td></tr>
+  <tr><td><b>参与约束</b></td><td>Individual rationality (IR)</td><td>参与不比不参与差</td><td>CH7</td></tr>
+  <tr><td><b>一级 / 二级密封拍卖</b></td><td>First- / second-price sealed-bid auction</td><td>最高者得，付自己的价 / 付第二高价</td><td>CH7</td></tr>
+  <tr><td><b>收益等价定理</b></td><td>Revenue equivalence theorem</td><td>满足条件下各类拍卖卖方期望收入相同</td><td>CH7</td></tr>
+  <tr><td><b>虚拟估值</b></td><td>Virtual valuation</td><td>ψ(v) = v − (1−F(v))/f(v)，扣掉信息租金后的估值</td><td>CH7</td></tr>
+  <tr><td><b>赢家诅咒</b></td><td>Winner's curse</td><td>赢说明你的估计最高，因此你很可能高估了</td><td>CH7</td></tr>
+  <tr><td><b>关联原则</b></td><td>Linkage principle</td><td>公开更多信息提高卖方收入</td><td>CH7</td></tr>
+  <tr><td><b>VCG 机制</b></td><td>Vickrey–Clarke–Groves mechanism</td><td>付你给别人造成的损失；说真话是占优策略</td><td>CH7</td></tr>
+  <tr><td><b>稳定匹配</b></td><td>Stable matching</td><td>不存在两方都更愿意抛弃现状另配对</td><td>CH7</td></tr>
+  <tr><td><b>递延接受算法</b></td><td>Deferred acceptance algorithm</td><td>Gale–Shapley 算法，收敛到稳定匹配</td><td>CH7</td></tr>
+  <tr><td><b>信息设计 / 贝叶斯劝说</b></td><td>Information design / Bayesian persuasion</td><td>通过决定"让你看到什么"来影响你的行动</td><td><a href="ch9.html">CH9</a></td></tr>
+  <tr><td><b>全局博弈</b></td><td>Global games</td><td>加极小噪声使多重均衡塌缩为唯一</td><td>CH9</td></tr>
+  </tbody>
+</table>
+
+<h2>演化与学习</h2>
+<table class="plain">
+  <thead><tr><th style="width:150px">中文</th><th style="width:230px">English</th><th>简释</th><th style="width:70px">章节</th></tr></thead>
+  <tbody>
+  <tr><td><b>演化稳定策略</b></td><td>Evolutionarily stable strategy (ESS)</td><td>占据种群后无法被任何小比例突变入侵</td><td><a href="ch8.html">CH8</a></td></tr>
+  <tr><td><b>复制动态</b></td><td>Replicator dynamics</td><td>ẋ = x(f − f̄)，比平均好的策略占比上升</td><td>CH8</td></tr>
+  <tr><td><b>适应度</b></td><td>Fitness</td><td>某策略在当前种群中的期望支付</td><td>CH8</td></tr>
+  <tr><td><b>随机稳定</b></td><td>Stochastic stability</td><td>噪声趋于 0 时系统绝大多数时间所处的状态</td><td>CH8</td></tr>
+  <tr><td><b>虚拟行动</b></td><td>Fictitious play</td><td>对对手历史频率做最佳响应</td><td>CH8</td></tr>
+  <tr><td><b>无悔学习</b></td><td>No-regret learning</td><td>长期看不后悔没坚持用某个固定策略</td><td>CH8</td></tr>
+  <tr><td><b>后悔匹配</b></td><td>Regret matching</td><td>按（条件）累积后悔的正部决定下一期换用各动作的概率；全员使用时收敛到相关均衡集</td><td>CH8</td></tr>
+  <tr><td><b>势博弈</b></td><td>Potential game</td><td>存在一个势函数，个体改进等同于改进势函数</td><td>CH8</td></tr>
+  <tr><td><b>无秩序代价</b></td><td>Price of anarchy (PoA)</td><td>最坏均衡的社会成本 / 最优社会成本（≥ 1）</td><td>CH8</td></tr>
+  <tr><td><b>自私路由</b></td><td>Selfish routing</td><td>每个司机选自己最快的路所导致的均衡</td><td>CH8</td></tr>
+  </tbody>
+</table>
+
+<h2>行为博弈论</h2>
+<table class="plain">
+  <thead><tr><th style="width:150px">中文</th><th style="width:230px">English</th><th>简释</th><th style="width:70px">章节</th></tr></thead>
+  <tbody>
+  <tr><td><b>社会偏好</b></td><td>Social preferences</td><td>效用函数里包含他人收益（公平、互惠）</td><td><a href="ch9.html">CH9</a></td></tr>
+  <tr><td><b>不公平厌恶</b></td><td>Inequity aversion</td><td>嫉妒（比别人少）+ 内疚（比别人多）</td><td>CH9</td></tr>
+  <tr><td><b>有限理性</b></td><td>Bounded rationality</td><td>推理能力有限，无法做无限层递归</td><td>CH9</td></tr>
+  <tr><td><b>层级推理</b></td><td>Level-k reasoning</td><td>L0 随机、L1 对 L0 最优、L2 对 L1 最优…</td><td>CH9</td></tr>
+  <tr><td><b>认知层级模型</b></td><td>Cognitive hierarchy (CH)</td><td>人群中层级按泊松分布混合</td><td>CH9</td></tr>
+  <tr><td><b>量化反应均衡</b></td><td>Quantal response equilibrium (QRE)</td><td>以概率犯错，支付越高越可能被选</td><td>CH9</td></tr>
+  <tr><td><b>p-选美竞赛</b></td><td>p-beauty contest</td><td>猜平均数的 p 倍，用来测推理层数</td><td>CH9</td></tr>
+  <tr><td><b>PPAD-完全</b></td><td>PPAD-complete</td><td>解一定存在但难以计算的复杂性类；纳什均衡属此类</td><td>CH9</td></tr>
+  </tbody>
+</table>
+
+<h2>经典博弈一览</h2>
+<table class="plain">
+  <thead><tr><th style="width:180px">名称</th><th style="width:230px">English</th><th>结构与核心结论</th><th style="width:70px">章节</th></tr></thead>
+  <tbody>
+  <tr><td><b>囚徒困境</b></td><td>Prisoner's Dilemma</td><td>背叛严格占优；均衡帕累托无效</td><td><a href="ch2.html">CH2</a></td></tr>
+  <tr><td><b>性别之战</b></td><td>Battle of the Sexes</td><td>两个均衡，协调 + 分配冲突</td><td>CH2</td></tr>
+  <tr><td><b>猎鹿博弈</b></td><td>Stag Hunt</td><td>支付占优 vs 风险占优</td><td>CH2</td></tr>
+  <tr><td><b>斗鸡 / 鹰鸽</b></td><td>Chicken / Hawk-Dove</td><td>两人都想对方让步；混合 ESS</td><td>CH2, CH8</td></tr>
+  <tr><td><b>猜硬币</b></td><td>Matching Pennies</td><td>零和，无纯策略均衡，必随机</td><td>CH2, CH4</td></tr>
+  <tr><td><b>蜈蚣博弈</b></td><td>Centipede game</td><td>逆向归纳说立即拿走，实验不支持</td><td><a href="ch3.html">CH3</a></td></tr>
+  <tr><td><b>市场进入博弈</b></td><td>Entry game</td><td>不可置信威胁的经典例子</td><td>CH3</td></tr>
+  <tr><td><b>最后通牒博弈</b></td><td>Ultimatum game</td><td>SPNE 预测极端，实验显示公平偏好</td><td><a href="ch9.html">CH9</a></td></tr>
+  <tr><td><b>柠檬市场</b></td><td>Lemons market</td><td>逆向选择，好车被挤出</td><td><a href="ch6.html">CH6</a></td></tr>
+  <tr><td><b>公地悲剧</b></td><td>Tragedy of the commons</td><td>多人囚徒困境，资源被过度使用</td><td>CH2</td></tr>
+  <tr><td><b>连锁店悖论</b></td><td>Chain store paradox</td><td>有限重复下威慑无效，与直觉冲突</td><td>CH3, CH5</td></tr>
+  </tbody>
+</table>
+
+<div class="pager">
+  <span class="prev"><a href="refs.html">← 返回文献库</a></span>
+  <span class="next"><a href="index.html">返回首页 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>术语表 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="labs.html">实验馆</a> · <a href="refs.html">文献库</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var input = document.getElementById("gSearch");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("table.plain tbody tr"));
+  var counter = document.getElementById("gCount");
+  if (!input) return;
+  function update() {
+    var q = input.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (tr) {
+      var hit = !q || tr.textContent.toLowerCase().indexOf(q) >= 0;
+      tr.style.display = hit ? "" : "none";
+      if (hit) n++;
+    });
+    counter.textContent = n + " / " + rows.length + " 条";
+  }
+  input.addEventListener("input", update);
+  update();
+});
+</script>
+</body>
+</html>

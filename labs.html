@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验馆 · 10 个互动实验 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Interactive Labs</p>
+<h1>实验馆</h1>
+<p class="lede">十个可以直接玩的实验。改参数、动手点、看结果——
+博弈论里有些东西只有亲手做过才会真的明白。</p>
+
+<div class="note tip">
+  <span class="note-title">怎么用</span>
+  每个实验都<strong>可以改参数</strong>。默认参数只是示例，
+  真正的学习发生在你把它调坏、调乱、调到结论翻转的那一刻。
+</div>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">目录</strong>
+  <ol>
+    <li><a href="#lab-pd">迭代囚徒困境 · 对局七种策略</a>（CH 01, 02, 05）</li>
+    <li><a href="#lab-solver">2×2 博弈求解器 · 纯策略与混合策略</a>（CH 02, 04）</li>
+    <li><a href="#lab-ultimatum">最后通牒博弈</a>（CH 03, 09）</li>
+    <li><a href="#lab-centipede">蜈蚣博弈</a>（CH 03）</li>
+    <li><a href="#lab-replicator">鹰鸽博弈与复制动态</a>（CH 08）</li>
+    <li><a href="#lab-auction">拍卖模拟器 · 收益等价定理</a>（CH 06, 07）</li>
+    <li><a href="#lab-repeated">折现因子与合作边界</a>（CH 05）</li>
+    <li><a href="#lab-penny">猜硬币 · 随机化的价值</a>（CH 04, 08）</li>
+    <li><a href="#lab-signal">逆向选择 · 二手车市场</a>（CH 06）</li>
+    <li><a href="#lab-quiz">12 题总自测</a>（全部章节）</li>
+  </ol>
+</div>
+
+<hr>
+
+<h2 id="lab-pd">实验 1 · 迭代囚徒困境</h2>
+<div class="lab" data-lab="pd"></div>
+
+<h2 id="lab-solver">实验 2 · 2×2 博弈求解器</h2>
+<div class="lab" data-lab="solver"></div>
+
+<h2 id="lab-ultimatum">实验 3 · 最后通牒博弈</h2>
+<div class="lab" data-lab="ultimatum"></div>
+
+<h2 id="lab-centipede">实验 4 · 蜈蚣博弈</h2>
+<div class="lab" data-lab="centipede"></div>
+
+<h2 id="lab-replicator">实验 5 · 鹰鸽博弈与复制动态</h2>
+<div class="lab" data-lab="replicator"></div>
+
+<h2 id="lab-auction">实验 6 · 拍卖模拟器</h2>
+<div class="lab" data-lab="auction"></div>
+
+<h2 id="lab-repeated">实验 7 · 折现因子与合作边界</h2>
+<div class="lab" data-lab="repeated"></div>
+
+<h2 id="lab-penny">实验 8 · 猜硬币</h2>
+<div class="lab" data-lab="penny"></div>
+
+<h2 id="lab-signal">实验 9 · 逆向选择：二手车</h2>
+<div class="lab" data-lab="signal"></div>
+
+<h2 id="lab-quiz">实验 10 · 12 题总自测</h2>
+<div class="lab" data-lab="quiz"></div>
+
+<hr>
+
+<h2>实验背后的文献</h2>
+<p>每个实验都对应真实的学术研究，不是凭空设计的玩具：</p>
+<ul class="reflist">
+  <li><span class="refnum">[56]</span>Axelrod, R. (1984). <em>The Evolution of Cooperation</em>. Basic Books. — 实验 1 的七种策略（TFT、冷酷触发等）及其锦标赛评估。</li>
+  <li><span class="refnum">[2]</span>Nash, J. (1950). "Equilibrium Points in N-Person Games." <em>PNAS</em> 36(1), 48–49. — 实验 2 求解的均衡概念。</li>
+  <li><span class="refnum">[73]</span>Güth, W., Schmittberger, R. &amp; Schwarze, B. (1982). "An Experimental Analysis of Ultimatum Bargaining." <em>JEB&amp;O</em> 3, 367–388. — 实验 3 的原型实验。</li>
+  <li><span class="refnum">[50]</span>McKelvey, R.D. &amp; Palfrey, T.R. (1992). "An Experimental Study of the Centipede Game." <em>Econometrica</em> 60, 803–836. — 实验 4 的实证基准。</li>
+  <li><span class="refnum">[38][37]</span>Maynard Smith, J. &amp; Price, G.R. (1973); Maynard Smith (1982) <em>Evolution and the Theory of Games</em>. — 实验 5 的 ESS 概念。</li>
+  <li><span class="refnum">[39]</span>Taylor, P.D. &amp; Jonker, L.B. (1978). "Evolutionarily Stable Strategies and Game Dynamics." <em>Math. Biosciences</em> 40, 145–156. — 实验 5 的复制动态方程。</li>
+  <li><span class="refnum">[61][62][63]</span>Vickrey (1961); Myerson (1981); Riley &amp; Samuelson (1981). — 实验 6 的收益等价定理与均衡出价。</li>
+  <li><span class="refnum">[53]</span>Fudenberg, D. &amp; Maskin, E. (1986). "The Folk Theorem in Repeated Games with Discounting or with Incomplete Information." <em>Econometrica</em> 54, 533–554. — 实验 7 的理论背景。</li>
+  <li><span class="refnum">[42]</span>Brown, G.W. (1951). "Iterative Solution of Games by Fictitious Play." — 实验 8 中机器的"虚拟行动"模式。</li>
+  <li><span class="refnum">[58]</span>Akerlof, G. (1970). "The Market for 'Lemons'." <em>QJE</em> 84, 488–500. — 实验 9 的逆向选择模型。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch9.html">← 上一章：行为博弈论与前沿</a></span>
+  <span class="next"><a href="refs.html">下一步：文献库 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>实验馆 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="glossary.html">术语表</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/labs.js"></script>
+</body>
+</html>

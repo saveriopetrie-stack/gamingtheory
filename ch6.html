@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · 不完全信息与贝叶斯博弈 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 06</p>
+<h1>不完全信息与贝叶斯博弈</h1>
+<p class="lede">现实里你几乎永远不知道对手的成本、估值、性格。
+Harsanyi 在 1967 年找到了把"不知道"变成可计算对象的方法——这项工作让他拿了 1994 年诺贝尔奖。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">完全信息 vs 不完全信息</a></li>
+    <li><a href="#s2">Harsanyi 转换：让"自然"先出手</a></li>
+    <li><a href="#s3">贝叶斯纳什均衡</a></li>
+    <li><a href="#s4">实例：一级密封拍卖的解</a></li>
+    <li><a href="#s5">逆向选择：柠檬市场</a></li>
+    <li><a href="#s6">信号博弈与 Spence 的劳动力市场</a></li>
+    <li><a href="#s7">精炼贝叶斯均衡与直觉准则</a></li>
+    <li><a href="#s8">通向机制设计：显示原理</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">6.1 完全信息 vs 不完全信息</h2>
+<table class="plain">
+  <tr><th style="width:180px">类型</th><th>参与者不知道什么</th><th>解概念</th></tr>
+  <tr><td><b>完全信息<br>Complete info</b></td><td>都知道彼此的<strong>支付函数</strong></td><td>纳什均衡 / SPNE</td></tr>
+  <tr><td><b>不完全信息<br>Incomplete info</b></td><td>不知道彼此的支付函数（例如不知道对手的成本、估值、偏好）</td><td>贝叶斯纳什均衡</td></tr>
+  <tr><td><b>不完美信息<br>Imperfect info</b></td><td>不知道<strong>已经发生过的行动</strong></td><td>SPNE / 序贯均衡</td></tr>
+</table>
+<p>本章处理的是表中第二行的"不知道"：<strong>我不知道你是谁</strong>。</p>
+
+<h2 id="s2">6.2 Harsanyi 转换：让"自然"先出手</h2>
+<p>在 Harsanyi 之前，不完全信息博弈没法分析——因为一个人的支付取决于自己不知道的东西。
+Harsanyi (1967–68) 的三篇论文给出了一个天才的技巧<sup class="cite"><a href="refs.html#r5">[5]</a></sup>：</p>
+
+<div class="note math">
+  <span class="note-title">Harsanyi 转换（Harsanyi Transformation）</span>
+  引入一个虚拟参与人 <strong>自然（Nature）</strong>：
+  <ol style="margin:8px 0 0;padding-left:20px">
+    <li>自然<strong>先行动</strong>，按一个<strong>共同已知的先验分布</strong> p(θ) 抽取类型向量 θ = (θ<sub>1</sub>, …, θ<sub>n</sub>)；</li>
+    <li>每个参与人 i <strong>只看到自己的类型</strong> θ<sub>i</sub>，看不到别人的；</li>
+    <li>所有人的支付变成 u<sub>i</sub>(a, θ)，依赖于类型；</li>
+    <li>然后大家按原来的规则行动。</li>
+  </ol>
+  这样，一个<em>不完全信息</em>博弈就变成了<em>不完美信息</em>的博弈——
+  而后者是我们已经会处理的（第三章的信息集）。
+</div>
+
+<p><strong>三个关键假设</strong>：</p>
+<ul>
+  <li><strong>类型空间 Θ<sub>i</sub></strong>：i 可能是哪些"种类"；</li>
+  <li><strong>共同先验 p(θ)</strong>：所有人对类型分布看法一致（这是最容易被质疑的假设）；</li>
+  <li><strong>类型是私有信息</strong>，但"类型来自这个分布"是共同知识。</li>
+</ul>
+
+<h2 id="s3">6.3 贝叶斯纳什均衡</h2>
+<p>策略在贝叶斯博弈里的定义发生了变化：<strong>策略是从"类型"到"行动"的映射</strong>。</p>
+<div class="formula">
+  s<sub>i</sub> : Θ<sub>i</sub> → A<sub>i</sub>　　即"如果我是类型 θ<sub>i</sub>，我就做 s<sub>i</sub>(θ<sub>i</sub>)"
+</div>
+
+<div class="formula">
+  <b>贝叶斯纳什均衡（Bayesian Nash Equilibrium, BNE）</b><br>
+  策略组合 s* 是 BNE ⟺ 对每个 i、每个类型 θ<sub>i</sub>、每个替代策略 s<sub>i</sub>′：<br><br>
+  Σ<sub>θ<sub>−i</sub></sub> p(θ<sub>−i</sub> | θ<sub>i</sub>) ·
+  u<sub>i</sub>( s<sub>i</sub>*(θ<sub>i</sub>), s<sub>−i</sub>*(θ<sub>−i</sub>); θ<sub>i</sub>, θ<sub>−i</sub> )
+  ≥<br>
+  Σ<sub>θ<sub>−i</sub></sub> p(θ<sub>−i</sub> | θ<sub>i</sub>) ·
+  u<sub>i</sub>( s<sub>i</sub>′(θ<sub>i</sub>), s<sub>−i</sub>*(θ<sub>−i</sub>); θ<sub>i</sub>, θ<sub>−i</sub> )
+</div>
+<p>翻译成人话：<strong>每一种类型的你，在给定对其他类型的信念下，都没法做得更好。</strong>
+注意它要求对<em>每一种类型</em>都最优，而不仅仅是"平均意义上"最优。</p>
+
+<div class="note warn">
+  <span class="note-title">新手陷阱：类型 ≠ 信息集</span>
+  类型是"我是什么样的人"（我的估值是多少），由自然抽取，我自己知道。
+  信息集是"我现在站在博弈树的哪个分叉上"，我不一定知道。
+  贝叶斯博弈里两者都有：自然抽取类型 → 形成信息集。别把它们当成一回事。
+</div>
+
+<h2 id="s4">6.4 实例：一级密封拍卖的解</h2>
+<p>这是 BNE 最经典的算例，也是第七章的预热。</p>
+<p><strong>设定</strong>：两个竞拍者，各自对拍品的估值 v<sub>i</sub> 独立地从 [0,1] 均匀分布抽取。
+每个人只知道自己估值。同时密封出价，<strong>出价高者赢得拍品并支付自己的出价</strong>（一级密封）。
+赢家收益 v<sub>i</sub> − b<sub>i</sub>，输家 0。</p>
+
+<h3>求解（对称线性均衡）</h3>
+<p>猜测对方用线性策略 b(v) = α·v。如果你是估值 v 的人，出价 b：</p>
+<div class="formula">
+  你赢 ⟺ b &gt; α·v<sub>j</sub> ⟺ v<sub>j</sub> &lt; b/α，概率 = b/α （当 b ≤ α）<br>
+  期望收益 = (v − b) · (b/α)<br>
+  对 b 求导： (v − 2b)/α = 0　⟹　<b>b* = v/2</b>
+</div>
+<p>令 α = 1/2 自洽。<strong>所以均衡是 b(v) = v/2</strong>。<br>
+一般地，n 个竞拍者时为 <strong>b(v) = (n−1)/n · v</strong>。</p>
+
+<div class="note tip">
+  <span class="note-title">这个结论说了什么</span>
+  <strong>你会"压价"（shade your bid）</strong>——出价低于自己的真实估值。
+  压价幅度取决于竞争强度：n=2 时打五折，n=10 时打九折，n→∞ 时几乎不打折。
+  <br>直觉：既然只有赢的时候才付钱，出价越低越好，但降低赢的概率。
+  最优权衡点就在 (n−1)/n。这也解释了为什么<strong>招标一定要多找几家</strong>。
+</div>
+<p>Milgrom 的《Putting Auction Theory to Work》<sup class="cite"><a href="refs.html#r25">[25]</a></sup>
+和 Krishna 的《Auction Theory》<sup class="cite"><a href="refs.html#r24">[24]</a></sup>
+是这一领域的两本标准教材。</p>
+
+<h2 id="s5">6.5 逆向选择：柠檬市场</h2>
+<p>Akerlof (1970) 的《柠檬市场》是信息经济学最著名的论文<sup class="cite"><a href="refs.html#r58">[58]</a></sup>，
+它本质上就是一个贝叶斯博弈。</p>
+<p><strong>设定</strong>：二手车 1/3 是好车，2/3 是柠檬。好车对买家值 9000、卖家的保留价 8000；
+柠檬对买家值 3000、卖家的保留价 2000。<em>每辆车都是买家比卖家更看重</em>——在完全信息下，所有车都应该成交。
+但卖家知道车况，买家不知道。买家出价 P，卖家只在 P 不低于自己的保留价时才卖。</p>
+<table class="plain">
+  <tr><th>买家的出价 P</th><th>谁会卖</th><th>成交车的期望价值</th><th>买家的期望收益</th></tr>
+  <tr><td>P &lt; 2000</td><td>没人</td><td>—</td><td>0（不成交）</td></tr>
+  <tr><td>2000 ≤ P &lt; 8000</td><td><b>只有柠檬车主</b></td><td>3000</td><td><b>3000 − P</b>（P ≤ 3000 时才不亏）</td></tr>
+  <tr><td>P ≥ 8000</td><td>都卖</td><td>⅓·9000 + ⅔·3000 = 5000</td><td>5000 − P ≤ −3000</td></tr>
+</table>
+<p><strong>结论：想买到好车就得出 ≥ 8000，但那时混进来的柠檬让车的平均价值只有 5000，必亏。</strong>
+所以买家只会出 2000–3000（买家之间竞争时价格被推到 3000），<strong>只有柠檬会成交</strong>——
+好车明明能带来 9000 − 8000 = 1000 的交易收益，却被完全挤出市场。这就是<strong>逆向选择（adverse selection）</strong>。</p>
+
+<div class="note warn">
+  <span class="note-title">这是市场失灵，不是人的问题</span>
+  买家和卖家都是理性的，交易却无法达成——或者只剩下最差的商品。
+  这是博弈论最有力的结论之一，因为它说明<strong>信息不对称本身就能摧毁市场</strong>。
+  <br>现实中的补救：保修、第三方检测、品牌声誉、强制披露法（lemon law）——
+  全都是在<strong>降低信息不对称</strong>。
+  <br>去 <a href="labs.html#lab-signal">实验 9</a> 亲自出价，看你能亏多少。
+</div>
+
+<h2 id="s6">6.6 信号博弈与 Spence 的劳动力市场</h2>
+<p>Spence (1973) 提出了一个反方向的机制：既然信息不对称有害，
+那么<strong>有信息的一方可以主动发出信号</strong><sup class="cite"><a href="refs.html#r59">[59]</a></sup>。</p>
+
+<h3>信号博弈的结构</h3>
+<ol>
+  <li>自然抽取发送者的类型 θ ∈ {θ<sub>L</sub>（低能力）, θ<sub>H</sub>（高能力）}；</li>
+  <li>发送者观察到 θ，选择一个<strong>信号</strong> m（如教育年限）；</li>
+  <li>接收者看到 m（但看不到 θ），选择一个行动 a（如工资）；</li>
+  <li>支付取决于 θ、m、a。</li>
+</ol>
+
+<h3>为什么教育能传递能力（即使教育本身不提高生产率）</h3>
+<p>关键在于<strong>成本不同</strong>：拿学位对低能力者更痛苦（时间、精力、学费的机会成本）。
+设高能力者的教育成本为 c·e，低能力者为 2c·e；高能力者的边际产出为 2，低能力者为 1。</p>
+<p>如果存在一个教育水平 e*，满足：</p>
+<div class="formula">
+  <b>低能力者</b>不模仿：　工资 1（不发信号） ≥ 工资 2 − 成本 2c·e*<br>
+  <b>高能力者</b>愿意发：　工资 2 − 成本 c·e* ≥ 工资 1（不发信号）<br><br>
+  合并：　e* ∈ [ 1/(2c) , 1/c ]
+</div>
+<p>只要教育成本差距足够大，就存在一个<strong>分离均衡（separating equilibrium）</strong>：
+高能力者读书，低能力者不读，雇主看学历给工资。</p>
+<p>也有<strong>混同均衡（pooling equilibrium）</strong>：两种类型都读（或都不读），
+雇主无法区分，只能给平均工资。<strong>信号博弈通常有多个均衡，这正是需要精炼的原因。</strong></p>
+
+<div class="note tip">
+  <span class="note-title">关键洞察</span>
+  教育在这种模型里<strong>没有任何生产性价值</strong>，它纯粹是一种<em>花费</em>。
+  但这笔花费是社会性的浪费吗？在模型里是的——它只是把人区分开来。
+  这"昂贵的信号"逻辑解释了大量现象：炫耀性消费、军备展示、
+  企业砸钱做广告（"烧得起钱"本身就是对质量有信心的信号）、求偶行为。
+</div>
+
+<h2 id="s7">6.7 精炼贝叶斯均衡与直觉准则</h2>
+<p>信号博弈的纳什均衡太多（混同、分离、半分离都有），必须用更强的概念筛选。
+标准是<strong>精炼贝叶斯均衡（Perfect Bayesian Equilibrium, PBE）</strong>，
+由 Fudenberg &amp; Tirole 系统化<sup class="cite"><a href="refs.html#r12">[12]</a></sup>：</p>
+
+<div class="formula">
+  <b>PBE 的两个条件</b><br>
+  <b>(P)</b> 信念：在每个信息集上，参与人持有一个概率分布 μ(·|h)；
+  只要该信息集以正概率被到达，μ <strong>必须由贝叶斯法则从先验和均衡策略算出</strong>。<br>
+  <b>(S)</b> 序贯理性：在每个信息集上，给定信念 μ 和对手后续策略，
+  参与人的策略必须最大化<strong>从该信息集开始</strong>的期望支付。
+</div>
+<p>注意 PBE <strong>不要求</strong>信念在"零概率路径"上合理——
+这为多重均衡留下了空间，也催生了更进一步的精炼。</p>
+
+<h3>直觉准则（Intuitive Criterion）</h3>
+<p>Cho &amp; Kreps (1987) 提出了一个强大的筛选工具<sup class="cite"><a href="refs.html#r60">[60]</a></sup>：</p>
+<div class="note math">
+  <span class="note-title">直觉准则</span>
+  考虑一个"均衡之外的"信号 m'。
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li>找出那些<strong>即使接收者给出对自己最有利的反应，发 m' 也不如均衡收益</strong>的类型——
+        它们绝不会发 m'，把它们<strong>从接收者的信念中删掉</strong>；</li>
+    <li>然后只考虑接收者在"信念只落在剩余类型上"时会用的最优反应。
+        若存在某个类型，<strong>对所有这些反应，发 m' 都严格好于它的均衡收益</strong>，</li>
+    <li>那么原均衡<strong>不满足直觉准则</strong>、被剔除——这个类型有理由偏离，而接收者也该理解它的偏离。</li>
+  </ul>
+  直觉是：<strong>如果只有某类人才能从这个偏离中获益，那看到这个信号就只可能是那类人。</strong>
+</div>
+<p>在 Cho &amp; Kreps 经典的"啤酒 vs 乳蛋饼"例子里，<strong>只有两类混同均衡</strong>（都喝啤酒 / 都吃乳蛋饼），不存在分离均衡。
+直觉准则剔除了"都吃乳蛋饼"那一个（它靠"喝啤酒的一定是弱者"这种不合理信念撑着），
+只留下"都喝啤酒"的混同均衡。这是均衡精炼最漂亮的应用之一。</p>
+
+<h2 id="s8">6.8 通向机制设计：显示原理</h2>
+<p>不完全信息的自然延伸是：<strong>能不能设计规则，让别人说实话？</strong>
+这就是机制设计（第七章）。它的起点是一个极其强大的简化定理。</p>
+
+<div class="formula">
+  <b>显示原理（Revelation Principle）</b><br>
+  若某个机制 Γ 连同某个策略组合 s 实现了一个结果 f(θ)，
+  那么存在一个<strong>直接机制</strong>（让每个人直接报告自己的类型），
+  其中<strong>如实报告</strong>是一个贝叶斯纳什均衡，且实现<strong>完全相同</strong>的结果 f(θ)。
+</div>
+<p>这句话彻底改变了机制设计的难度：你不需要在所有能想到的复杂游戏规则里搜索，
+<strong>只需在"让人说真话的直接机制"里搜索就够了</strong>——
+因为任何间接机制的效果都能被某个直接机制复制。</p>
+<p>这直接引出两个约束，它们是第七章的全部工具：</p>
+<ul>
+  <li><strong>激励相容（Incentive Compatibility, IC）</strong>：如实报告是最优的；</li>
+  <li><strong>参与约束（Individual Rationality, IR）</strong>：参与比不参与好。</li>
+</ul>
+<p>显示原理由 Gibbard (1973)、Myerson (1979) 等人逐步确立<sup class="cite"><a href="refs.html#r67">[67]</a></sup><sup class="cite"><a href="refs.html#r117">[117]</a></sup>；
+Myerson (1981) 正是用这套框架解出了最优拍卖<sup class="cite"><a href="refs.html#r62">[62]</a></sup>。</p>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-signal">
+    <span class="num">LAB 09</span><h3>逆向选择：二手车</h3>
+    <p>亲自出价，体验"你出的价越高，留下来的车越差"这个残酷的反馈环。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-auction">
+    <span class="num">LAB 06</span><h3>拍卖模拟器</h3>
+    <p>验证一级密封的 b = (n−1)/n·v 压价，并看收益等价定理在模拟中成立。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[5]</span>Harsanyi, J. (1967–68). "Games with Incomplete Information Played by Bayesian Players." <em>Management Science</em> 14, 159–182 / 320–334 / 486–502. — <b>三篇论文，1994 年诺奖核心</b>。</li>
+  <li><span class="refnum">[58]</span>Akerlof, G. (1970). "The Market for 'Lemons': Quality Uncertainty and the Market Mechanism." <em>Quarterly Journal of Economics</em> 84(3), 488–500.</li>
+  <li><span class="refnum">[59]</span>Spence, M. (1973). "Job Market Signaling." <em>QJE</em> 87(3), 355–374.</li>
+  <li><span class="refnum">[60]</span>Cho, I.-K. &amp; Kreps, D.M. (1987). "Signaling Games and Stable Equilibria." <em>QJE</em> 102(2), 179–221. — <b>直觉准则</b>。</li>
+  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 6、8 章贝叶斯博弈与 PBE。</li>
+  <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press. — 第 2.8–2.9、3.9 节（贝叶斯博弈与均衡）与第 6 章（通信与贝叶斯激励相容），处理最系统。</li>
+  <li><span class="refnum">[24]</span>Krishna, V. (2009). <em>Auction Theory</em> (2nd ed.). Academic Press.</li>
+  <li><span class="refnum">[25]</span>Milgrom, P. (2004). <em>Putting Auction Theory to Work</em>. Cambridge University Press.（作者斯坦福大学）</li>
+  <li><span class="refnum">[62]</span>Myerson, R.B. (1981). "Optimal Auction Design." <em>Mathematics of Operations Research</em> 6(1), 58–73. — <b>最优拍卖</b>。</li>
+  <li><span class="refnum">[117]</span>Myerson, R.B. (1979). "Incentive Compatibility and the Bargaining Problem." <em>Econometrica</em> 47(1), 61–73. — <b>显示原理</b>。</li>
+  <li><span class="refnum">[67]</span>Gibbard, A. (1973). "Manipulation of Voting Schemes: A General Result." <em>Econometrica</em> 41(4), 587–601.</li>
+  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 2.6 节贝叶斯博弈，第 5 章知识与均衡，第 12 章序贯均衡。</li>
+  <li><span class="refnum">[16]</span>Kreps, D.M. (1990). <em>A Course in Microeconomic Theory</em>. Princeton University Press. — 第 13 章不完全信息，第 16–18 章信息经济学（道德风险、逆向选择与信号、显示原理）。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch5.html">← 上一章：重复博弈</a></span>
+  <span class="next"><a href="ch7.html">下一章：拍卖与机制设计 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>06 · 不完全信息与贝叶斯博弈 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

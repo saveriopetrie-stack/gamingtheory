@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · 拍卖与机制设计 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 07</p>
+<h1>拍卖与机制设计</h1>
+<p class="lede">前面六章都在问"给定规则，人会怎么玩"。从这章开始反过来：
+<strong>规则是我定的，我该定什么规则才能达到想要的结果？</strong>
+这是博弈论商业价值最高的部分。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">四种基本拍卖</a></li>
+    <li><a href="#s2">独立私人估值模型</a></li>
+    <li><a href="#s3">收益等价定理</a></li>
+    <li><a href="#s4">最优拍卖：虚拟估值与保留价</a></li>
+    <li><a href="#s5">共同估值与赢家诅咒</a></li>
+    <li><a href="#s6">VCG：让说真话成为占优策略</a></li>
+    <li><a href="#s7">不可能定理：机制设计的边界</a></li>
+    <li><a href="#s8">匹配市场设计：诺奖级的落地应用</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">7.1 四种基本拍卖</h2>
+<table class="plain">
+  <tr><th style="width:150px">形式</th><th>规则</th><th>赢家付</th><th>策略性</th><th>现实例子</th></tr>
+  <tr><td><b>英式（升价）</b><br>English</td><td>公开竞价，价高者得，逐轮加价直到无人应价</td><td>第二高的估值附近</td><td>几乎无策略（"叫到你心疼为止"）</td><td>艺术品拍卖</td></tr>
+  <tr><td><b>荷式（降价）</b><br>Dutch</td><td>从高价往下喊，第一个接受者得</td><td>自己的报价</td><td>与一级密封等价</td><td>荷兰阿斯梅尔鲜花拍卖</td></tr>
+  <tr><td><b>一级密封</b><br>First-price sealed-bid</td><td>同时密封出价，最高者得</td><td><b>自己的出价</b></td><td>要压价</td><td>政府采购、工程招标</td></tr>
+  <tr><td><b>二级密封</b><br>Second-price / Vickrey</td><td>同时密封出价，最高者得</td><td><b>第二高的出价</b></td><td><b>说真话是（弱）占优策略</b></td><td>eBay 代理出价（近似）；搜索广告的 GSP 是它的推广，但 GSP 下说真话<em>不再</em>占优</td></tr>
+</table>
+
+<div class="note tip">
+  <span class="note-title">为什么二级密封这么特别</span>
+  你付的钱是<strong>第二高价</strong>，而你的出价只决定<strong>赢不赢</strong>。
+  所以：出价低于真实估值 → 只会白白降低赢的概率，不改变赢时付的钱；
+  出价高于真实估值 → 可能让你在亏损的价格上成交。
+  <br><strong>结论：报真实估值就是最优。</strong>这个性质叫
+  <em>占优策略激励相容（DSIC）</em>。Vickrey (1961) 因此拿了 1996 年诺贝尔奖<sup class="cite"><a href="refs.html#r61">[61]</a></sup>。
+</div>
+
+<h2 id="s2">7.2 独立私人估值模型（IPV）</h2>
+<p>标准的<strong>对称独立私人估值</strong>基准模型假设：</p>
+<ul>
+  <li>每个竞拍者的估值 v<sub>i</sub> 独立地从同一分布 F 抽取（支持集 [v̲, v̄]）；</li>
+  <li>估值<strong>纯粹是私人的</strong>——我的估值不因为你的信息而改变；</li>
+  <li>所有竞拍者<strong>风险中性</strong>；</li>
+  <li>拍卖规则事先固定，且把物品交给最高出价者。</li>
+</ul>
+<p>这个模型是全部拍卖理论的"氢原子"。破坏其中任何一条假设，结论都会变——
+而现实中的拍卖设计，很大程度上就是在处理这些假设的破坏。</p>
+
+<h2 id="s3">7.3 收益等价定理</h2>
+<div class="formula">
+  <b>收益等价定理（Revenue Equivalence Theorem）</b><br>
+  在 IPV、风险中性、竞价者对称的条件下，任何满足以下两点的拍卖机制，
+  <strong>卖方的期望收入相同</strong>：<br>
+  ① 物品总是交给估值最高的竞拍者；<br>
+  ② 估值最低（v̲）的竞拍者的期望支付为 0。
+</div>
+<p>三方独立发现：Vickrey (1961)<sup class="cite"><a href="refs.html#r61">[61]</a></sup>、
+Myerson (1981)<sup class="cite"><a href="refs.html#r62">[62]</a></sup>、
+Riley &amp; Samuelson (1981)<sup class="cite"><a href="refs.html#r63">[63]</a></sup>。</p>
+
+<p>直观证明（用"支付等价"）：在任何这样的机制中，
+估值为 v 的竞拍者的期望支付 P(v) 只由<strong>他赢的概率</strong> W(v) 决定：</p>
+<div class="formula">
+  P(v) = W(v)·v − ∫<sub>v̲</sub><sup>v</sup> W(x) dx
+</div>
+<p>因为所有有效拍卖给同一个 v 的 W(v) 完全相同（都把物品给最高估值者），
+所以 P(v) 也相同，从而期望收入相同。<strong>就这么简单，也这么深刻。</strong></p>
+
+<h3>具体数字</h3>
+<p>若 n 个估值独立均匀分布于 [0, 100]：</p>
+<div class="formula">
+  E[最高估值] = n/(n+1) · 100　；　E[第二高估值] = (n−1)/(n+1) · 100
+</div>
+<p>n=2 时是 33.3，n=4 时是 60，n=10 时是 81.8。
+<strong>竞拍者越多，收入越高，但边际递减。</strong></p>
+<p>在 <a href="labs.html#lab-auction">实验 6</a> 里跑 2000 场模拟，
+你会看到一级密封和二级密封的收入在噪声范围内完全一致——这就是定理。</p>
+
+<div class="note warn">
+  <span class="note-title">收益等价什么时候失效（这更重要）</span>
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li><strong>竞价者风险厌恶</strong> → 一级密封收入<em>更高</em>（买家愿为"确定赢"付溢价）</li>
+    <li><strong>估值相关（共同成分）</strong> → 英式拍卖收入更高（<em>关联原则，linkage principle</em>）</li>
+    <li><strong>竞价者不对称</strong> → 收入排序不确定</li>
+    <li><strong>设保留价</strong> → 收入可以更高（见 7.4）。但这并非定理失效：只要各种拍卖用<em>同一个</em>保留价，它们之间依然收益等价——只是分配规则不再是"总给最高估值者"</li>
+    <li><strong>有进入成本 / 预算约束</strong> → 结论全变</li>
+  </ul>
+  Milgrom 的《Putting Auction Theory to Work》<sup class="cite"><a href="refs.html#r25">[25]</a></sup>
+  系统讨论了这些失效情形；关联原则来自 Milgrom &amp; Weber (1982)<sup class="cite"><a href="refs.html#r112">[112]</a></sup>。
+  Milgrom 与 Wilson 因"改进拍卖理论并发明新的拍卖形式"获 2020 年诺奖。
+</div>
+
+<h2 id="s4">7.4 最优拍卖：虚拟估值与保留价</h2>
+<p>Myerson (1981) 问了一个更有野心的问题：<strong>在所有可能的拍卖规则里，哪一个让卖方收入最高？</strong><sup class="cite"><a href="refs.html#r62">[62]</a></sup></p>
+
+<h3>虚拟估值（Virtual Valuation）</h3>
+<div class="formula">
+  ψ(v) = v − (1 − F(v)) / f(v)
+</div>
+<p>含义：多卖一个单位时，为了吸引边际买家，你必须给所有更高估值的买家降价
+（这叫<strong>信息租金，information rent</strong>）。所以卖方真正关心的是
+"扣掉信息租金后"的虚拟估值 ψ(v)，而不是真实估值 v。</p>
+
+<h3>Myerson 最优拍卖的构造</h3>
+<ol>
+  <li>让所有人报告估值（由显示原理，可以只考虑这种直接机制）；</li>
+  <li>计算每个人的<strong>虚拟估值</strong> ψ(v<sub>i</sub>)；</li>
+  <li>把物品交给<strong>虚拟估值最高且非负</strong>的人；</li>
+  <li>赢家支付<strong>他仍能获胜的最低报价</strong>：即使自己的虚拟估值恰好等于"次高虚拟估值与 0 中的较大者"时对应的真实估值
+     （对称正则情形下就是 max{次高估值, 保留价 r}）。</li>
+</ol>
+
+<h3>具体例子：均匀分布</h3>
+<p>设 v ~ U[0, 100]，F(v) = v/100，f(v) = 1/100：</p>
+<div class="formula">
+  ψ(v) = v − (1 − v/100) · 100 = v − (100 − v) = <b>2v − 100</b>
+</div>
+<p>ψ 是单调递增的（称为<strong>正则性 regular</strong>），所以规则简化为：
+<strong>把物品交给估值最高的人，并设一个保留价 r 满足 ψ(r) = 0</strong>：</p>
+<div class="formula">
+  2r − 100 = 0　⟹　<b>r* = 50</b>
+</div>
+<p>也就是说：当估值均匀分布在 [0,100] 时，<strong>最优保留价是 50</strong>——
+远高于卖方的"机会成本 0"。这是反直觉的：<strong>宁可流拍，也不贱卖</strong>，
+因为高价出售的收益足以补偿偶尔流拍的损失。</p>
+
+<div class="note math">
+  <span class="note-title">最优拍卖 vs 收益等价：矛盾吗</span>
+  不矛盾。收益等价定理的条件之一是"物品总是交给估值最高者"。
+  最优拍卖<strong>故意放弃了这个条件</strong>（设置了保留价，有时不卖），
+  从而跳出定理的适用范围，获得更高收入。<br>
+  这告诉我们：<strong>效率的损失换来收入的提升</strong>——拍卖设计里永恒的交易。
+</div>
+
+<h2 id="s5">7.5 共同估值与赢家诅咒</h2>
+<p>IPV 假设估值纯私人。但很多拍卖里，物品对所有人的价值<strong>是同一个</strong>，
+只是每个人有不同的估计。典型例子：<strong>油田开采权</strong>——
+地下有多少油是客观事实，但每家石油公司的地质勘探结果不同。</p>
+
+<div class="note warn">
+  <span class="note-title">赢家诅咒（Winner's Curse）</span>
+  如果你赢了，说明<strong>你的估计是所有竞拍者里最高的</strong>。
+  这意味着——<strong>你很可能高估了</strong>。<br>
+  不懂这件事的竞拍者会系统性地亏钱：他们赢的时候，正是自己最乐观的时候。
+  <br><strong>理性应对</strong>：估价时要<em>向下修正</em>，条件化在"我赢了"这个信息上。直觉上，你愿意付的上限是
+  <div class="formula" style="margin:10px 0 0">
+    E[ 真实价值 | 我的信号 x，且 x 是所有 n 个信号中最高的 ]
+  </div>
+  （在二价拍卖的对称均衡里，精确的出价是 b(x) = E[ V | 我的信号 = x，其他人中最高信号也 = x ]，Milgrom &amp; Weber 1982<sup class="cite"><a href="refs.html#r112">[112]</a></sup>。）
+  n 越大，修正幅度越大。"赢家诅咒"一词来自 Capen, Clapp &amp; Campbell (1971)<sup class="cite"><a href="refs.html#r122">[122]</a></sup>：
+  他们发现石油公司在 1950–60 年代墨西哥湾外大陆架租约拍卖中系统性地赢了却亏钱，这推动了共同估值拍卖理论的发展。
+</div>
+<p>共同估值（更一般地，估值"关联"affiliated）环境下的一个重要结论是<strong>关联原则（Linkage Principle）</strong>：
+<strong>卖方事先承诺公开与价值相关的信息，期望收入不降反升</strong>——
+因为信息减少了对赢家诅咒的恐惧，买家敢出更高价。同样的逻辑也解释了为什么英式拍卖（出价过程本身在公开信息）收入最高。
+这与"藏着信息对卖方更有利"的直觉正好相反，出自 Milgrom &amp; Weber (1982)<sup class="cite"><a href="refs.html#r112">[112]</a></sup>，是 Milgrom 的核心贡献之一<sup class="cite"><a href="refs.html#r25">[25]</a></sup>。</p>
+
+<h2 id="s6">7.6 VCG：让说真话成为占优策略</h2>
+<p>把拍卖推广到一般情形：政府要决定是否修一座桥，或者要分配一批频谱许可证。
+目标不是收入最大化，而是<strong>社会效率最大化</strong>，同时希望参与者说真话。</p>
+
+<div class="formula">
+  <b>VCG 机制</b>（Vickrey–Clarke–Groves）<br>
+  ① 所有人报告自己的估值 v̂<sub>i</sub>；<br>
+  ② 选择<strong>使报告价值之和最大</strong>的方案 x*；<br>
+  ③ 参与人 i 支付：<br>
+  　　p<sub>i</sub> = [ 除 i 外其他人在 <b>不含 i 时</b>的最优方案下的价值之和 ]
+  　　　− [ 除 i 外其他人在 <b>实际方案 x*</b> 下的价值之和 ]
+</div>
+<p>白话：<strong>你付的钱 = 你给别人造成的损失。</strong></p>
+
+<h3>三条关键性质</h3>
+<ul>
+  <li><strong>占优策略激励相容（DSIC）</strong>：如实报告是<em>占优策略</em>，
+    不需要任何关于别人类型的假设。这比贝叶斯激励相容强得多。
+    原始文献：Vickrey (1961)<sup class="cite"><a href="refs.html#r61">[61]</a></sup>、
+    Clarke (1971)<sup class="cite"><a href="refs.html#r64">[64]</a></sup>、
+    Groves (1973)<sup class="cite"><a href="refs.html#r65">[65]</a></sup>。</li>
+  <li><strong>效率</strong>：选择使总价值最大的方案。</li>
+  <li><strong>个体理性</strong>（在适当条件下）：参与不亏。</li>
+</ul>
+
+<div class="note warn">
+  <span class="note-title">VCG 的三个致命短板</span>
+  ① <strong>可能亏损</strong>：收入不保证覆盖成本，政府修桥可能收不回钱；<br>
+  ② <strong>易被合谋</strong>：几个参与者串通可以操纵支付；<br>
+  ③ <strong>计算复杂</strong>：组合拍卖中计算 x* 是 NP-hard。<br>
+  此外它的收入可能低得离谱，甚至随竞价者增加而下降。所以 VCG 在理论上优美，实践中只在少数场景（如部分广告平台）被谨慎使用。
+</div>
+
+<h2 id="s7">7.7 不可能定理：机制设计的边界</h2>
+<p>机制设计有一系列"做不到"的定理，它们和"做得到"的定理同样重要。</p>
+
+<h3>Myerson–Satterthwaite 不可能定理</h3>
+<div class="formula">
+  <b>定理（1983）</b><sup class="cite"><a href="refs.html#r66">[66]</a></sup><br>
+  在双边交易（一个卖方成本 c，一个买方估值 v，都是私有信息，且两者的取值区间有重叠）中，
+  <strong>不存在任何机制</strong>能同时满足：<br>
+  ① 事后效率（只要 v &gt; c 就一定成交）；<br>
+  ② 贝叶斯激励相容（双方都说真话）；<br>
+  ③ 个体理性（参与不亏）；<br>
+  ④ 无预算赤字（机制不倒贴钱）。
+</div>
+<p>含义：<strong>只要双方都有私有信息（且是否该成交事先不确定），就一定有交易该发生却没发生的时候。</strong>
+这为"议价破裂、劳资谈判谈崩、并购谈不拢"提供了理论基础——
+不全是人的问题，是<em>机制上做不到</em>。</p>
+
+<h3>Gibbard–Satterthwaite 定理</h3>
+<div class="formula">
+  <b>定理</b><sup class="cite"><a href="refs.html#r67">[67]</a></sup><sup class="cite"><a href="refs.html#r68">[68]</a></sup><br>
+  当有三个或更多候选方案时，任何<strong>非独裁</strong>的、值域至少包含三个结果的（确定性）社会选择函数，
+  都不可能是<strong>防策略操纵</strong>的。
+</div>
+<p>即：<strong>任何投票规则都可以被操纵</strong>——除了独裁。
+这是社会选择理论的基石，也是"为什么选举制度设计这么难"的数学答案。</p>
+
+<h2 id="s8">7.8 匹配市场设计：诺奖级的落地应用</h2>
+<p>机制设计最漂亮的成功故事，是匹配市场。Shapley 提出理论，Roth 把它做成了现实。</p>
+
+<h3>Gale–Shapley 递延接受算法</h3>
+<p>问题：一批医学生要匹配到一批医院，双方都有偏好排序。
+目标是找到<strong>稳定匹配</strong>——不存在两个人和机构，
+彼此都更愿意和对方配对而抛弃现在的配对<sup class="cite"><a href="refs.html#r69">[69]</a></sup>。</p>
+<ol>
+  <li>每个医学生向自己最心仪的医院申请；</li>
+  <li>医院保留自己最青睐的（按名额），<strong>暂缓拒绝</strong>其余人；</li>
+  <li>被拒的学生再向下一家申请；</li>
+  <li>重复直到没人被拒。</li>
+</ol>
+<p><strong>三条性质</strong>：</p>
+<ul>
+  <li><strong>一定收敛到稳定匹配</strong>（这是非平凡的结论）；</li>
+  <li>结果对<strong>申请方（学生）最优</strong>——算法设计偏向哪一方，哪一方受益；</li>
+  <li><strong>对申请方是防操纵的</strong>：学生如实报告偏好是最优的（但医院不是）。</li>
+</ul>
+<p>Roth 与 Peranson (1999) 重新设计了美国住院医师匹配市场（NRMP），
+解决了"夫妻同时匹配"等复杂约束，让这个市场重新稳定运转<sup class="cite"><a href="refs.html#r70">[70]</a></sup>。
+Roth 与 Shapley 因此获 2012 年诺贝尔奖。
+这不是比喻——<strong>这是每年真实运转、影响数万人命运的机制</strong>。</p>
+
+<div class="note math">
+  <span class="note-title">本章收束：机制设计的四步工作法</span>
+  ① <strong>定义目标</strong>（收入？效率？公平？稳定？）——目标必须先说清楚；<br>
+  ② <strong>用显示原理</strong>把搜索范围限制在"直接且说真话"的机制；<br>
+  ③ <strong>写出 IC 和 IR 约束</strong>，在约束下优化目标；<br>
+  ④ <strong>检查不可能性定理</strong>——如果你的目标组合已被证明不可能，趁早改目标。<br>
+  入门推荐 Börgers 的《An Introduction to the Theory of Mechanism Design》<sup class="cite"><a href="refs.html#r26">[26]</a></sup>，
+  薄、清晰、直接从例子出发。
+</div>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-auction">
+    <span class="num">LAB 06</span><h3>拍卖模拟器</h3>
+    <p>改竞拍者人数 N，跑 2000 场，验证一级/二级密封的收入都收敛到 (N−1)/(N+1)·100。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-signal">
+    <span class="num">LAB 09</span><h3>信息不对称的代价</h3>
+    <p>二手车市场里，看看信息不对称是怎么把好车挤出市场的。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[61]</span>Vickrey, W. (1961). "Counterspeculation, Auctions, and Competitive Sealed Tenders." <em>Journal of Finance</em> 16(1), 8–37. — <b>二级密封拍卖，1996 年诺奖</b>。</li>
+  <li><span class="refnum">[62]</span>Myerson, R.B. (1981). "Optimal Auction Design." <em>Mathematics of Operations Research</em> 6(1), 58–73. — <b>最优拍卖、虚拟估值</b>。</li>
+  <li><span class="refnum">[112]</span>Milgrom, P.R. &amp; Weber, R.J. (1982). "A Theory of Auctions and Competitive Bidding." <em>Econometrica</em> 50(5), 1089–1122. — 关联估值与关联原则。</li>
+  <li><span class="refnum">[122]</span>Capen, E.C., Clapp, R.V. &amp; Campbell, W.M. (1971). "Competitive Bidding in High-Risk Situations." <em>Journal of Petroleum Technology</em> 23(6), 641–653. — "赢家诅咒"一词的出处。</li>
+  <li><span class="refnum">[63]</span>Riley, J.G. &amp; Samuelson, W.F. (1981). "Optimal Auctions." <em>American Economic Review</em> 71(3), 381–392.</li>
+  <li><span class="refnum">[24]</span>Krishna, V. (2009). <em>Auction Theory</em> (2nd ed.). Academic Press. — <b>拍卖理论标准研究生教材</b>。</li>
+  <li><span class="refnum">[25]</span>Milgrom, P. (2004). <em>Putting Auction Theory to Work</em>. Cambridge University Press.（作者斯坦福大学，2020 年诺奖）</li>
+  <li><span class="refnum">[26]</span>Börgers, T. (2015). <em>An Introduction to the Theory of Mechanism Design</em>. Oxford University Press. — <b>最好的机制设计入门</b>。</li>
+  <li><span class="refnum">[64]</span>Clarke, E.H. (1971). "Multipart Pricing of Public Goods." <em>Public Choice</em> 11(1), 17–33.</li>
+  <li><span class="refnum">[65]</span>Groves, T. (1973). "Incentives in Teams." <em>Econometrica</em> 41(4), 617–631.</li>
+  <li><span class="refnum">[66]</span>Myerson, R.B. &amp; Satterthwaite, M.A. (1983). "Efficient Mechanisms for Bilateral Trading." <em>JET</em> 29(2), 265–281.</li>
+  <li><span class="refnum">[67]</span>Gibbard, A. (1973). "Manipulation of Voting Schemes: A General Result." <em>Econometrica</em> 41(4), 587–601.</li>
+  <li><span class="refnum">[68]</span>Satterthwaite, M.A. (1975). "Strategy-proofness and Arrow's Conditions." <em>JET</em> 10(2), 187–217.</li>
+  <li><span class="refnum">[69]</span>Gale, D. &amp; Shapley, L.S. (1962). "College Admissions and the Stability of Marriage." <em>American Mathematical Monthly</em> 69(1), 9–15.</li>
+  <li><span class="refnum">[70]</span>Roth, A.E. &amp; Peranson, E. (1999). "The Redesign of the Matching Market for American Physicians: Some Engineering Aspects of Economic Design." <em>AER</em> 89(4), 748–780.</li>
+  <li><span class="refnum">[34]</span>Roth, A.E. &amp; Sotomayor, M. (1990). <em>Two-Sided Matching</em>. Cambridge University Press.（Roth 现任斯坦福，曾任哈佛）</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch6.html">← 上一章：不完全信息</a></span>
+  <span class="next"><a href="ch8.html">下一章：演化博弈与学习 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>07 · 拍卖与机制设计 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

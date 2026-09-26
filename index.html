@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博弈论 · 从入门到顶级 | 交互式教程</title>
+<meta name="description" content="零基础友好的博弈论交互式教程：从纳什均衡到机制设计，配 10 个可动手的小实验，引用原始论文与名校长期使用的标准教材。">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Game Theory · 交互式教程</p>
+    <h1>博弈论<br>从入门到顶级</h1>
+    <p class="lede">零基础友好，一路写到研究前沿。<br>
+      九个章节 · 十个可动手的实验 · 135 条可回溯的文献。</p>
+    <div class="hero-actions">
+      <a class="btn" href="ch1.html">从第一章开始 →</a>
+      <a class="btn ghost" href="labs.html">直接进实验馆</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b data-count="9">9</b><span>章节</span></div>
+      <div class="stat"><b data-count="10">10</b><span>互动实验</span></div>
+      <div class="stat"><b data-count="135">135</b><span>条文献</span></div>
+      <div class="stat"><b data-count="0">0</b><span>前置数学要求</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+<hr>
+
+<h2>这门课想解决什么问题</h2>
+<p>博弈论研究的是：<strong>你的收益取决于别人的选择，别人的选择也取决于你的选择</strong>时，理性人会怎么做。
+它是经济学的语言，也是政治学、生物学、计算机科学、法学甚至军事战略的共同工具。</p>
+<p>本教程的立场很明确——<strong>不靠背结论，靠动手算</strong>。每个关键概念后面都配一个可以真的去玩、去改参数的实验。
+你会亲手看到：为什么背叛是理性的、为什么均衡有时候不止一个、为什么「威胁」必须可信、
+为什么拍卖规则改一个字就能多赚几千万。</p>
+
+<div class="note tip">
+  <span class="note-title">给零基础读者</span>
+  你只需要会做四则运算和读二维表格。所有公式都会先给直觉、再给形式化。
+  遇到看不懂的<strong>定义</strong>，跳过它继续往下读，实验会帮你把直觉补回来。
+</div>
+
+<h2>文献的权威性</h2>
+<p>全书引用以三类来源为准，按可信度从高到低：</p>
+<table class="plain">
+  <tr><th>层级</th><th>是什么</th><th>例子</th></tr>
+  <tr><td><b>原始论文</b></td><td>概念被提出的那篇论文</td><td>Nash (1950)；Selten (1965)；Harsanyi (1967–68)；Vickrey (1961)</td></tr>
+  <tr><td><b>标准教材</b></td><td>QS 世界排名前十高校长期使用的研究生/本科教材</td><td>Fudenberg &amp; Tirole《Game Theory》(MIT Press)；Myerson (Harvard UP)；Mas-Colell–Whinston–Green (Oxford UP)</td></tr>
+  <tr><td><b>公开课程</b></td><td>名校开放课程，可免费对照学习</td><td>MIT OCW 14.12 / 6.254；Yale ECON 159；Stanford–Coursera 博弈论系列</td></tr>
+</table>
+<p><strong>QS 2026 世界大学排名前十</strong>为：1 MIT、2 帝国理工、3 斯坦福、4 牛津、5 哈佛、6 剑桥、7 苏黎世联邦理工(ETH)、
+8 新加坡国立、9 伦敦大学学院(UCL)、10 加州理工<sup class="cite"><a href="refs.html#qs">[QS]</a></sup>。
+本教程引用的核心教材多出自这一梯队（MIT、哈佛、斯坦福、牛津、剑桥等）及同等水平的院系与学术出版社（如普林斯顿、耶鲁、西北大学）。</p>
+
+<div class="note warn">
+  <span class="note-title">关于引用的诚实声明</span>
+  所有引用均给出<strong>著作/论文级</strong>定位（章节号或论文出处），不编造页码——不同版本、不同印次页码会变。
+  你需要精确到页时，请以你手上那一版为准。原始论文的卷期页码已按通行版本核对。
+</div>
+
+<h2>学习路径</h2>
+<div class="grid g3" style="margin-top:26px">
+
+  <a class="chapter-card" href="ch1.html">
+    <span class="num">CH 01</span><h3>什么是博弈</h3>
+    <p>四个要素、理性与共同知识、博弈的分类、诺奖简史。完全不需要数学。</p>
+  </a>
+  <a class="chapter-card" href="ch2.html">
+    <span class="num">CH 02</span><h3>标准式博弈与纳什均衡</h3>
+    <p>占优策略、下划线法、囚徒困境、性别之战、猎鹿、斗鸡。核心中的核心。</p>
+  </a>
+  <a class="chapter-card" href="ch3.html">
+    <span class="num">CH 03</span><h3>动态博弈与逆向归纳</h3>
+    <p>博弈树、子博弈精炼、不可置信威胁、蜈蚣博弈、连锁店悖论。</p>
+  </a>
+  <a class="chapter-card" href="ch4.html">
+    <span class="num">CH 04</span><h3>混合策略与均衡存在性</h3>
+    <p>为什么要随机、无差异原理、纳什存在性定理与不动点、颤抖手精炼。</p>
+  </a>
+  <a class="chapter-card" href="ch5.html">
+    <span class="num">CH 05</span><h3>重复博弈与合作</h3>
+    <p>折现因子、冷酷触发、无名氏定理、Axelrod 锦标赛、声誉效应。</p>
+  </a>
+  <a class="chapter-card" href="ch6.html">
+    <span class="num">CH 06</span><h3>不完全信息与贝叶斯博弈</h3>
+    <p>Harsanyi 转换、贝叶斯纳什均衡、信号博弈、逆向选择、精炼贝叶斯均衡。</p>
+  </a>
+  <a class="chapter-card" href="ch7.html">
+    <span class="num">CH 07</span><h3>拍卖与机制设计</h3>
+    <p>四种拍卖、收益等价定理、最优拍卖与虚拟估值、VCG、匹配市场。</p>
+  </a>
+  <a class="chapter-card" href="ch8.html">
+    <span class="num">CH 08</span><h3>演化博弈与学习</h3>
+    <p>ESS、复制动态、随机稳定、虚拟行动、无悔学习、相关均衡。</p>
+  </a>
+  <a class="chapter-card" href="ch9.html">
+    <span class="num">CH 09</span><h3>行为博弈论与前沿</h3>
+    <p>最后通牒、公平偏好、k 层推理、QRE、算法博弈论、AI 中的博弈求解。</p>
+  </a>
+
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+  <a class="chapter-card" href="labs.html">
+    <span class="num">LABS</span><h3>实验馆 · 10 个可玩的小实验</h3>
+    <p>囚徒困境对局、2×2 求解器、最后通牒、蜈蚣博弈、鹰鸽复制动态、拍卖模拟、折现计算器、猜硬币、贝叶斯二手车、12 题自测。</p>
+    <span class="tag">动手</span>
+  </a>
+  <a class="chapter-card" href="refs.html">
+    <span class="num">REFS</span><h3>文献库 · 135 条引用</h3>
+    <p>按主题分组，标注作者所属院校与出版社，附 MIT / 耶鲁 / 斯坦福免费公开课程链接。</p>
+    <span class="tag">查证</span>
+  </a>
+</div>
+
+<h2>三条使用建议</h2>
+<ol>
+  <li><strong>顺序读，但别死磕。</strong>01→09 是难度递增的，但每章都自成一体。卡住了就跳到下一章，读完一轮再回头。</li>
+  <li><strong>每读完一节就去做实验。</strong>本章末尾会指向对应的实验编号。只看不玩，理解会停留在"我好像懂了"。</li>
+  <li><strong>改参数，不要只读默认。</strong>实验里的每一个滑块都是可以改的。把囚徒困境的 T 从 5 调到 2，困境就消失了——这时候你才真正理解了它。</li>
+</ol>
+
+<div class="note math">
+  <span class="note-title">一句话总纲</span>
+  博弈论的全部内容，可以压缩成三个不断重复出现的动作：<strong>① 定义什么是"稳定"（均衡概念）；
+  ② 证明它存在（不动点定理）；③ 剔除不合理的那一些（精炼）</strong>。
+  九个章节本质上就是这三件事在不同信息结构下的重演。
+</div>
+
+<div class="pager"><span class="prev"></span>
+  <span class="next"><a href="ch1.html">下一章：什么是博弈 →</a></span></div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>博弈论 · 从入门到顶级 — 交互式教程。内容基于公开学术文献，仅供学习使用。</span>
+    <span><a href="refs.html">文献库</a> · <a href="glossary.html">术语表</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

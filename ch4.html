@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · 混合策略与均衡存在性 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 04</p>
+<h1>混合策略与均衡存在性</h1>
+<p class="lede">猜硬币没有纯策略均衡——但一定有均衡。Nash 用不动点定理证明了它。
+这章讲两件事：为什么要随机，以及凭什么保证均衡一定存在。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">混合策略：把"随机"变成策略</a></li>
+    <li><a href="#s2">期望支付怎么算</a></li>
+    <li><a href="#s3">无差异原理：混合均衡的计算钥匙</a></li>
+    <li><a href="#s4">为什么必须随机：猜硬币的解</a></li>
+    <li><a href="#s5">纳什存在性定理与不动点</a></li>
+    <li><a href="#s6">零和博弈与极小极大定理</a></li>
+    <li><a href="#s7">混合策略到底是什么意思（一场持续 30 年的争论）</a></li>
+    <li><a href="#s8">颤抖手精炼：均衡还要更稳健</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">4.1 混合策略：把"随机"变成策略</h2>
+<p><strong>混合策略（mixed strategy）</strong>就是在自己的纯策略上放一个概率分布，
+然后按这个分布随机抽一个来用。</p>
+<div class="formula">
+  σ<sub>i</sub> ∈ Δ(S<sub>i</sub>)　：给每个纯策略 s<sub>i</sub> 分配概率 σ<sub>i</sub>(s<sub>i</sub>) ≥ 0，总和为 1
+</div>
+<p>纯策略是混合策略的特例（某个策略概率 1，其余 0）。这很关键——
+<strong>允许混合，等于把有限的离散策略集合变成了连续的单形（simplex）</strong>，
+而连续性正是存在性定理需要的。</p>
+
+<h2 id="s2">4.2 期望支付怎么算</h2>
+<p>关键假设：<strong>各人的随机化是相互独立的</strong>。于是两个人都混合时，
+结果 (s<sub>1</sub>, s<sub>2</sub>) 出现的概率是 σ<sub>1</sub>(s<sub>1</sub>) × σ<sub>2</sub>(s<sub>2</sub>)。</p>
+<div class="formula">
+  u<sub>i</sub>(σ<sub>1</sub>, σ<sub>2</sub>) = Σ<sub>s<sub>1</sub></sub> Σ<sub>s<sub>2</sub></sub>
+  σ<sub>1</sub>(s<sub>1</sub>) · σ<sub>2</sub>(s<sub>2</sub>) · u<sub>i</sub>(s<sub>1</sub>, s<sub>2</sub>)
+</div>
+<p>注意这个公式对 σ 是<strong>多重线性</strong>的：固定对手的混合策略，
+你的期望支付是你自己混合概率的<strong>线性函数</strong>。
+线性是极值出现在端点、也是无差异原理成立的原因。</p>
+
+<h2 id="s3">4.3 无差异原理：混合均衡的计算钥匙</h2>
+<p>这是本章最实用的一句话，务必记住：</p>
+<div class="note math">
+  <span class="note-title">无差异原理（Indifference Principle）</span>
+  在混合策略纳什均衡中，如果一个人以<strong>正概率</strong>用了两个纯策略，
+  那么这两个纯策略<strong>必须给他相同的期望支付</strong>。<br>
+  为什么？如果一个更好，把概率全挪过去就变好了——那就不是均衡了。
+</div>
+
+<p>反过来用：<strong>你想求对手的混合概率，就让他对你用的两个策略无差异。</strong>
+这是解方程的全部技巧。</p>
+
+<h3>2×2 博弈的通用公式</h3>
+<p>设行参与者支付 [[a, b], [c, d]]（行 U/D，列 L/R），列参与者支付 [[e, f], [g, h]]。
+行以概率 p 选 U，列以概率 q 选 L。</p>
+<div class="formula">
+  让行参与者无差异（求 q）：　q·a + (1−q)·b = q·c + (1−q)·d<br>
+  ⟹　q* = (d − b) / (a − b − c + d)<br><br>
+  让列参与者无差异（求 p）：　p·e + (1−p)·g = p·f + (1−p)·h<br>
+  ⟹　p* = (h − g) / (e − f − g + h)
+</div>
+<div class="note tip">
+  <span class="note-title">手算口诀</span>
+  <strong>"求谁的概率，就让对面无差异。"</strong>
+  求列参与者的 q → 让行参与者无差异（用行的支付）。
+  求行参与者的 p → 让列参与者无差异（用列的支付）。
+  交叉的，别搞反。这是新手最常犯的错误。
+</div>
+
+<h2 id="s4">4.4 为什么必须随机：猜硬币的解</h2>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>乙：正面（概率 q）</th><th>乙：反面（1−q）</th></tr></thead>
+  <tbody>
+    <tr><th>甲：正面（概率 p）</th><td>1, −1</td><td>−1, 1</td></tr>
+    <tr><th>甲：反面（1−p）</th><td>−1, 1</td><td>1, −1</td></tr>
+  </tbody>
+</table>
+</div>
+<p>用无差异原理：甲以 p 选正面，要让<strong>乙</strong>对正反无差异。</p>
+<div class="formula">
+  乙出正面的期望：p·(−1) + (1−p)·1 = 1 − 2p<br>
+  乙出反面的期望：p·1 + (1−p)·(−1) = 2p − 1<br>
+  令二者相等：1 − 2p = 2p − 1　⟹　<b>p* = 1/2</b>
+</div>
+<p>对称地 q* = 1/2。<strong>混合策略纳什均衡：双方各以 1/2 随机化</strong>，
+每个人的期望支付都是 0（零和博弈的必然结果）。</p>
+
+<div class="note warn">
+  <span class="note-title">这里的随机不是"随便"</span>
+  是<strong>精确的 1/2</strong>。均衡的精妙之处是：<strong>你的概率刚好让对手无法占便宜，反之亦然</strong>。
+  偏离 1/2 的一方会被另一方利用。去 <a href="labs.html#lab-penny">实验 8</a> 被机器榨几次就明白了。
+</div>
+
+<h3>混合均衡的一般结构</h3>
+<p>一个有用的判断规则：在 2×2 博弈中，</p>
+<ul>
+  <li><strong>1 个纯策略均衡</strong> → 通常没有内部混合均衡（如囚徒困境）；</li>
+  <li><strong>2 个纯策略均衡</strong> → 通常还有 <strong>1 个混合均衡</strong>（如性别之战、猎鹿、斗鸡）；</li>
+  <li><strong>0 个纯策略均衡</strong> → 必有 <strong>1 个混合均衡</strong>（如猜硬币）。</li>
+</ul>
+<p>"通常"二字是认真的：它来自 Wilson (1971) 的<strong>奇数定理</strong><sup class="cite"><a href="refs.html#r119">[119]</a></sup>——
+<em>几乎所有</em>有限博弈（排除支付恰好相等之类的"退化"情形）都有<strong>奇数个</strong>均衡。退化博弈（如某人两个策略支付完全相同）可以有无穷多个均衡。</p>
+
+<h2 id="s5">4.5 纳什存在性定理与不动点</h2>
+<p>Nash 1950 年那篇只有两页的 PNAS 论文<sup class="cite"><a href="refs.html#r2">[2]</a></sup>，
+做了一件改变经济学的事：<strong>证明了均衡一定存在</strong>。在此之前，
+只有两人零和博弈有一般的解（von Neumann 的极小极大定理，见 4.6）；对一般的 n 人非零和博弈，没人知道它是否总有"解"。</p>
+
+<div class="formula">
+  <b>定理（Nash, 1950）</b><br>
+  任一有限博弈 G = ⟨N, (S<sub>i</sub>), (u<sub>i</sub>)⟩，
+  其中 |N| 有限、每个 S<sub>i</sub> 有限，<br>
+  在<strong>混合策略扩张</strong>下至少存在一个纳什均衡。
+</div>
+
+<h3>证明的两块积木（不要求掌握，但要记住名字）</h3>
+<ol>
+  <li><strong>最佳响应对应</strong>：BR(σ) = ×<sub>i</sub> BR<sub>i</sub>(σ<sub>−i</sub>)。
+    因为支付对 σ 连续、且对自己的混合概率是线性的，BR 是个<strong>上半连续（闭图）、非空、凸值</strong>的对应。</li>
+  <li><strong>Kakutani 不动点定理</strong><sup class="cite"><a href="refs.html#r129">[129]</a></sup>：一个从（欧氏空间中的）"非空紧凸集"到自身的上半连续、非空凸值对应，
+    必有一个不动点 σ* ∈ BR(σ*)。<br>
+    而 σ* ∈ BR(σ*) <strong>正好就是纳什均衡的定义</strong>。</li>
+</ol>
+<p>Nash 1951 年的长文<sup class="cite"><a href="refs.html#r3">[3]</a></sup>给了另一个基于 Brouwer 不动点定理的证明。
+策略是连续统（如报价可以是任意实数）时有两类推广：
+<strong>Debreu (1952)、Glicksberg (1952)、Fan (1952)</strong><sup class="cite"><a href="refs.html#r127">[127]</a></sup><sup class="cite"><a href="refs.html#r126">[126]</a></sup><sup class="cite"><a href="refs.html#r128">[128]</a></sup>
+证明：若策略集是欧氏空间中的<strong>非空紧凸集</strong>、支付对所有人的策略<strong>连续</strong>且对自身策略<strong>拟凹</strong>，
+则存在<strong>纯策略</strong>纳什均衡；而 Glicksberg (1952) 还证明了：只要策略集紧、支付连续，<strong>混合策略</strong>均衡就存在。</p>
+
+<div class="note math">
+  <span class="note-title">为什么"混合"是存在性证明的命门</span>
+  纯策略集 {U, D} 是<strong>两个孤立点</strong>——不连通、不凸，不动点定理用不上。
+  混合之后变成 [0,1] 上的连续区间，<strong>紧致且凸</strong>，Kakutani 才能生效。
+  <br>这就是为什么 Nash 必须引入混合策略才能让定理成立。这不是技巧，是必需。
+</div>
+
+<h2 id="s6">4.6 零和博弈与极小极大定理</h2>
+<p>对零和博弈（u<sub>1</sub> + u<sub>2</sub> ≡ 0），von Neumann 早在 1928 年就证明了核心结果<sup class="cite"><a href="refs.html#r107">[107]</a></sup>（后收入 1944 年的专著<sup class="cite"><a href="refs.html#r1">[1]</a></sup>）：</p>
+<div class="formula">
+  <b>极小极大定理</b>　max<sub>σ<sub>1</sub></sub> min<sub>σ<sub>2</sub></sub> u<sub>1</sub>(σ<sub>1</sub>,σ<sub>2</sub>)
+  = min<sub>σ<sub>2</sub></sub> max<sub>σ<sub>1</sub></sub> u<sub>1</sub>(σ<sub>1</sub>,σ<sub>2</sub>) = v*
+</div>
+<p>含义：</p>
+<ul>
+  <li>参与人 1 可以<strong>保证</strong>自己至少拿到 v*（不管对手怎么打）；</li>
+  <li>参与人 2 可以<strong>保证</strong>参与人 1 至多拿到 v*（即自己至少拿到 −v*）；</li>
+  <li>零和博弈的均衡值是唯一的，且<strong>均衡策略可互换</strong>（不像一般博弈）。</li>
+</ul>
+<p>注意：Nash 的定理是它的<strong>推广</strong>——非零和博弈里，"保证自己最少拿多少"这件事没意义了，
+但"没人想单方面改"依然有意义。这就是 Nash 的突破。</p>
+<p>扑克、围棋、星际争霸这类对抗性游戏都是零和（近似），这是 AI 在这些领域先取得突破的原因之一——
+零和博弈有唯一值，学习目标明确。</p>
+
+<h2 id="s7">4.7 混合策略到底是什么意思（一场持续 30 年的争论）</h2>
+<p>"理性人为什么要扔硬币？"这个问题困扰了博弈论几十年。至少四种解读：</p>
+<table class="plain">
+  <tr><th style="width:150px">解读</th><th>内容</th><th>问题</th></tr>
+  <tr><td><b>真的随机化</b></td><td>参与者真的掷骰子决定</td>
+      <td>为什么要随机？随机并不比确定性带来更高支付（在均衡中任何纯策略都一样好）</td></tr>
+  <tr><td><b>纯化解释<br>（purification）</b></td><td>每个人其实用纯策略，但<strong>别人不确定他用哪个</strong>，
+      混合策略描述的是别人的信念</td>
+      <td>Harsanyi (1973) 的纯化定理<sup class="cite"><a href="refs.html#r109">[109]</a></sup>支持这个解读，但要求支付受到连续分布的私有扰动</td></tr>
+  <tr><td><b>种群解释</b></td><td>不是一个人随机，而是<strong>一群人里有一部分人</strong>用这个策略</td>
+      <td>这是演化博弈（第八章）的自然解读，由 Maynard Smith 确立</td></tr>
+  <tr><td><b>认识论解释</b></td><td>混合策略均衡中的概率是<strong>对手对你行动的信念</strong>，不是你的随机化</td>
+      <td>Aumann &amp; Brandenburger (1995)<sup class="cite"><a href="refs.html#r10">[10]</a></sup> 系统发展了这一视角</td></tr>
+</table>
+
+<div class="note tip">
+  <span class="note-title">实用建议</span>
+  做题、建模时，用<strong>信念解释</strong>最不会出错：
+  "甲以 1/2 出正面"读作"乙认为甲出正面的概率是 1/2"。
+  做演化/大数据场景，用<strong>种群解释</strong>。
+  至于"人真的会随机吗"——实验证据是：<strong>人会尝试随机，但做得很差</strong>
+  （倾向于过度交替，见第九章的行为博弈论）。
+</div>
+
+<h2 id="s8">4.8 颤抖手精炼：均衡还要更稳健</h2>
+<p>纳什均衡（甚至 SPNE）仍然可能包含"依赖对手永不犯错"的均衡。
+Selten (1975) 提出了更严的要求<sup class="cite"><a href="refs.html#r46">[46]</a></sup>：</p>
+
+<div class="formula">
+  <b>颤抖手完美均衡（Trembling-Hand Perfect）</b><br>
+  给每个参与者的每个纯策略一个<strong>极小的犯错概率 ε &gt; 0</strong>（"手会抖"），
+  要求均衡在这个被扰动的博弈中依然近似成立；再令 ε → 0 取极限。
+</div>
+<p>直觉：<strong>如果对手偶尔会手滑按错，你的策略还是最优的吗？</strong>
+只有那些"对手犯点小错也不影响"的均衡才算数。</p>
+
+<h3>它砍掉了什么</h3>
+<p>考虑一个博弈，其中某个弱劣策略之所以被选中，只是因为对手<strong>永远不会</strong>犯某个特定错误。
+颤抖手精炼会把它砍掉——因为一旦对手有 ε 概率手滑，那个弱劣策略就真的劣了。</p>
+<p>更强的精炼还有 Myerson (1978) 的<strong>适当均衡（proper equilibrium）</strong><sup class="cite"><a href="refs.html#r47">[47]</a></sup>：
+要求犯错概率<em>按损失的严重程度排序</em>——代价更大的错误，其概率要比代价小的错误小一个数量级（ε-适当：若 s 比 s′ 差，则 σ(s) ≤ ε·σ(s′)）。</p>
+
+<div class="note math">
+  <span class="note-title">精炼之间的关系（小心"形式"）</span>
+  扩展式中：纳什均衡 ⊇ 子博弈精炼 ⊇ 序贯均衡 ⊇（扩展式 / 代理人标准式）颤抖手完美。<br>
+  标准式中：纳什均衡 ⊇ 颤抖手完美 ⊇ 适当均衡。<br>
+  注意两条链不能随便拼接：<strong>标准式</strong>的颤抖手完美均衡<em>不一定</em>是子博弈精炼的；
+  而适当均衡在任何对应的扩展式里都诱导出序贯均衡（van Damme 1984；Kohlberg &amp; Mertens 1986）<sup class="cite"><a href="refs.html#r134">[134]</a></sup><sup class="cite"><a href="refs.html#r135">[135]</a></sup>。
+  <br>这些精炼在有限博弈中<strong>都保证存在</strong>（Selten 1975；Myerson 1978）。
+  <strong>越强的概念排除的均衡越多、预测越尖锐，但也越依赖对"如何犯错"的具体假设，计算也越复杂。</strong>
+  这是一条贯穿整个博弈论的基本张力。现代实践中，研究者更常用"哪个精炼对这个具体问题有意义"，
+  而不是一味追求最强。
+</div>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-solver">
+    <span class="num">LAB 02</span><h3>2×2 求解器 + 最佳响应图</h3>
+    <p>把预设切到"猜硬币"，看最佳响应图——你会发现两条曲线在 (0.5, 0.5) 相交，且没有纯策略交点。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-penny">
+    <span class="num">LAB 08</span><h3>猜硬币：被机器榨干</h3>
+    <p>机器统计你的历史频率做最佳响应。你越有规律，输得越惨。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[2]</span>Nash, J. (1950). "Equilibrium Points in N-Person Games." <em>PNAS</em> 36(1), 48–49. — <b>两页纸，存在性定理，1994 年诺奖核心</b>。</li>
+  <li><span class="refnum">[3]</span>Nash, J. (1951). "Non-Cooperative Games." <em>Annals of Mathematics</em> 54(2), 286–295. — Brouwer 不动点证明。</li>
+  <li><span class="refnum">[1]</span>von Neumann, J. &amp; Morgenstern, O. (1944). <em>Theory of Games and Economic Behavior</em>. Princeton University Press. — 极小极大定理与期望效用理论。</li>
+  <li><span class="refnum">[46]</span>Selten, R. (1975). "Reexamination of the Perfectness Concept for Equilibrium Points in Extensive Games." <em>International Journal of Game Theory</em> 4(1), 25–55. — <b>颤抖手精炼</b>。</li>
+  <li><span class="refnum">[47]</span>Myerson, R.B. (1978). "Refinements of the Nash Equilibrium Concept." <em>IJGT</em> 7(2), 73–80. — <b>适当均衡</b>。</li>
+  <li><span class="refnum">[10]</span>Aumann, R.J. &amp; Brandenburger, A. (1995). "Epistemic Conditions for Nash Equilibrium." <em>Econometrica</em> 63(5), 1161–1180.</li>
+  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 2 章（纳什均衡与存在性）、第 3 章（混合策略）。</li>
+  <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press. — 第 3 章，对混合策略解读的讨论最深。</li>
+  <li><span class="refnum">[107]</span>von Neumann, J. (1928). "Zur Theorie der Gesellschaftsspiele." <em>Mathematische Annalen</em> 100, 295–320. — 极小极大定理原文。</li>
+  <li><span class="refnum">[109]</span>Harsanyi, J.C. (1973). "Games with Randomly Disturbed Payoffs: A New Rationale for Mixed-Strategy Equilibrium Points." <em>IJGT</em> 2(1), 1–23. — 纯化定理。</li>
+  <li><span class="refnum">[119]</span>Wilson, R. (1971). "Computing Equilibria of N-Person Games." <em>SIAM Journal on Applied Mathematics</em> 21(1), 80–87. — 奇数定理。</li>
+  <li><span class="refnum">[129]</span>Kakutani, S. (1941). "A Generalization of Brouwer's Fixed Point Theorem." <em>Duke Mathematical Journal</em> 8(3), 457–459.</li>
+  <li><span class="refnum">[126]</span>Glicksberg, I.L. (1952). "A Further Generalization of the Kakutani Fixed Point Theorem, with Application to Nash Equilibrium Points." <em>Proceedings of the AMS</em> 3(1), 170–174.</li>
+  <li><span class="refnum">[127]</span>Debreu, G. (1952). "A Social Equilibrium Existence Theorem." <em>PNAS</em> 38(10), 886–893.</li>
+  <li><span class="refnum">[128]</span>Fan, K. (1952). "Fixed-Point and Minimax Theorems in Locally Convex Topological Linear Spaces." <em>PNAS</em> 38(2), 121–126.</li>
+  <li><span class="refnum">[134]</span>van Damme, E. (1984). "A Relation between Perfect Equilibria in Extensive Form Games and Proper Equilibria in Normal Form Games." <em>IJGT</em> 13(1), 1–13.</li>
+  <li><span class="refnum">[135]</span>Kohlberg, E. &amp; Mertens, J.-F. (1986). "On the Strategic Stability of Equilibria." <em>Econometrica</em> 54(5), 1003–1037.</li>
+  <li><span class="refnum">[6]</span>Luce, R.D. &amp; Raiffa, H. (1957). <em>Games and Decisions</em>. Wiley. — 早期对随机化的哲学讨论。</li>
+  <li><span class="refnum">[18]</span>Binmore, K. (2007). <em>Playing for Real: A Text on Game Theory</em>. Oxford University Press. — 对精炼概念的批判性视角。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch3.html">← 上一章：动态博弈</a></span>
+  <span class="next"><a href="ch5.html">下一章：重复博弈与合作 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>04 · 混合策略与均衡存在性 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

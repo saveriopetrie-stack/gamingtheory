@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · 动态博弈与逆向归纳 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 03</p>
+<h1>动态博弈与逆向归纳</h1>
+<p class="lede">当行动有先后顺序时，纳什均衡会给出荒谬的答案。
+Selten 在 1965 年用一个概念修好了它——子博弈精炼。这章讲的就是"为什么威胁必须可信"。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">为什么纳什均衡在动态博弈里会失效</a></li>
+    <li><a href="#s2">扩展式：博弈树、信息集、策略的真正含义</a></li>
+    <li><a href="#s3">逆向归纳：从最后一刀往回推</a></li>
+    <li><a href="#s4">子博弈精炼纳什均衡（SPNE）</a></li>
+    <li><a href="#s5">承诺与可信性：怎么让威胁变真</a></li>
+    <li><a href="#s6">蜈蚣博弈：逆向归纳最尴尬的时刻</a></li>
+    <li><a href="#s7">连锁店悖论与有限重复的困境</a></li>
+    <li><a href="#s8">轮流出价：Rubinstein 议价模型</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">3.1 为什么纳什均衡在动态博弈里会失效</h2>
+<p>看一个经典例子：<strong>市场进入博弈</strong>。一家新公司想进入某市场，在位者可以容忍或打价格战。</p>
+
+<svg viewBox="0 0 680 250" style="width:100%;max-width:680px;display:block;margin:30px auto">
+  <g fill="none" stroke="var(--text-3)" stroke-width="1.6">
+    <line x1="80" y1="125" x2="470" y2="55"/>
+    <line x1="80" y1="125" x2="270" y2="195"/>
+    <line x1="270" y1="195" x2="470" y2="130"/>
+    <line x1="270" y1="195" x2="470" y2="215"/>
+  </g>
+  <circle cx="80" cy="125" r="9" fill="var(--accent)"/>
+  <circle cx="270" cy="195" r="9" fill="var(--accent-2)"/>
+  <circle cx="470" cy="130" r="6" fill="var(--text-3)"/>
+  <circle cx="470" cy="215" r="6" fill="var(--text-3)"/>
+  <circle cx="470" cy="55" r="6" fill="var(--text-3)"/>
+  <g font-family="-apple-system,PingFang SC,sans-serif" font-size="13" fill="var(--text)">
+    <text x="62" y="152">进入者</text>
+    <text x="250" y="226" fill="var(--text-2)">在位者</text>
+    <text x="250" y="78">不进入</text>
+    <text x="150" y="178">进入</text>
+    <text x="355" y="150">容忍</text>
+    <text x="355" y="224">开战</text>
+  </g>
+  <g font-family="ui-monospace,SF Mono,monospace" font-size="14" fill="var(--text)">
+    <text x="492" y="58">0 , 10</text>
+    <text x="492" y="134">5 , 5</text>
+    <text x="492" y="219">−1 , 0</text>
+  </g>
+  <text x="492" y="20" font-size="10.5" fill="var(--text-3)">（进入者 , 在位者）</text>
+</svg>
+<p class="matrix-cap">博弈树：大的彩色点是决策节点（左为进入者，中为在位者），小灰点是终点。支付顺序为 (进入者, 在位者)。</p>
+
+<p>把它写成标准式（记住：策略＝完整计划）：</p>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>在位者：容忍</th><th>在位者：开战</th></tr></thead>
+  <tbody>
+    <tr><th>进入者：进入</th><td class="br brc">5, 5</td><td>−1, 0</td></tr>
+    <tr><th>进入者：不进入</th><td class="brc">0, 10</td><td class="br brc">0, 10</td></tr>
+  </tbody>
+</table>
+<p class="matrix-cap">下划线法给出两个纳什均衡：(进入, 容忍) 和 (不进入, 开战)。进入者不进入时，在位者容忍或开战都得 10，所以两格都是在位者的最佳响应。</p>
+</div>
+
+<p>第二个均衡荒谬在哪？它说：<em>"在位者威胁说你敢进来我就打价格战"，进入者信了，于是没进来。</em>
+但问题是——<strong>如果进入者真的进来了，在位者打价格战只拿 0，容忍能拿 5</strong>。
+真到了那一步，在位者根本不会开战。这个威胁是<strong>不可置信的（incredible）</strong>。</p>
+
+<div class="note warn">
+  <span class="note-title">这就是纳什均衡的漏洞</span>
+  纳什均衡只检查"给定别人不变，你不想改"。但 (不进入, 开战) 里，在位者的"开战"只在
+  <em>永远不会被真用到</em>的路径上才显得合理。纳什均衡无法识破这种<strong>空洞威胁</strong>。
+</div>
+
+<h2 id="s2">3.2 扩展式：博弈树、信息集、策略的真正含义</h2>
+<h3>扩展式的六个零件</h3>
+<table class="plain">
+  <tr><th style="width:120px">零件</th><th>含义</th></tr>
+  <tr><td><b>节点 Node</b></td><td>某个参与人要做决定的时刻</td></tr>
+  <tr><td><b>枝 Branch</b></td><td>该时刻可选的行动</td></tr>
+  <tr><td><b>终点 Terminal</b></td><td>博弈结束，给出支付向量</td></tr>
+  <tr><td><b>信息集<br>Information Set</b></td><td>一组节点，参与人<strong>分不清自己在其中哪一个</strong>——虚线连起来</td></tr>
+  <tr><td><b>自然 Nature</b></td><td>虚拟参与人，按已知概率抽取"世界状态"（第六章的核心）</td></tr>
+  <tr><td><b>完美信息</b></td><td>所有信息集都是单点。等价于"轮到你时，之前发生的一切你都知道"</td></tr>
+</table>
+
+<h3>策略 ≠ 动作（再说一次，因为这章会咬人）</h3>
+<p>上例中，在位者的策略不是"容忍"或"开战"，而是<strong>"如果进入者进来了，我就容忍"</strong>——
+一个完整的、覆盖所有可能情况的计划。即使进入者最终没进来，这个计划也必须写清楚。</p>
+<div class="formula">
+  策略 s<sub>i</sub>：把 i 的<strong>每一个信息集</strong>映射到该集合上的一个行动
+</div>
+<p>这就是为什么上面的标准式表格里，在位者即使在"不进入"的分支下也要有策略。
+<b>你不为不可能发生的情况写计划，纳什均衡就检查不了它。</b>这是扩展式博弈最容易出错的地方。</p>
+
+<h2 id="s3">3.3 逆向归纳：从最后一刀往回推</h2>
+<p><strong>逆向归纳（Backward Induction）</strong>是解完美信息有限博弈最直接的方法：</p>
+<ol>
+  <li>找到最后一个决策节点，看该参与人在那里会选什么（选支付最高的）；</li>
+  <li>把这个节点<strong>替换成</strong>它对应的支付向量，相当于"删掉这棵子树"；</li>
+  <li>在缩小后的博弈里重复第 1 步，一路往回推到根节点。</li>
+</ol>
+<p>这个思想最早见于 Zermelo (1913) 对国际象棋的分析<sup class="cite"><a href="refs.html#r82">[82]</a></sup>，
+由 Kuhn (1953) 系统化为扩展式博弈的一般方法<sup class="cite"><a href="refs.html#r81">[81]</a></sup>。</p>
+
+<p>用进入博弈验证：在位者的节点是最后一步，在位者在 5（容忍）和 0（开战）之间选 5。
+把该节点替换成 (5,5)，剩下进入者在 5（进入）和 0（不进入）之间选 —— <strong>进入</strong>。
+唯一答案是 (进入, 容忍)，那个空洞威胁被消掉了。</p>
+
+<div class="note tip">
+  <span class="note-title">逆向归纳的两个前提</span>
+  ① <strong>完美信息</strong>（每个决策点都知道自己在哪）；② <strong>有限</strong>（有终点可以开始倒推）。
+  有信息集（即不完美信息）时逆向归纳会卡住，需要用序贯均衡之类的工具——那是第六章之后的事。
+</div>
+
+<h2 id="s4">3.4 子博弈精炼纳什均衡（SPNE）</h2>
+<p>Selten (1965) 把这个想法变成了正式定义<sup class="cite"><a href="refs.html#r4">[4]</a></sup>。</p>
+
+<h3>子博弈（Subgame）</h3>
+<p>从某个<strong>单点信息集</strong>的节点开始，包含它所有后继节点，且不切断任何信息集的那一整棵子树。</p>
+
+<h3>SPNE 的定义</h3>
+<div class="formula">
+  策略组合 s* 是 SPNE ⟺ 它在<strong>每一个子博弈</strong>上都诱导出一个纳什均衡
+</div>
+<p>换句话说：<strong>不只是整体上没人想改，而是走到任何一个岔路口时，都没人想改。</strong>
+这叫<strong>序贯理性（sequential rationality）</strong>——在任何可能被到达的地方都理性。</p>
+
+<div class="note math">
+  <span class="note-title">定理（完美信息有限博弈）</span>
+  在<strong>完美信息、有限、且不存在支付相等</strong>的博弈中，逆向归纳给出<strong>唯一的</strong> SPNE。
+  有支付相等时可能不唯一，但 SPNE 一定存在（Zermelo / Kuhn；见 Osborne &amp; Rubinstein 教材<sup class="cite"><a href="refs.html#r11">[11]</a></sup>）。
+</div>
+
+<p>回头看：为什么 (不进入, 开战) 不是 SPNE？因为"在位者"这个节点本身构成一个子博弈，
+在这个子博弈里，开战（0）不是对进入（5）的最佳响应。它在这个子博弈里就崩了。</p>
+
+<h2 id="s5">3.5 承诺与可信性：怎么让威胁变真</h2>
+<p>Schelling 的《冲突的战略》整本书就在讲一件事：<strong>博弈论里真正的力量来源，往往是你限制自己选择的能力</strong><sup class="cite"><a href="refs.html#r7">[7]</a></sup>。</p>
+
+<table class="plain">
+  <tr><th style="width:150px">手段</th><th>怎么做</th><th>例子</th></tr>
+  <tr><td><b>断后路</b></td><td>物理上取消自己的退路</td><td>项羽破釜沉舟；军队烧掉退路</td></tr>
+  <tr><td><b>改变支付</b></td><td>让"开战"对你变便宜</td><td>提前囤积产能，使价格战成本降低</td></tr>
+  <tr><td><b>建立声誉</b></td><td>让别人相信"你就是这样的人"</td><td>连锁店在前几个市场死战，后面就没人敢进（第五章）</td></tr>
+  <tr><td><b>授权/委托</b></td><td>把决策权交给一个激进的人</td><td>雇一个"疯子"谈判代表</td></tr>
+  <tr><td><b>合同与违约金</b></td><td>违约成本高到不可承受</td><td>最惠国条款、违约金条款</td></tr>
+</table>
+
+<div class="note tip">
+  <span class="note-title">反直觉的结论</span>
+  <strong>在博弈中，选择更多并不总是更好。</strong>能承诺"我一定开战"的在位者，
+  反而不必真的开战——因为威胁可信了，进入者根本不敢进来。
+  博弈论把这叫"策略性劣势的优势"（paradox of weakness）。
+</div>
+
+<h2 id="s6">3.6 蜈蚣博弈：逆向归纳最尴尬的时刻</h2>
+<p>两个人轮流决定"拿走"还是"继续"。继续会让总盘子变大，但对方可能先下手。
+这个博弈由 Rosenthal (1981) 提出<sup class="cite"><a href="refs.html#r48">[48]</a></sup>，下表支付取自 McKelvey &amp; Palfrey (1992) 六节点版本（×10）。</p>
+<table class="plain">
+  <tr><th>节点</th><th>决策者</th><th>在此拿走的支付 (P1, P2)</th><th>逆向归纳的预测</th></tr>
+  <tr><td>N1</td><td>玩家 1</td><td>(4, 1)</td><td><b>← 立即拿走</b></td></tr>
+  <tr><td>N2</td><td>玩家 2</td><td>(2, 8)</td><td>不会到达</td></tr>
+  <tr><td>N3</td><td>玩家 1</td><td>(16, 4)</td><td>不会到达</td></tr>
+  <tr><td>N4</td><td>玩家 2</td><td>(8, 32)</td><td>不会到达</td></tr>
+  <tr><td>N5</td><td>玩家 1</td><td>(64, 16)</td><td>不会到达</td></tr>
+  <tr><td>N6</td><td>玩家 2</td><td>(32, 128)</td><td>不会到达</td></tr>
+  <tr><td>终点</td><td>—</td><td>N6 也继续：(256, 64)</td><td>不会到达</td></tr>
+</table>
+<p>倒推：N6 时 P2 拿走得 128、继续只得 64，所以会拿走 → 于是 N5 时 P1 知道继续只能拿 32，不如现在拿 64 →
+N4 时 P2 知道继续只能拿 16，不如现在拿 32 → …… → <strong>N1 时 P1 立即拿走，得 4</strong>。</p>
+<p>结果：两人各拿 4 和 1；而如果一路继续到 N6，哪怕最后由 P2 拿走，也有 (32, 128)——双方都远好于 (4, 1)。</p>
+
+<div class="note warn">
+  <span class="note-title">但实验完全不这么跑</span>
+  McKelvey &amp; Palfrey (1992) 的经典实验里，四节点版本的蜈蚣博弈中
+  <strong>只有约 7% 的对局在第一个节点就结束</strong>，大多数人会继续若干步，也有少数人一直走到最后<sup class="cite"><a href="refs.html#r50">[50]</a></sup>。
+  这说明逆向归纳依赖的假设——"我知道你知道我知道……大家都理性"——在真人身上不成立。
+  <br><br>去 <a href="labs.html#lab-centipede">实验 4</a> 亲自试试：把对手的"继续概率"调到 60%，
+  你会发现<strong>立即拿走其实不是最佳策略</strong>——前提变了，结论就变了。
+</div>
+
+<h2 id="s7">3.7 连锁店悖论</h2>
+<p>一家连锁店在 20 个城市经营，每个城市都可能遇到一个进入者。
+逆向归纳说：在最后一个城市，在位者没有未来要保护，一定容忍 →
+于是倒数第二个城市也没理由开战 → …… → <strong>第一个城市就容忍，所有 20 个城市都被进入</strong>。
+这就是 Selten (1978) 的<strong>连锁店悖论</strong><sup class="cite"><a href="refs.html#r49">[49]</a></sup>。</p>
+<p>直觉上显然不对：现实中在位者<strong>确实会</strong>在前几个城市死战，从而吓退后面的人。
+两种解法：</p>
+<ol>
+  <li><strong>声誉效应</strong>：引入一点点"在位者可能是疯子（就是喜欢打仗）"的不确定性，
+    逆向归纳的结论就会反转。Kreps &amp; Wilson (1982) 与 Milgrom &amp; Roberts (1982) 证明了这一点<sup class="cite"><a href="refs.html#r110">[110]</a></sup><sup class="cite"><a href="refs.html#r111">[111]</a></sup>
+    （同期的 Kreps, Milgrom, Roberts &amp; Wilson (1982) 对有限次囚徒困境给出了同一逻辑<sup class="cite"><a href="refs.html#r54">[54]</a></sup>）——
+    这是博弈论最优雅的结果之一，第五章会详讲。</li>
+  <li><strong>放弃逆向归纳</strong>：承认真人不做这么深的递归推理（第九章的 k 层推理）。</li>
+</ol>
+
+<h2 id="s8">3.8 轮流出价：Rubinstein 议价模型</h2>
+<p>两个人分一块蛋糕，轮流报价。谁先拒绝谁就等到下一轮，
+但蛋糕会因为等待而缩水（折现因子 δ）。Rubinstein (1982) 证明<sup class="cite"><a href="refs.html#r51">[51]</a></sup>：</p>
+<div class="formula">
+  无限期轮流出价博弈有<strong>唯一</strong>的 SPNE：<br>
+  先报价者得到　1 / (1 + δ)　，后报价者得到　δ / (1 + δ)
+</div>
+<p>含义极其干净：</p>
+<ul>
+  <li>δ → 1（双方都极有耐心）→ 分成趋近 <strong>50 : 50</strong>；</li>
+  <li>δ → 0（有人极不耐烦）→ 先报价者几乎拿走全部；</li>
+  <li><strong>先动优势</strong>确实存在，但会随耐心消失而消失。</li>
+</ul>
+<p>这个模型是劳动经济学议价、国际谈判、供应链谈判的理论基准，
+也是"为什么拖延会让你吃亏"的数学证明。Rubinstein 本人是
+Osborne &amp; Rubinstein《A Course in Game Theory》<sup class="cite"><a href="refs.html#r11">[11]</a></sup>的作者之一。</p>
+
+<div class="note math">
+  <span class="note-title">本章收束</span>
+  动态博弈的全部要点压缩成一句：
+  <strong>纳什均衡只检查"整体上稳不稳"，SPNE 还要检查"走到每个岔路口时稳不稳"。</strong>
+  而检查的工具就是逆向归纳——从最后一刀往回推。
+</div>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-centipede">
+    <span class="num">LAB 04</span><h3>蜈蚣博弈</h3>
+    <p>亲自体验"理论说立即拿走，但你就是忍不住继续"的撕裂感。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-ultimatum">
+    <span class="num">LAB 03</span><h3>最后通牒博弈</h3>
+    <p>这是议价博弈的极简版。逆向归纳预测"给一分钱对方也会接受"——试试看。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[4]</span>Selten, R. (1965). "Spieltheoretische Behandlung eines Oligopolmodells mit Nachfrageträgheit." <em>Zeitschrift für die gesamte Staatswissenschaft</em> 121, 301–324, 667–689. — <b>子博弈精炼的原创论文</b>。</li>
+  <li><span class="refnum">[81]</span>Kuhn, H.W. (1953). "Extensive Games and the Problem of Information." In Kuhn &amp; Tucker (eds.), <em>Contributions to the Theory of Games II</em>. Princeton University Press.</li>
+  <li><span class="refnum">[82]</span>Zermelo, E. (1913). "Über eine Anwendung der Mengenlehre auf die Theorie des Schachspiels." <em>Proceedings of the Fifth International Congress of Mathematicians</em>.</li>
+  <li><span class="refnum">[7]</span>Schelling, T.C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press.</li>
+  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 6 章扩展式博弈。</li>
+  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 3 章扩展式博弈与子博弈精炼，第 4 章多阶段博弈应用。</li>
+  <li><span class="refnum">[19]</span>Dixit, A., Skeath, S. &amp; Reiley, D. (2015). <em>Games of Strategy</em> (4th ed.). W.W. Norton. — 第 3 章，最易读的博弈树讲解。</li>
+  <li><span class="refnum">[49]</span>Selten, R. (1978). "The Chain Store Paradox." <em>Theory and Decision</em> 9(2), 127–159.</li>
+  <li><span class="refnum">[50]</span>McKelvey, R.D. &amp; Palfrey, T.R. (1992). "An Experimental Study of the Centipede Game." <em>Econometrica</em> 60(4), 803–836.</li>
+  <li><span class="refnum">[110]</span>Kreps, D.M. &amp; Wilson, R. (1982). "Reputation and Imperfect Information." <em>Journal of Economic Theory</em> 27(2), 253–279. — 连锁店悖论的声誉解。</li>
+  <li><span class="refnum">[111]</span>Milgrom, P. &amp; Roberts, J. (1982). "Predation, Reputation, and Entry Deterrence." <em>Journal of Economic Theory</em> 27(2), 280–312.</li>
+  <li><span class="refnum">[54]</span>Kreps, D., Milgrom, P., Roberts, J. &amp; Wilson, R. (1982). "Rational Cooperation in the Finitely Repeated Prisoners' Dilemma." <em>Journal of Economic Theory</em> 27(2), 245–252.</li>
+  <li><span class="refnum">[51]</span>Rubinstein, A. (1982). "Perfect Equilibrium in a Bargaining Model." <em>Econometrica</em> 50(1), 97–109.</li>
+  <li><span class="refnum">[48]</span>Rosenthal, R. (1981). "Games of Perfect Information, Predatory Pricing and the Chain-Store Paradox." <em>JET</em> 25(1), 92–100. — 蜈蚣博弈的出处。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch2.html">← 上一章：纳什均衡</a></span>
+  <span class="next"><a href="ch4.html">下一章：混合策略与存在性 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>03 · 动态博弈与逆向归纳 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

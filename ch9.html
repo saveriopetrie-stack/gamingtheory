@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · 行为博弈论与前沿 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 09</p>
+<h1>行为博弈论与前沿</h1>
+<p class="lede">前八章建立的标准理论，在实验室里被反复打脸。
+这章讲它怎么被打脸、理论如何修正自己，以及这个领域今天正在往哪走。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">标准理论的三次失败</a></li>
+    <li><a href="#s2">最后通牒：最著名的反例</a></li>
+    <li><a href="#s3">社会偏好：把公平写进效用函数</a></li>
+    <li><a href="#s4">有限理性：人只能想两三步</a></li>
+    <li><a href="#s5">随机最优反应 QRE</a></li>
+    <li><a href="#s6">前沿一：算得出均衡吗</a></li>
+    <li><a href="#s7">前沿二：AI 与多智能体</a></li>
+    <li><a href="#s8">前沿三：信息设计、全局博弈、大模型</a></li>
+    <li><a href="#s9">接下来读什么</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">9.1 标准理论的三次失败</h2>
+<table class="plain">
+  <tr><th style="width:150px">博弈</th><th>理论预测</th><th>实验观察</th><th>说明什么</th></tr>
+  <tr><td><b>最后通牒</b></td><td>提议者给最小单位，回应者接受任何正数</td>
+      <td>众数出价约 50%，低于 20% 的出价约半数被拒</td><td>人在乎公平，不只在乎钱</td></tr>
+  <tr><td><b>蜈蚣博弈</b></td><td>第一个节点立即拿走</td><td>极少数人这么做，多数会继续</td><td>人不做无限层递归推理</td></tr>
+  <tr><td><b>公共品博弈</b></td><td>搭便车，贡献为 0</td>
+      <td>首轮平均贡献 40%–60%，随轮次衰减；有惩罚机制时不衰减</td><td>有条件合作者 + 惩罚意愿</td></tr>
+</table>
+<p>这些不是"小偏差"。它们是<strong>系统性的、可重复的、跨文化的</strong>。
+Camerer 的《Behavioral Game Theory》<sup class="cite"><a href="refs.html#r31">[31]</a></sup>
+系统整理了上百个这样的实验。</p>
+
+<div class="note warn">
+  <span class="note-title">这不意味着博弈论错了</span>
+  标准理论的价值是<strong>基准</strong>。没有它，你连"偏了多少"都说不出来。
+  行为博弈论的做法是：<strong>保留博弈论的结构，替换掉关于"人"的假设</strong>。
+  换掉支付函数（加公平项）→ 社会偏好理论；
+  换掉理性假设（限推理层数）→ 层级推理理论；
+  换掉最优化（加噪声）→ QRE。
+  三种修法都在本章。
+</div>
+
+<h2 id="s2">9.2 最后通牒：最著名的反例</h2>
+<p>Güth, Schmittberger &amp; Schwarze (1982) 的这个实验<sup class="cite"><a href="refs.html#r73">[73]</a></sup>
+设计极其简单，却深刻地改变了整个学科。</p>
+<div class="grid g2">
+  <div class="card-quiet">
+    <h4 style="margin-top:0">子博弈精炼的预测</h4>
+    <p style="margin:0">回应者的最优：接受任何 &gt; 0 的出价（因为拒绝得 0）。
+      提议者知道这点 → 给最小单位。<br><b>预测：出价 ≈ 0，全部接受。</b></p>
+  </div>
+  <div class="card-quiet">
+    <h4 style="margin-top:0">实验观察</h4>
+    <p style="margin:0">众数出价 <b>50%</b>，中位数 40%–50%，平均约 30%–40%；
+      低于 20% 的出价<b>约一半被拒绝</b>。<br>被拒时提议者拿到 <b>0</b>。</p>
+  </div>
+</div>
+
+<h3>跨文化证据</h3>
+<p>Henrich 等人 (2001) 在 15 个小规模社会做了同一实验<sup class="cite"><a href="refs.html#r74">[74]</a></sup>：
+平均出价从约 26%（秘鲁 Machiguenga 人）到约 58%（印尼 Lamalera 捕鲸人）不等，<strong>没有一组的行为接近"理性人"预测</strong>。
+更关键的是，<strong>市场一体化程度越高、日常合作规模越大的社会，出价越接近公平</strong>。
+这说明公平感不是"天生的常数"，而是<em>与经济结构共同演化出来的规范</em>——
+这正好接上第八章 Young 的惯例演化理论。</p>
+
+<div class="note tip">
+  <span class="note-title">自己当一回回应者</span>
+  <a href="labs.html#lab-ultimatum">实验 3</a> 里可以切换到"你是回应者"模式。
+  当机器给你 3 元时，你真的会接受吗？<strong>你的犹豫本身就是数据。</strong>
+</div>
+
+<h2 id="s3">9.3 社会偏好：把公平写进效用函数</h2>
+<p>修法一：<strong>保留最优化框架，但改效用函数</strong>——人会为公平付出代价。</p>
+
+<h3>Rabin (1993)：互惠</h3>
+<p>Rabin 的模型<sup class="cite"><a href="refs.html#r75">[75]</a></sup>核心是：
+<strong>你对我的善意程度，决定我愿意回报你多少。</strong>
+形式上是把"我认为你对我有多好"直接写进我的效用函数，
+形成一个"善意—回报"的均衡概念（<em>fairness equilibrium</em>）。</p>
+
+<h3>Fehr &amp; Schmidt (1999)：不公平厌恶</h3>
+<p>更简洁、更常用的模型<sup class="cite"><a href="refs.html#r76">[76]</a></sup>：</p>
+<div class="formula">
+  U<sub>i</sub> = x<sub>i</sub>
+  − α<sub>i</sub> · (1/(n−1)) · Σ<sub>j≠i</sub> max( x<sub>j</sub> − x<sub>i</sub>, 0 )
+  − β<sub>i</sub> · (1/(n−1)) · Σ<sub>j≠i</sub> max( x<sub>i</sub> − x<sub>j</sub>, 0 )
+</div>
+<ul>
+  <li>第二项：<strong>嫉妒</strong>（我比别人少，我不爽），系数 α；</li>
+  <li>第三项：<strong>内疚</strong>（我比别人多，我也不爽），系数 β；</li>
+  <li>典型估计：<strong>α ≈ 0.8，β ≈ 0.3</strong>，且 β &lt; α —— <em>嫉妒比内疚强烈得多</em>。</li>
+</ul>
+<p>这个模型只有两个参数，却能同时解释最后通牒、公共品博弈、礼物交换博弈、
+锦标赛中的 sabotage 等一大堆现象。它现在是应用经济学的标准工具之一。</p>
+<p>另一个常用模型是 Bolton &amp; Ockenfels (2000) 的 ERC 模型<sup class="cite"><a href="refs.html#r99">[99]</a></sup>，
+只关心自己的<strong>相对份额</strong>，不关心别人的绝对水平。</p>
+
+<h2 id="s4">9.4 有限理性：人只能想两三步</h2>
+<p>修法二：<strong>保留博弈结构，但限制推理深度。</strong></p>
+
+<h3>选美竞赛与 p-选美</h3>
+<p>Keynes 的著名比喻：报纸选美不是选你认为最美的，而是选<em>你认为大多数人会认为最美的</em>。
+Nagel (1995) 把它变成实验<sup class="cite"><a href="refs.html#r78">[78]</a></sup>：
+所有人报一个 0–100 的数，最接近平均数的 p 倍（p = 2/3 或 1/2）的人获胜。</p>
+<ul>
+  <li>纳什均衡：<strong>所有人都报 0</strong>（无限层推理）；</li>
+  <li>实际：多数人的推理只有 <strong>0 到 3 层</strong>（p = 2/3 时对应 50 → 33 → 22 → 15…），
+    选择的尖峰集中在 <strong>1 层和 2 层</strong>（约 33 和 22），很少有人超过 3 层。</li>
+</ul>
+
+<h3>层级推理（Level-k）与认知层级（Cognitive Hierarchy）</h3>
+<div class="formula">
+  <b>L0</b>：不推理，随机（或按 naive 规则）选择<br>
+  <b>L1</b>：对 L0 做最佳响应<br>
+  <b>L2</b>：对 L1 做最佳响应　……
+</div>
+<p>Stahl &amp; Wilson (1995)<sup class="cite"><a href="refs.html#r80">[80]</a></sup> 提出 level-k 模型；
+Camerer, Ho &amp; Chong (2004)<sup class="cite"><a href="refs.html#r79">[79]</a></sup> 提出
+<strong>认知层级（CH）模型</strong>，假设人群中不同层级的人按泊松分布混合；
+第 k 层的人对<em>所有更低层级</em>（0 到 k−1）做最佳响应，并按泊松分布的相对比例估计他们的占比——
+也就是说，每个人都<strong>低估了别人的推理深度</strong>，而不是知道真实分布。<strong>CH 模型在大量一次性博弈中的预测优于纳什均衡</strong>——
+包括那些纳什均衡预测得很差的博弈。</p>
+
+<div class="note math">
+  <span class="note-title">一个重要的实践含义</span>
+  在<strong>一次性、陌生、无反馈</strong>的博弈里（比如新市场的首次接触、
+  陌生对手的一次性谈判），用 <strong>CH / level-k</strong> 预测通常比纳什均衡准。<br>
+  在<strong>重复、有反馈、有学习机会</strong>的博弈里，纳什均衡/演化结果更准。<br>
+  <strong>先判断博弈属于哪一类，再选工具。</strong>这是实践者最重要的判断力。
+</div>
+
+<h2 id="s5">9.5 随机最优反应 QRE</h2>
+<p>修法三：<strong>保留最优化，但允许人以概率犯错。</strong>
+McKelvey &amp; Palfrey (1995) 的<strong>量化反应均衡（Quantal Response Equilibrium）</strong><sup class="cite"><a href="refs.html#r77">[77]</a></sup>：</p>
+<div class="formula">
+  P(选 a) = exp( λ · û(a) ) / Σ<sub>a′</sub> exp( λ · û(a′) )
+</div>
+<ul>
+  <li>λ → 0：完全随机（完全不理性）；</li>
+  <li>λ → ∞：退化为纳什均衡（完全理性）；</li>
+  <li>λ 有限：<strong>支付更高的行动更可能被选，但不是必然被选。</strong></li>
+</ul>
+<p>QRE 的好处：<strong>它保留了均衡的结构，又能解释实验中"所有人都在纳什均衡附近但不精确"的现象</strong>，
+而且它经常预测出<em>多重均衡中实际会发生的那一个</em>。
+它现在是实验经济学和计量结构模型的标准工具。</p>
+
+<h2 id="s6">9.6 前沿一：算得出均衡吗</h2>
+<p>Nash 证明了均衡<strong>存在</strong>，但没说能不能<strong>算出来</strong>。
+这个问题直到 2000 年代才有答案，而且答案让人不安。</p>
+
+<div class="note math">
+  <span class="note-title">Daskalakis–Goldberg–Papadimitriou (2009)</span>
+  计算一个纳什均衡是 <strong>PPAD-完全</strong>的<sup class="cite"><a href="refs.html#r96">[96]</a></sup>。
+  <br>PPAD 是一类"解一定存在，但不一定好找"的问题。
+  Chen, Deng &amp; Teng (2009) 进一步证明<strong>连两人博弈也是 PPAD-完全的</strong><sup class="cite"><a href="refs.html#r116">[116]</a></sup>。
+  这意味着：<strong>很可能不存在通用的多项式时间算法能算出一般博弈的纳什均衡</strong>（除非 PPAD ⊆ P，通常认为不太可能）。
+</div>
+<p>这对博弈论是个哲学冲击：<strong>如果连最强大的计算机都算不出均衡，
+凭什么认为参与者能"达到"均衡？</strong>
+这直接推动了对学习算法、近似均衡、以及"哪些博弈结构是可处理的"的研究。</p>
+<p>可处理的重要情形：<strong>两人零和博弈</strong>（线性规划）、<strong>相关均衡</strong>（本身就是线性规划的可行解）、
+以及一些有特殊结构的博弈（如低秩博弈、对称网络拥塞博弈）。
+但要小心：一般的<strong>势博弈 / 拥塞博弈</strong>虽然保证有纯策略均衡，找到它却是 <strong>PLS-完全</strong>的（Fabrikant, Papadimitriou &amp; Talwar 2004<sup class="cite"><a href="refs.html#r123">[123]</a></sup>）。
+这也是算法博弈论兴起的技术根源<sup class="cite"><a href="refs.html#r27">[27]</a></sup><sup class="cite"><a href="refs.html#r29">[29]</a></sup>。</p>
+
+<h2 id="s7">9.7 前沿二：AI 与多智能体</h2>
+<p>近十年博弈论最激动人心的进展，来自人工智能。</p>
+
+<h3>完美信息：自我博弈</h3>
+<p>DeepMind 的 <strong>AlphaZero</strong> 用<strong>自我博弈 + 深度强化学习</strong>
+在围棋、国际象棋、将棋上超越人类<sup class="cite"><a href="refs.html#r92">[92]</a></sup>。
+从博弈论看，它逼近的是<strong>纳什均衡策略</strong>——但用的是搜索和函数逼近，不是求解不动点。</p>
+
+<h3>不完美信息：反事实后悔最小化（CFR）</h3>
+<p>扑克是不完全信息博弈（你看不到对手的牌），策略空间巨大。
+Brown &amp; Sandholm 的 <strong>Libratus</strong>（2017，一对一无限注德州扑克）
+和 <strong>Pluribus</strong>（2019，六人桌）都击败了人类顶级职业选手<sup class="cite"><a href="refs.html#r91">[91]</a></sup><sup class="cite"><a href="refs.html#r97">[97]</a></sup>。</p>
+<p>核心技术是 <strong>CFR（Counterfactual Regret Minimization）</strong>——
+它正是第八章讲的<strong>后悔匹配</strong>在扩展式博弈上的推广。
+<strong>从 1950 年代 Hannan 与 Blackwell 的无悔思想，到 2000 年 Hart &amp; Mas-Colell 的后悔匹配，再到 2007 年的 CFR<sup class="cite"><a href="refs.html#r115">[115]</a></sup>，理论成了今天打败人类扑克冠军的算法核心。</strong>
+理论与应用之间这条长链，是博弈论最迷人的地方。</p>
+
+<h3>多智能体：协作与涌现</h3>
+<p>《星际争霸 II》的 AlphaStar<sup class="cite"><a href="refs.html#r93">[93]</a></sup>
+展示了多个智能体在复杂环境中产生策略多样性。
+但这里碰到了真正的开放问题：<strong>多个独立学习的智能体，什么时候会收敛？
+会不会陷入互相伤害的循环？</strong></p>
+<p>Dafoe 等人 (2020) 系统列出了<strong>协作 AI 的开放问题</strong><sup class="cite"><a href="refs.html#r94">[94]</a></sup>：
+如何保证智能体之间达成互利的均衡、如何避免"承诺问题"、
+如何让 AI 理解人类的信号博弈。<strong>这些问题本质上是博弈论问题，
+而且是目前 AI 安全讨论中最核心的部分之一。</strong></p>
+
+<h2 id="s8">9.8 前沿三：信息设计、全局博弈、大模型</h2>
+<h3>信息设计 / 贝叶斯劝说</h3>
+<p>传统机制设计是"定规则"。<strong>信息设计</strong>问的是反过来的一面：
+<strong>我能不能只通过"决定让你看到什么信息"来影响你的决策？</strong></p>
+<p>Kamenica &amp; Gentzkow (2011) 的<strong>贝叶斯劝说（Bayesian Persuasion）</strong><sup class="cite"><a href="refs.html#r95">[95]</a></sup>
+给出了完整框架：发送者承诺一个<strong>信号结构</strong>（在什么状态下给接收者什么信号），
+接收者按贝叶斯法则更新信念并行动。发送者最优化自己的期望收益。</p>
+<p>它解释了大量现实现象：检方选择性披露证据、平台选择性推荐内容、
+企业设计产品信息披露策略。<strong>这是近十年机制设计最热门的方向。</strong></p>
+
+<h3>全局博弈（Global Games）</h3>
+<p>前面说过，一点点不确定性可以彻底改变结论。由 Carlsson &amp; van Damme (1993) 提出<sup class="cite"><a href="refs.html#r120">[120]</a></sup>、经 Morris &amp; Shin 发展的
+<strong>全局博弈</strong>框架<sup class="cite"><a href="refs.html#r98">[98]</a></sup>
+把这个想法用到极致：给博弈加上极小的"基本面噪声 + 私有信号噪声"，
+多重均衡就会<strong>塌缩成唯一均衡</strong>。
+它被广泛用于解释货币危机、银行挤兑、协调攻击——
+这些"突然崩盘"的现象在无噪声模型里非常难解释。</p>
+
+<h3>大模型作为博弈参与者</h3>
+<p>最新的前沿：LLM agent 之间的博弈行为。初步研究显示
+大模型在多轮谈判、囚徒困境、信任博弈中表现出与人类<strong>部分相似但也有系统性差异</strong>的行为模式。
+这个方向还很新，方法论也不成熟——<strong>建议保持关注，但别把早期结论当定论。</strong></p>
+
+<h2 id="s9">9.9 接下来读什么</h2>
+<h3>按你的目标选路</h3>
+<table class="plain">
+  <tr><th style="width:150px">目标</th><th>推荐路径</th><th>时长</th></tr>
+  <tr><td><b>能读懂论文、会用概念</b></td>
+      <td>Gibbons《Game Theory for Applied Economists》<sup class="cite"><a href="refs.html#r17">[17]</a></sup> → 本教程实验馆全部跑一遍</td>
+      <td>4–6 周</td></tr>
+  <tr><td><b>经济学/商科研究生水平</b></td>
+      <td>MIT OCW 14.12（Yildiz）→ Osborne &amp; Rubinstein<sup class="cite"><a href="refs.html#r11">[11]</a></sup> → Mas-Colell–Whinston–Green 第 7–9 章<sup class="cite"><a href="refs.html#r14">[14]</a></sup></td>
+      <td>一学期</td></tr>
+  <tr><td><b>做理论研究的水平</b></td>
+      <td>Fudenberg &amp; Tirole<sup class="cite"><a href="refs.html#r12">[12]</a></sup> + Myerson<sup class="cite"><a href="refs.html#r13">[13]</a></sup> 双线并行，配合 MIT OCW 14.126</td>
+      <td>一至两年</td></tr>
+  <tr><td><b>拍卖 / 市场设计</b></td>
+      <td>Krishna<sup class="cite"><a href="refs.html#r24">[24]</a></sup> → Milgrom<sup class="cite"><a href="refs.html#r25">[25]</a></sup> → Börgers<sup class="cite"><a href="refs.html#r26">[26]</a></sup></td>
+      <td>一学期</td></tr>
+  <tr><td><b>计算机 / AI 方向</b></td>
+      <td>MIT OCW 6.254 → Shoham &amp; Leyton-Brown<sup class="cite"><a href="refs.html#r28">[28]</a></sup> → Roughgarden<sup class="cite"><a href="refs.html#r29">[29]</a></sup> → Nisan et al.<sup class="cite"><a href="refs.html#r27">[27]</a></sup></td>
+      <td>一学期</td></tr>
+  <tr><td><b>实验 / 行为方向</b></td>
+      <td>Camerer<sup class="cite"><a href="refs.html#r31">[31]</a></sup> → Kagel &amp; Roth 手册<sup class="cite"><a href="refs.html#r36">[36]</a></sup></td>
+      <td>一学期</td></tr>
+</table>
+
+<h3>三条反复被验证的学习原则</h3>
+<ol>
+  <li><strong>做题，不要只读。</strong>博弈论是技能不是知识。每章至少手算 5 个博弈。</li>
+  <li><strong>从一个领域切入。</strong>你喜欢拍卖就专攻拍卖，喜欢演化就专攻演化。
+    全面铺开的人往往半途而废。</li>
+  <li><strong>找一篇你最想复现的论文，从头推一遍。</strong>
+    这是从"学过"到"会用"的唯一分界线。</li>
+</ol>
+
+<div class="note math">
+  <span class="note-title">全书收束：如果你只记住四句话</span>
+  ① <strong>博弈论是关于"相互依赖的决策"的学科</strong>——你的最优依赖我，反之亦然。<br>
+  ② <strong>均衡是"没人想单方面改变"的状态</strong>，不是"大家都满意"的状态。<br>
+  ③ <strong>均衡的存在靠不动点定理，均衡的合理性靠精炼</strong>——
+     存在性和说服力是两件不同的事。<br>
+  ④ <strong>理论是基准，实验是检验，演化是备份解释</strong>——
+     三者凑齐，你才算真的懂了一个结论。
+</div>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-ultimatum">
+    <span class="num">LAB 03</span><h3>最后通牒博弈</h3>
+    <p>亲自体验"理性预测"和你真实行为之间的裂痕。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-quiz">
+    <span class="num">LAB 10</span><h3>12 题总自测</h3>
+    <p>检验九章下来你真正留下了什么。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[31]</span>Camerer, C.F. (2003). <em>Behavioral Game Theory: Experiments in Strategic Interaction</em>. Princeton University Press. — <b>行为博弈论的标准教科书</b>。</li>
+  <li><span class="refnum">[73]</span>Güth, W., Schmittberger, R. &amp; Schwarze, B. (1982). "An Experimental Analysis of Ultimatum Bargaining." <em>Journal of Economic Behavior &amp; Organization</em> 3(4), 367–388.</li>
+  <li><span class="refnum">[74]</span>Henrich, J. et al. (2001). "In Search of Homo Economicus: Behavioral Experiments in 15 Small-Scale Societies." <em>AER</em> 91(2), 73–78.</li>
+  <li><span class="refnum">[75]</span>Rabin, M. (1993). "Incorporating Fairness into Game Theory and Economics." <em>AER</em> 83(5), 1281–1302.</li>
+  <li><span class="refnum">[76]</span>Fehr, E. &amp; Schmidt, K.M. (1999). "A Theory of Fairness, Competition and Cooperation." <em>QJE</em> 114(3), 817–868.</li>
+  <li><span class="refnum">[99]</span>Bolton, G.E. &amp; Ockenfels, A. (2000). "ERC: A Theory of Equity, Reciprocity, and Competition." <em>AER</em> 90(1), 166–193.</li>
+  <li><span class="refnum">[78]</span>Nagel, R. (1995). "Unraveling in Guessing Games: An Experimental Study." <em>AER</em> 85(5), 1313–1326.</li>
+  <li><span class="refnum">[80]</span>Stahl, D.O. &amp; Wilson, P.W. (1995). "On Players' Models of Other Players: Theory and Experimental Evidence." <em>Games and Economic Behavior</em> 10(1), 218–254.</li>
+  <li><span class="refnum">[79]</span>Camerer, C.F., Ho, T.-H. &amp; Chong, J.-K. (2004). "A Cognitive Hierarchy Model of Games." <em>QJE</em> 119(3), 861–898.</li>
+  <li><span class="refnum">[77]</span>McKelvey, R.D. &amp; Palfrey, T.R. (1995). "Quantal Response Equilibria for Normal Form Games." <em>Games and Economic Behavior</em> 10(1), 6–38.</li>
+  <li><span class="refnum">[96]</span>Daskalakis, C., Goldberg, P.W. &amp; Papadimitriou, C.H. (2009). "The Complexity of Computing a Nash Equilibrium." <em>SIAM Journal on Computing</em> 39(1), 195–259. — <b>PPAD-完全性</b>。</li>
+  <li><span class="refnum">[91]</span>Brown, N. &amp; Sandholm, T. (2018). "Superhuman AI for Heads-Up No-Limit Poker: Libratus Beats Top Professionals." <em>Science</em> 359(6374), 418–424.</li>
+  <li><span class="refnum">[97]</span>Brown, N. &amp; Sandholm, T. (2019). "Superhuman AI for Multiplayer Poker." <em>Science</em> 365(6456), 885–890.</li>
+  <li><span class="refnum">[92]</span>Silver, D. et al. (2018). "A General Reinforcement Learning Algorithm That Masters Chess, Shogi, and Go Through Self-Play." <em>Science</em> 362(6419), 1140–1144.</li>
+  <li><span class="refnum">[93]</span>Vinyals, O. et al. (2019). "Grandmaster Level in StarCraft II Using Multi-Agent Reinforcement Learning." <em>Nature</em> 575, 350–354.</li>
+  <li><span class="refnum">[94]</span>Dafoe, A. et al. (2020). "Open Problems in Cooperative AI." <em>arXiv:2012.08630</em>.</li>
+  <li><span class="refnum">[95]</span>Kamenica, E. &amp; Gentzkow, M. (2011). "Bayesian Persuasion." <em>American Economic Review</em> 101(6), 2590–2615.</li>
+  <li><span class="refnum">[98]</span>Morris, S. &amp; Shin, H.S. (2003). "Global Games: Theory and Applications." In <em>Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress</em>, Vol. 1. Cambridge University Press, 56–114.</li>
+  <li><span class="refnum">[120]</span>Carlsson, H. &amp; van Damme, E. (1993). "Global Games and Equilibrium Selection." <em>Econometrica</em> 61(5), 989–1018.</li>
+  <li><span class="refnum">[116]</span>Chen, X., Deng, X. &amp; Teng, S.-H. (2009). "Settling the Complexity of Computing Two-Player Nash Equilibria." <em>Journal of the ACM</em> 56(3), Article 14.</li>
+  <li><span class="refnum">[123]</span>Fabrikant, A., Papadimitriou, C. &amp; Talwar, K. (2004). "The Complexity of Pure Nash Equilibria." <em>STOC 2004</em>, 604–612.</li>
+  <li><span class="refnum">[115]</span>Zinkevich, M., Johanson, M., Bowling, M. &amp; Piccione, C. (2007). "Regret Minimization in Games with Incomplete Information." <em>NIPS 20</em>, 1729–1736.</li>
+  <li><span class="refnum">[36]</span>Kagel, J.H. &amp; Roth, A.E. (eds.) (1995). <em>The Handbook of Experimental Economics</em>. Princeton University Press.</li>
+  <li><span class="refnum">[100]</span>Roth, A.E. (2002). "The Economist as Engineer: Game Theory, Experimentation, and Computation as Tools for Design Economics." <em>Econometrica</em> 70(4), 1341–1378. — 市场设计的宣言。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch8.html">← 上一章：演化与学习</a></span>
+  <span class="next"><a href="labs.html">下一步：进实验馆 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>09 · 行为博弈论与前沿 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="glossary.html">术语表</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
