@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · 重复博弈与合作 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 05</p>
+<h1>重复博弈与合作</h1>
+<p class="lede">一次性囚徒困境里合作是不可能的。但现实中的关系从来不是一次性的。
+这章告诉你：合作关系能不能维持，取决于一个数字——折现因子 δ。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">同样的博弈，重复 100 次就会变吗</a></li>
+    <li><a href="#s2">有限次重复：逆向归纳的诅咒</a></li>
+    <li><a href="#s3">无限期重复与折现因子</a></li>
+    <li><a href="#s4">冷酷触发：最经典的合作机制</a></li>
+    <li><a href="#s5">无名氏定理：均衡太多了</a></li>
+    <li><a href="#s6">Axelrod 锦标赛：什么策略真正赢</a></li>
+    <li><a href="#s7">声誉：一点点疯狂就够</a></li>
+    <li><a href="#s8">监督不完美时怎么办</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">5.1 同样的博弈，重复 100 次就会变吗</h2>
+<p>直觉说：会。因为"背叛会招来报复"。
+但博弈论的第一个答案是：<strong>如果次数已知且有限，不会</strong>。
+第二个答案是：<strong>如果无限期（或结束概率未知），会，而且能做的事情多得离谱</strong>。</p>
+<p>这两个答案之间的差别，是本章的全部内容。</p>
+
+<h2 id="s2">5.2 有限次重复：逆向归纳的诅咒</h2>
+<p>已知博弈重复 T 次，最后一次（第 T 次）之后没有未来，
+所以第 T 次等同于一次性博弈 → 双方都背叛。
+既然第 T 次一定背叛，第 T−1 次就没有"未来合作"可以保护 → 也背叛。
+如此倒推到第一次。</p>
+
+<div class="formula">
+  <b>定理</b>：若阶段博弈有<strong>唯一</strong>的纳什均衡，
+  则有限次重复博弈<strong>唯一</strong>的 SPNE 是每期都重复该阶段均衡。
+</div>
+<p>这就是 Selten 的连锁店悖论（第三章）背后的同一台机器<sup class="cite"><a href="refs.html#r49">[49]</a></sup>。
+它的力量来自逆向归纳，但同时也暴露了逆向归纳的脆弱——
+因为现实中没人相信对方在第 99 次会突然背叛。</p>
+
+<div class="note warn">
+  <span class="note-title">这个结论的三个逃生口</span>
+  ① <strong>阶段博弈有多个均衡</strong>：那就可以用"未来切换到坏均衡"来惩罚，合作有可能维持。<br>
+  ② <strong>结束时刻不确定</strong>：若每期以概率 (1−δ) 结束，等价于无限期折现博弈。<br>
+  ③ <strong>信息不完全</strong>：这是声誉效应的入口，见 5.7。
+</div>
+
+<h2 id="s3">5.3 无限期重复与折现因子</h2>
+<p>重复博弈（supergame）的支付，通常按<strong>贴现和的平均值</strong>计算：</p>
+<div class="formula">
+  U<sub>i</sub> = (1 − δ) · Σ<sub>t=0</sub><sup>∞</sup> δ<sup>t</sup> · u<sub>i</sub>(a<sup>t</sup>)
+  　　δ ∈ (0, 1)
+</div>
+<p>δ 的两种等价解读：</p>
+<ul>
+  <li><strong>耐心</strong>：δ 越大，未来的钱越值钱；</li>
+  <li><strong>关系持续的概率</strong>：每期以概率 δ 继续下一期。这也是为什么
+    "随时可能结束但不知道何时结束"的关系，反而比"明确 100 期后结束"的关系更容易合作。</li>
+</ul>
+<div class="note tip">
+  <span class="note-title">现实对应关系</span>
+  δ 高 = 长期住户、老客户、家族企业、有押金和违约金的合同、行业协会内的长期互动。<br>
+  δ 低 = 旅游景点的一次性买卖、匿名网络交易、即将退休的管理者。
+  <br><strong>想促进合作？提高 δ，而不是喊道德口号。</strong>
+</div>
+
+<h2 id="s4">5.4 冷酷触发：最经典的合作机制</h2>
+<p><strong>冷酷触发策略（Grim Trigger）</strong>：一开始合作；
+只要对方有一次背叛，从此<strong>永远</strong>背叛。</p>
+<p>用囚徒困境参数 T=5, R=3, P=1, S=0 来判断它是否构成均衡：</p>
+<div class="formula">
+  一直合作的现值：　3 + 3δ + 3δ² + … = <b>3 / (1 − δ)</b><br>
+  今天背叛、之后永远被惩罚：　5 + δ·1 + δ²·1 + … = 5 + <b>δ / (1 − δ)</b><br><br>
+  合作可维持 ⟺　3/(1−δ) ≥ 5 + δ/(1−δ)<br>
+  ⟺　3 ≥ 5(1−δ) + δ　⟺　4δ ≥ 2　⟹　<b>δ ≥ 1/2</b>
+</div>
+<p>一般形式：<strong>δ* = (T − R) / (T − P)</strong>。
+分子是"背叛的短期额外收益"，分母是"背叛带来的长期损失率"。
+<strong>背叛诱惑越大、惩罚越轻，需要的耐心就越高。</strong></p>
+
+<div class="note tip">
+  <span class="note-title">去亲手拖一下滑块</span>
+  <a href="labs.html#lab-repeated">实验 7 · 折现因子与合作边界</a> 让你改 T、R、P、S 和 δ，
+  实时看左边和右边谁大。把 T 从 5 调到 3.5，δ* 会掉到 0.125——
+  <strong>降低背叛的诱惑，比提高耐心更有效。</strong>
+</div>
+
+<h3>其他重要策略</h3>
+<table class="plain">
+  <tr><th style="width:170px">策略</th><th>规则</th><th>特点</th></tr>
+  <tr><td><b>冷酷触发<br>Grim Trigger</b></td><td>一次背叛 → 永远背叛</td>
+      <td>威慑最强，但不够宽容；一旦有误会就再也回不去</td></tr>
+  <tr><td><b>一报还一报<br>Tit-for-Tat</b></td><td>首轮合作，之后复制对手上一轮</td>
+      <td>善良、可报复、宽容、清晰。Axelrod 两届锦标赛冠军</td></tr>
+  <tr><td><b>两报还一报<br>Tit-for-Two-Tats</b></td><td>连续两次背叛才报复</td>
+      <td>更宽容，能容忍噪声，但容易被持续剥削</td></tr>
+  <tr><td><b>赢定输变<br>Win-Stay Lose-Shift</b></td><td>上轮结果好就重复，不好就改</td>
+      <td>在有噪声的环境中自我修复能力最强</td></tr>
+  <tr><td><b>胡萝卜加大棒<br>Carrot and Stick</b></td><td>惩罚一段时间后回到合作，若对方不回到合作则再惩罚</td>
+      <td>惩罚期有限，比冷酷触发更"再精炼"（renegotiation-proof）</td></tr>
+</table>
+
+<div class="note warn">
+  <span class="note-title">冷酷触发的一个隐患：惩罚者自己也在受苦</span>
+  一旦进入惩罚阶段，惩罚者每期只拿 1（而不是 3）。
+  <strong>理性的惩罚者其实没有动力执行惩罚</strong>——除非他能承诺。
+  这就是"再谈判精炼（renegotiation proofness）"要解决的问题，
+  也是胡萝卜加大棒策略被提出的原因：让惩罚期有限、且惩罚本身也构成均衡。
+</div>
+
+<h2 id="s5">5.5 无名氏定理：均衡太多了</h2>
+<p>这是重复博弈最震撼、也最令人不安的结论。</p>
+<div class="formula">
+  <b>无名氏定理（Folk Theorem）</b><br>
+  考虑一个有 Nash 均衡支付向量 e 的阶段博弈。令 V = 可行支付集合的凸包，
+  定义"个体理性"支付集合 V* = { v ∈ V : v<sub>i</sub> &gt; e<sub>i</sub> 对所有 i }。<br>
+  则对任意 v ∈ V*，<strong>存在 δ̄ &lt; 1，使得当 δ &gt; δ̄ 时，存在一个 SPNE 实现支付 v</strong>。
+</div>
+<p>白话版：<strong>只要大家足够有耐心，任何"可行且比纳什均衡好"的结果，都能被某个均衡实现。</strong></p>
+<p>两个版本：</p>
+<ul>
+  <li><strong>Friedman (1971)</strong><sup class="cite"><a href="refs.html#r52">[52]</a></sup>：用纳什均衡（一次性博弈的均衡）作为惩罚，结论较弱但简洁；</li>
+  <li><strong>Fudenberg &amp; Maskin (1986)</strong><sup class="cite"><a href="refs.html#r53">[53]</a></sup>：用"minimax 支付"作为惩罚下限，把可实现集合扩大到全部个体理性支付，是标准版本。</li>
+</ul>
+
+<div class="note math">
+  <span class="note-title">这既是力量，也是诅咒</span>
+  <strong>力量</strong>：它解释了现实中观察到的千奇百怪的合作模式——默契合谋、行业惯例、
+  "你帮我我帮你"的互惠网络，都能在某个 δ 下被支撑。<br>
+  <strong>诅咒</strong>：它几乎什么都预测不了。均衡太多了，理论失去了约束力。
+  <br>这是博弈论的一个根本性困境：<em>越贴近现实，预测力越弱</em>。
+  应对办法是引入更多结构（声誉、有限理性、学习），或者转向实验。
+</div>
+
+<p>关于"最严厉可信惩罚"的结构，Abreu (1988) 给出了优雅刻画：
+任何最优惩罚都可以用<strong>简单的两阶段递归结构</strong>实现——
+先执行一个"惩罚路径"，若被惩罚者不配合则重启惩罚<sup class="cite"><a href="refs.html#r55">[55]</a></sup>。
+这被称为<strong>最优惩罚码（optimal penal code）</strong>。</p>
+
+<h2 id="s6">5.6 Axelrod 锦标赛：什么策略真正赢</h2>
+<p>1980 年，政治学家 Robert Axelrod 做了一件著名的事：
+邀请学者提交程序参加<strong>重复囚徒困境的计算机锦标赛</strong>，
+让所有策略相互对局<sup class="cite"><a href="refs.html#r56">[56]</a></sup>。
+结果：<strong>最简单的 Tit-for-Tat 赢了</strong>（只有四行代码）。</p>
+
+<h3>TFT 成功的四条经验</h3>
+<ol>
+  <li><strong>善良（Nice）</strong>：绝不先背叛。这让它在与善良策略对局时拿到高分。</li>
+  <li><strong>可报复（Provocable / Retaliatory）</strong>：立刻报复，不给剥削者可乘之机。</li>
+  <li><strong>宽容（Forgiving）</strong>：报复一次就翻篇，不记仇。避免陷入互相惩罚的死循环。</li>
+  <li><strong>清晰（Clear）</strong>：对手能一眼看懂你的规则，从而学会跟你合作。</li>
+</ol>
+<p>后续研究修正了一些细节：在<strong>有噪声</strong>的环境里（信号会传错），
+TFT 会因为"误会的连锁报复"而崩盘，此时 <strong>TF2T</strong> 或
+<strong>WSLS</strong> 表现更好。而在<strong>生态锦标赛</strong>（优胜劣汰、种群演化）中，
+结果高度依赖初始种群构成——没有永远的赢家。</p>
+
+<div class="note tip">
+  <span class="note-title">Axelrod 后来给出的五条建议</span>
+  ① 不要嫉妒（别追求比对手得分高，追求自己的绝对分）；
+  ② 不要首先背叛；③ 对合作和背叛都要回报；④ 不要耍小聪明；
+  ⑤ 提高未来的权重（增大 δ、延长互动、增进信息）。
+  <br>去 <a href="labs.html#lab-pd">实验 1</a> 挨个试试这七种策略，你会立刻感受到它们性格的差异。
+</div>
+
+<h2 id="s7">5.7 声誉：一点点疯狂就够</h2>
+<p>回到连锁店悖论。Kreps, Milgrom, Roberts &amp; Wilson (1982) 问了这样一个问题：
+如果在位者有极小的概率 p 是<strong>"疯子"</strong>——
+即他的支付不是利润最大化，而是<em>天生喜欢打价格战</em>——会怎样？<sup class="cite"><a href="refs.html#r54">[54]</a></sup></p>
+<p>结论是戏剧性的：</p>
+<div class="formula">
+  只要 p &gt; 0（哪怕 p = 0.001），在足够长的有限重复博弈中，
+  <strong>理性的</strong>在位者也会在前几乎所有期都选择开战，
+  进入者在绝大多数期都不敢进入。<br>
+  威慑在有限重复中复活了。
+</div>
+<p><strong>机制</strong>：进入者不知道在位者是不是疯子，只能靠观察更新信念。
+只要还没"露馅"，进入者就得假设有疯子的可能。理性在位者于是有动力<strong>假装疯子</strong>——
+这就是<strong>声誉效应（reputation effect）</strong>。</p>
+<p>这也是不完全信息博弈（第六章）的第一课：
+<strong>引入一点点不确定性，往往能彻底改变结论。</strong>
+这既是好消息（解释了现实），也是警告（结论可能对假设极其敏感）。</p>
+
+<h2 id="s8">5.8 监督不完美时怎么办</h2>
+<p>现实中你往往<strong>看不到对手做了什么</strong>，只能看到一个 noisy 信号
+（比如市场份额下降，但不知道是因为对手降价还是因为需求萎缩）。
+这叫<strong>不完美监督（imperfect monitoring）</strong>。</p>
+<p>后果：</p>
+<ul>
+  <li>无法用"看见背叛就立刻惩罚"的简单策略，因为可能误伤；</li>
+  <li>经典解法是 <strong>Green–Porter 式的触发策略</strong>：
+    当信号差于某个阈值时，进入一段<strong>固定的惩罚期</strong>（所有人一起受苦），
+    惩罚期结束后重新开始合作；</li>
+  <li>代价是：即使所有人都合作，也会<strong>周期性地崩塌</strong>——
+    这恰好解释了现实中的"价格战周期性爆发"。</li>
+</ul>
+<p>对不完美监督下无名氏定理的系统处理，见
+Mailath &amp; Samuelson 的专著<sup class="cite"><a href="refs.html#r32">[32]</a></sup>，
+这是该领域的标准参考。</p>
+
+<div class="note math">
+  <span class="note-title">本章收束</span>
+  合作能否维持，答案完全浓缩在一个不等式里：<br>
+  <strong>短期背叛的收益 &lt; 未来损失的贴现值</strong><br>
+  要提高合作概率，你有三个杠杆：① 降低背叛的诱惑 T−R（惩罚、法律、合同条款）；
+  ② 加重惩罚 P（让它更疼）；③ 提高 δ（延长关系、增加透明度、建立长期机制）。
+  三个杠杆里，第三个最容易被忽视，但往往最有效。
+</div>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-repeated">
+    <span class="num">LAB 07</span><h3>折现因子与合作边界</h3>
+    <p>改 T/R/P/S 和 δ，实时看临界值 δ* 和合作能否维持。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-pd">
+    <span class="num">LAB 01</span><h3>迭代囚徒困境</h3>
+    <p>对局七种经典策略：TFT、冷酷触发、WSLS、TF2T、永远背叛、永远合作、随机。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[52]</span>Friedman, J.W. (1971). "A Non-cooperative Equilibrium for Supergames." <em>Review of Economic Studies</em> 38, 1–12. — <b>无名氏定理最早版本</b>。</li>
+  <li><span class="refnum">[53]</span>Fudenberg, D. &amp; Maskin, E. (1986). "The Folk Theorem in Repeated Games with Discounting or with Incomplete Information." <em>Econometrica</em> 54, 533–554. — <b>标准版本，用 minimax 惩罚</b>。</li>
+  <li><span class="refnum">[55]</span>Abreu, D. (1988). "On the Theory of Infinitely Repeated Games with Discounting." <em>Econometrica</em> 56, 383–396. — 最优惩罚码的递归刻画。</li>
+  <li><span class="refnum">[54]</span>Kreps, D., Milgrom, P., Roberts, J. &amp; Wilson, R. (1982). "Rational Cooperation in the Finitely Repeated Prisoners' Dilemma." <em>JET</em> 27, 245–252. — <b>声誉效应，博弈论最优雅的结果之一</b>。</li>
+  <li><span class="refnum">[49]</span>Selten, R. (1978). "The Chain Store Paradox." <em>Theory and Decision</em> 9, 127–159.</li>
+  <li><span class="refnum">[56]</span>Axelrod, R. (1984). <em>The Evolution of Cooperation</em>. Basic Books. — 锦标赛与 TFT。</li>
+  <li><span class="refnum">[57]</span>Axelrod, R. &amp; Hamilton, W.D. (1981). "The Evolution of Cooperation." <em>Science</em> 211, 1390–1396.</li>
+  <li><span class="refnum">[32]</span>Mailath, G.J. &amp; Samuelson, L. (2006). <em>Repeated Games and Reputations: Long-Run Relationships</em>. Oxford University Press. — <b>该领域的标准专著</b>。</li>
+  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 5 章重复博弈。</li>
+  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 8–9 章。</li>
+  <li><span class="refnum">[15]</span>Tirole, J. (1988). <em>The Theory of Industrial Organization</em>. MIT Press. — 默契合谋的应用。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch4.html">← 上一章：混合策略</a></span>
+  <span class="next"><a href="ch6.html">下一章：不完全信息与贝叶斯博弈 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>05 · 重复博弈与合作 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

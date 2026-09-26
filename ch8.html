@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · 演化博弈与学习 | 博弈论从入门到顶级</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<div class="wrap">
+
+<p class="kicker">Chapter 08</p>
+<h1>演化博弈与学习</h1>
+<p class="lede">前面七章都假设参与者会做复杂的推理。但如果参与者根本不会推理呢？
+答案是：<strong>演化可以替代理性</strong>。这一章换掉博弈论的整个微观基础。</p>
+
+<div class="toc">
+  <strong style="font-size:12px;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase">本章目录</strong>
+  <ol>
+    <li><a href="#s1">不需要理性的均衡</a></li>
+    <li><a href="#s2">演化稳定策略（ESS）</a></li>
+    <li><a href="#s3">鹰鸽博弈：完整求解</a></li>
+    <li><a href="#s4">复制动态</a></li>
+    <li><a href="#s5">随机稳定：噪声如何选出均衡</a></li>
+    <li><a href="#s6">虚拟行动：边打边学</a></li>
+    <li><a href="#s7">无悔学习：收敛到相关均衡</a></li>
+    <li><a href="#s8">无秩序代价：自私有多坏</a></li>
+  </ol>
+</div>
+
+<h2 id="s1">8.1 不需要理性的均衡</h2>
+<p>纳什均衡的标准辩护是："大家都理性、都知道大家理性……"。
+这个辩护很脆弱——第二章到第七章的实验证据反复打它的脸。</p>
+<p>演化博弈论给出了<strong>另一条完全不同的辩护</strong>：</p>
+<div class="note math">
+  <span class="note-title">演化的辩护</span>
+  参与者<strong>不需要理性、不需要知道博弈结构、甚至不需要知道自己在博弈</strong>。
+  他们只是带着某种"策略"（基因型或行为惯例）参与互动，
+  拿到高支付的<strong>繁殖得更快 / 被模仿得更多</strong>。<br>
+  长期来看，只有那些"一旦占据种群就无法被任何突变入侵"的策略会留下来。<br>
+  <strong>理性被自然选择替代了。</strong>
+</div>
+<p>这个转向来自生物学：Maynard Smith &amp; Price (1973) 的
+《动物冲突的逻辑》<sup class="cite"><a href="refs.html#r38">[38]</a></sup>，
+后来由 Maynard Smith 系统化为一本书<sup class="cite"><a href="refs.html#r37">[37]</a></sup>。</p>
+
+<h2 id="s2">8.2 演化稳定策略（ESS）</h2>
+<div class="formula">
+  <b>ESS 定义</b>：策略 x 是演化稳定的，如果对任何突变策略 y ≠ x，
+  存在 ε̄ &gt; 0，使得对所有 0 &lt; ε &lt; ε̄：<br><br>
+  u( x, (1−ε)x + εy ) &gt; u( y, (1−ε)x + εy )
+</div>
+<p>读法：当种群里绝大多数是 x、混入极小比例 ε 的突变者 y 时，
+<strong>原住民 x 的适应度必须严格高于突变者 y</strong>，突变才无法扩散。</p>
+
+<h3>等价的两条件判别法（2×2 必考）</h3>
+<div class="formula">
+  x 是 ESS ⟺ 对所有 y ≠ x，满足下列之一：<br>
+  <b>(a)</b>　u(x, x) &gt; u(y, x)　　　　　　　（x 对 x 比 y 对 x 更好）<br>
+  <b>(b)</b>　u(x, x) = u(y, x)　且　u(x, y) &gt; u(y, y)　（持平则看遭遇战）
+</div>
+<p>条件 (b) 是 ESS 比纳什均衡<strong>更强</strong>的地方：
+纳什均衡只要求 u(x,x) ≥ u(y,x)，ESS 还要求"打平时你在遭遇战中赢"。</p>
+
+<div class="note tip">
+  <span class="note-title">ESS 与纳什均衡的关系</span>
+  <strong>ESS ⟹ 纳什均衡，但纳什均衡 ⇏ ESS。</strong>
+  ESS 是一个<em>精炼</em>——它剔除了那些"弱"均衡。<br>
+  另外：ESS 一定是<strong>对称</strong>的（种群里所有人用同一策略），
+  而纳什均衡可以是不对称的（比如斗鸡博弈的 (直,让)）。
+  所以斗鸡博弈的两个纯均衡<strong>都不是 ESS</strong>，只有混合策略是。
+</div>
+
+<h2 id="s3">8.3 鹰鸽博弈：完整求解</h2>
+<p>种群中个体随机配对争夺价值 V 的资源。有两种策略：</p>
+<ul>
+  <li><strong>鹰（Hawk）</strong>：强硬，冲突到底，除非受伤；</li>
+  <li><strong>鸽（Dove）</strong>：展示但不真打，遇到鹰立刻退让。</li>
+</ul>
+<div class="matrix-wrap">
+<table class="matrix">
+  <thead><tr><th></th><th>鹰</th><th>鸽</th></tr></thead>
+  <tbody>
+    <tr><th>鹰</th><td>(V−C)/2 , (V−C)/2</td><td>V , 0</td></tr>
+    <tr><th>鸽</th><td>0 , V</td><td>V/2 , V/2</td></tr>
+  </tbody>
+</table>
+<p class="matrix-cap">C 是争斗的受伤成本。鹰对鹰平均各得 (V−C)/2（赢一半，输一半且受伤）。</p>
+</div>
+
+<h3>情形一：V &gt; C（资源比打架更值）</h3>
+<p>鹰对鹰也划算 → 全鹰是唯一 ESS。鸽子会被完全淘汰。<strong>无节制的争夺。</strong></p>
+
+<h3>情形二：V &lt; C（打架成本太高）</h3>
+<p>令 x = 鹰的比例。两种策略的适应度：</p>
+<div class="formula">
+  W<sub>H</sub>(x) = x · (V−C)/2 + (1−x) · V<br>
+  W<sub>D</sub>(x) = x · 0 + (1−x) · V/2<br><br>
+  令 W<sub>H</sub> = W<sub>D</sub>：<br>
+  x(V−C)/2 + V − xV = V/2 − xV/2<br>
+  ⟹ (V − xC)/2 = 0　⟹　<b>x* = V / C</b>
+</div>
+<p>例如 V=4、C=6 → <strong>x* = 2/3</strong>：种群稳定在 2/3 的鹰、1/3 的鸽。</p>
+
+<div class="note math">
+  <span class="note-title">这个结果的三个含义</span>
+  ① <strong>混合 ESS</strong>：不是每个个体随机化，而是种群里稳定地<em>同时存在</em>两种类型。
+     这是第四章"混合策略"最自然的解释。<br>
+  ② <strong>平均适应度不是最优</strong>：全鸽种群的平均适应度 V/2 = 2，
+     而稳定点 x*=2/3 处的平均适应度更低。<strong>演化不优化群体，只优化个体。</strong>
+     这是演化博弈论最重要的警示之一。<br>
+  ③ <strong>V 越接近 C，鹰越多</strong>：资源越值钱（相对于打架成本），冲突越激烈。
+</div>
+<p>在 <a href="labs.html#lab-replicator">实验 5</a> 里你可以拖动 V 和 C，
+看稳定点 x* 怎么移动，以及种群如何随时间收敛过去。</p>
+
+<h2 id="s4">8.4 复制动态</h2>
+<p>ESS 是个<strong>静态</strong>概念（能不能被入侵）。要看种群<strong>如何</strong>变化，需要动态方程。
+最经典的是 Taylor &amp; Jonker (1978) 的<strong>复制动态</strong><sup class="cite"><a href="refs.html#r39">[39]</a></sup>：</p>
+
+<div class="formula">
+  ẋ<sub>i</sub> = x<sub>i</sub> · [ f<sub>i</sub>(x) − f̄(x) ]
+</div>
+<p>读作：<strong>某策略占比的增长率 = 它的占比 × (它的适应度 − 种群平均适应度)</strong>。
+比平均好就增长，比平均差就萎缩。极其简洁，也极其强大。</p>
+
+<h3>二策略的简化形式</h3>
+<div class="formula">
+  ẋ = x(1−x) · [ W<sub>H</sub>(x) − W<sub>D</sub>(x) ] = x(1−x) · (V − xC)/2
+</div>
+<p>不动点在 x = 0、x = 1、x = V/C。其中：</p>
+<ul>
+  <li>x = 0（全鸽）和 x = 1（全鹰）：<strong>不稳定</strong>（可以被突变入侵）；</li>
+  <li>x = V/C：<strong>渐近稳定</strong>——从任何内部初值出发都会收敛过去。</li>
+</ul>
+
+<div class="note tip">
+  <span class="note-title">ESS 与复制动态的关系（重要定理）</span>
+  <ul style="margin:8px 0 0;padding-left:20px">
+    <li>ESS ⟹ 复制动态的<strong>渐近稳定</strong>不动点（在 2×2 中成立）；</li>
+    <li>反之<strong>不成立</strong>：存在渐近稳定但不是 ESS 的点；</li>
+    <li>纳什均衡 ⟹ 复制动态的<strong>不动点</strong>（但可能不稳定）。</li>
+  </ul>
+  直觉：ESS 要求"抵挡任何入侵"，渐近稳定只要求"抵挡足够小的入侵"。
+</div>
+
+<p>更一般的种群博弈与演化动力学，标准参考是
+Sandholm 的《Population Games and Evolutionary Dynamics》<sup class="cite"><a href="refs.html#r23">[23]</a></sup>（MIT Press），
+以及 Weibull 的《Evolutionary Game Theory》<sup class="cite"><a href="refs.html#r22">[22]</a></sup>（MIT Press）。</p>
+
+<h2 id="s5">8.5 随机稳定：噪声如何选出均衡</h2>
+<p>复制动态有个问题：在多重均衡的博弈里（比如猎鹿博弈），
+从哪个初值出发决定了收敛到哪个均衡——<strong>路径依赖</strong>，理论给不出唯一预测。</p>
+<p>解决办法：加入<strong>持续的随机扰动（突变）</strong>，
+然后问：当噪声趋于 0 时，系统<strong>绝大多数时间待在哪个状态</strong>？
+这个状态叫<strong>随机稳定均衡（stochastically stable equilibrium）</strong>。
+Foster &amp; Young (1990) 提出这个概念<sup class="cite"><a href="refs.html#r40">[40]</a></sup>，
+Young (1993) 给出了关键的应用<sup class="cite"><a href="refs.html#r41">[41]</a></sup>。</p>
+
+<div class="note math">
+  <span class="note-title">Young 的关键洞察</span>
+  选择均衡的不是"哪个均衡更好"，而是<strong>从某个均衡跳到另一个均衡需要多少次同时突变</strong>。
+  需要的突变越少，越容易被到达，也就越可能成为随机稳定状态。<br>
+  在猎鹿博弈中，"抓兔"（风险占优均衡）通常更容易到达——
+  因为它只需要较少的个体同时偏离就能把整个种群拉过去。
+  <br><strong>结论：长期来看，风险占优往往会战胜支付占优。</strong>
+  这为 Schelling 的惯例形成理论提供了动态基础。
+</div>
+<p>Young 的《Individual Strategy and Social Structure》<sup class="cite"><a href="refs.html#r33">[33]</a></sup>
+系统阐述了这套框架，解释了规范、产权、货币这类"没人设计但大家都遵守"的制度如何自发形成。</p>
+
+<h2 id="s6">8.6 虚拟行动：边打边学</h2>
+<p>换个视角：不谈种群演化，谈<strong>单个参与者如何学习</strong>。
+最古老也最简单的模型是 Brown (1951) 的<strong>虚拟行动（fictitious play）</strong><sup class="cite"><a href="refs.html#r42">[42]</a></sup>：</p>
+<div class="formula">
+  参与者在每一期，对<strong>对手历史行动的经验频率</strong>做出<strong>最佳响应</strong>
+</div>
+<p>名字里的"虚拟"来自：他表现得<em>好像</em>对手在按历史频率随机化。</p>
+<p><strong>收敛性</strong>（好消息）：以下情形虚拟行动一定收敛到纳什均衡：</p>
+<ul>
+  <li>零和博弈（Robinson 1951）；</li>
+  <li>2×2 的常和/合作博弈（Miyasawa 1961）；</li>
+  <li><strong>势博弈（potential games）</strong>（Monderer &amp; Shapley 1996）；</li>
+  <li>有严格纳什均衡的博弈，一旦到达就锁定。</li>
+</ul>
+<p><strong>不收敛</strong>（坏消息）：Shapley (1964) 构造了一个 3×3 的例子，
+虚拟行动会<strong>永远绕圈</strong>，经验频率不收敛。<strong>学习不一定带来均衡。</strong></p>
+<p>Fudenberg &amp; Levine 的《The Theory of Learning in Games》<sup class="cite"><a href="refs.html#r35">[35]</a></sup>（MIT Press）
+是这个领域的标准参考。</p>
+
+<h2 id="s7">8.7 无悔学习：收敛到相关均衡</h2>
+<p>比虚拟行动更宽容的学习规则是<strong>无悔学习（no-regret learning）</strong>：
+只要求"长期来看，我不后悔没有一直用某个其他策略"。</p>
+<div class="formula">
+  <b>无悔</b>：lim<sub>T→∞</sub> (1/T) · max<sub>a′</sub>
+  [ Σ<sub>t</sub> u(a′, a<sub>−i</sub><sup>t</sup>) − Σ<sub>t</sub> u(a<sub>i</sub><sup>t</sup>, a<sub>−i</sub><sup>t</sup>) ] ≤ 0
+</div>
+<p>即：事后看，坚持用任何一个固定策略都不比我这 T 期的实际表现好。</p>
+
+<p>Hart &amp; Mas-Colell (2000) 给出了一个优美的算法<strong>后悔匹配（regret matching）</strong><sup class="cite"><a href="refs.html#r43">[43]</a></sup>：</p>
+<div class="formula">
+  下一期选择动作 a′ 的概率 ∝ 到目前为止"没用 a′ 而累积的后悔"的正部
+</div>
+<p>惊人结论：</p>
+<div class="note math">
+  <span class="note-title">Hart–Mas-Colell 定理</span>
+  如果所有参与者都使用<strong>后悔匹配</strong>（一种完全去中心化、只用自己的历史、不需要知道对手支付的规则），
+  那么<strong>经验联合行动频率必然收敛到相关均衡集合</strong>。<br><br>
+  这非常重要：它说明<strong>纳什均衡不是唯一能自发涌现的结果</strong>——
+  相关均衡（Aumann 1974 提出的概念<sup class="cite"><a href="refs.html#r9">[9]</a></sup>）
+  比纳什均衡更容易由简单的自适应行为产生，而且它是一个凸集、计算上更好处理。
+</div>
+<p><strong>相关均衡</strong>的直觉：有个"交通信号灯"（相关装置）给每个人发一个私人建议，
+没有人在听到建议后想偏离。它能实现纳什均衡实现不了的支付组合（比如性别之战里的轮流看歌剧/球赛）。</p>
+<p>这个算法也是现代 AI 求解大规模不完全信息博弈（如 Libratus、Pluribus 打德扑）的核心工具之一
+——<strong>反事实后悔最小化（CFR）</strong>就是它在扩展式博弈上的推广。</p>
+
+<h2 id="s8">8.8 无秩序代价：自私有多坏</h2>
+<p>最后一个问题：如果每个人都自私地追求自己最优，整体会差多少？
+这叫<strong>无秩序代价（Price of Anarchy, PoA）</strong>，
+由 Koutsoupias &amp; Papadimitriou (1999) 提出<sup class="cite"><a href="refs.html#r71">[71]</a></sup>：</p>
+<div class="formula">
+  PoA = (最坏纳什均衡的社会福利) / (社会最优的社会福利)　≤ 1
+</div>
+<p>PoA 越接近 1，自私的代价越小。</p>
+
+<h3>经典结果：自私路由</h3>
+<p>Roughgarden &amp; Tardos (2002) 研究了交通网络中的自私路由<sup class="cite"><a href="refs.html#r72">[72]</a></sup>：</p>
+<ul>
+  <li>每个司机选自己最快的路 → 形成一个<strong>Wardrop 均衡</strong>（等价于一个势博弈的纳什均衡）；</li>
+  <li>结果是<strong>存在且唯一</strong>（在总延迟的意义上），但可能比社会最优差很多；</li>
+  <li>对<strong>线性</strong>延迟函数：PoA ≤ <strong>4/3</strong>——即自私最多让总延迟增加 33%；</li>
+  <li>对<strong>多项式</strong>延迟函数（次数 d）：PoA 随 d 增长而变差，无界。</li>
+</ul>
+<p>这个方向催生了整个<strong>算法博弈论（Algorithmic Game Theory）</strong>领域，
+标准教材是 Nisan, Roughgarden, Tardos &amp; Vazirani (2007) 的同名巨著<sup class="cite"><a href="refs.html#r27">[27]</a></sup>（Cambridge UP），
+以及 Roughgarden 的精简版讲义<sup class="cite"><a href="refs.html#r29">[29]</a></sup>。</p>
+
+<div class="note math">
+  <span class="note-title">本章收束：三种"均衡从哪来"的故事</span>
+  ① <strong>理性</strong>：大家想明白了（Nash）——要求最强，证据最弱。<br>
+  ② <strong>演化</strong>：不好的策略被淘汰了（Maynard Smith）——要求最弱，但需要时间尺度和种群。<br>
+  ③ <strong>学习</strong>：大家在互动中调整（Brown, Hart &amp; Mas-Colell）——介于两者之间，
+     而且在 AI 多智能体系统里正在成为主流视角。<br>
+  <strong>三种故事常常给出同一个答案——这就是博弈论预测力的真正来源。</strong>
+</div>
+
+<h2>本章实验</h2>
+<div class="grid g2">
+  <a class="chapter-card" href="labs.html#lab-replicator">
+    <span class="num">LAB 05</span><h3>鹰鸽博弈与复制动态</h3>
+    <p>拖 V、C、初始占比，看种群如何收敛到 x* = V/C。把 V 调到大于 C，稳定点会跳到全鹰。</p>
+  </a>
+  <a class="chapter-card" href="labs.html#lab-penny">
+    <span class="num">LAB 08</span><h3>猜硬币 vs 虚拟行动机器</h3>
+    <p>把机器模式切到"虚拟行动"，看它如何对你的历史频率做最佳响应。</p>
+  </a>
+</div>
+
+<h3>本章引用</h3>
+<ul class="reflist">
+  <li><span class="refnum">[38]</span>Maynard Smith, J. &amp; Price, G.R. (1973). "The Logic of Animal Conflict." <em>Nature</em> 246, 15–18. — <b>ESS 概念的原创论文</b>。</li>
+  <li><span class="refnum">[37]</span>Maynard Smith, J. (1982). <em>Evolution and the Theory of Games</em>. Cambridge University Press.</li>
+  <li><span class="refnum">[39]</span>Taylor, P.D. &amp; Jonker, L.B. (1978). "Evolutionary Stable Strategies and Game Dynamics." <em>Mathematical Biosciences</em> 40, 145–156. — <b>复制动态</b>。</li>
+  <li><span class="refnum">[22]</span>Weibull, J.W. (1995). <em>Evolutionary Game Theory</em>. MIT Press. — <b>MIT 出版社，标准教材</b>。</li>
+  <li><span class="refnum">[23]</span>Sandholm, W.H. (2010). <em>Population Games and Evolutionary Dynamics</em>. MIT Press.</li>
+  <li><span class="refnum">[40]</span>Foster, D. &amp; Young, P. (1990). "Stochastic Evolutionary Game Dynamics." <em>Theoretical Population Biology</em> 38, 219–232.</li>
+  <li><span class="refnum">[41]</span>Young, H.P. (1993). "The Evolution of Conventions." <em>Econometrica</em> 61, 57–84.</li>
+  <li><span class="refnum">[33]</span>Young, H.P. (1998). <em>Individual Strategy and Social Structure</em>. Princeton University Press.</li>
+  <li><span class="refnum">[42]</span>Brown, G.W. (1951). "Iterative Solution of Games by Fictitious Play." In <em>Activity Analysis of Production and Allocation</em>. Wiley.</li>
+  <li><span class="refnum">[43]</span>Hart, S. &amp; Mas-Colell, A. (2000). "A Simple Adaptive Procedure Leading to Correlated Equilibrium." <em>Econometrica</em> 68, 1127–1150.</li>
+  <li><span class="refnum">[9]</span>Aumann, R.J. (1974). "Subjectivity and Correlation in Randomized Strategies." <em>Journal of Mathematical Economics</em> 1, 67–96. — <b>相关均衡</b>。</li>
+  <li><span class="refnum">[35]</span>Fudenberg, D. &amp; Levine, D.K. (1998). <em>The Theory of Learning in Games</em>. MIT Press.</li>
+  <li><span class="refnum">[71]</span>Koutsoupias, E. &amp; Papadimitriou, C. (1999). "Worst-case Equilibria." <em>STACS</em> 99, 404–413. — <b>无秩序代价</b>。</li>
+  <li><span class="refnum">[72]</span>Roughgarden, T. &amp; Tardos, É. (2002). "How Bad Is Selfish Routing?" <em>Journal of the ACM</em> 49, 236–259.</li>
+  <li><span class="refnum">[27]</span>Nisan, N., Roughgarden, T., Tardos, É. &amp; Vazirani, V. (eds.) (2007). <em>Algorithmic Game Theory</em>. Cambridge University Press.</li>
+  <li><span class="refnum">[29]</span>Roughgarden, T. (2016). <em>Twenty Lectures on Algorithmic Game Theory</em>. Cambridge University Press.（作者斯坦福大学）</li>
+  <li><span class="refnum">[21]</span>Gintis, H. (2009). <em>Game Theory Evolving</em> (2nd ed.). Princeton University Press. — 演化视角的入门教材。</li>
+</ul>
+
+<div class="pager">
+  <span class="prev"><a href="ch7.html">← 上一章：拍卖与机制设计</a></span>
+  <span class="next"><a href="ch9.html">下一章：行为博弈论与前沿 →</a></span>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>08 · 演化博弈与学习 — 博弈论从入门到顶级</span>
+    <span><a href="index.html">首页</a> · <a href="refs.html">文献库</a> · <a href="labs.html">实验馆</a></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
