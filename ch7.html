@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>07 · 拍卖与机制设计 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -34,9 +35,9 @@
 <table class="plain">
   <tr><th style="width:150px">形式</th><th>规则</th><th>赢家付</th><th>策略性</th><th>现实例子</th></tr>
   <tr><td><b>英式（升价）</b><br>English</td><td>公开竞价，价高者得，逐轮加价直到无人应价</td><td>第二高的估值附近</td><td>几乎无策略（"叫到你心疼为止"）</td><td>艺术品拍卖</td></tr>
-  <tr><td><b>荷式（降价）</b><br>Dutch</td><td>从高价往下喊，第一个接受者得</td><td>自己的报价</td><td>与一级密封等价</td><td>荷兰鲜花、日本金枪鱼</td></tr>
+  <tr><td><b>荷式（降价）</b><br>Dutch</td><td>从高价往下喊，第一个接受者得</td><td>自己的报价</td><td>与一级密封等价</td><td>荷兰阿斯梅尔鲜花拍卖</td></tr>
   <tr><td><b>一级密封</b><br>First-price sealed-bid</td><td>同时密封出价，最高者得</td><td><b>自己的出价</b></td><td>要压价</td><td>政府采购、工程招标</td></tr>
-  <tr><td><b>二级密封</b><br>Second-price / Vickrey</td><td>同时密封出价，最高者得</td><td><b>第二高的出价</b></td><td><b>说真话是占优策略</b></td><td>Google 广告拍卖（变体）</td></tr>
+  <tr><td><b>二级密封</b><br>Second-price / Vickrey</td><td>同时密封出价，最高者得</td><td><b>第二高的出价</b></td><td><b>说真话是（弱）占优策略</b></td><td>eBay 代理出价（近似）；搜索广告的 GSP 是它的推广，但 GSP 下说真话<em>不再</em>占优</td></tr>
 </table>
 
 <div class="note tip">
@@ -95,11 +96,12 @@ Riley &amp; Samuelson (1981)<sup class="cite"><a href="refs.html#r63">[63]</a></
     <li><strong>竞价者风险厌恶</strong> → 一级密封收入<em>更高</em>（买家愿为"确定赢"付溢价）</li>
     <li><strong>估值相关（共同成分）</strong> → 英式拍卖收入更高（<em>关联原则，linkage principle</em>）</li>
     <li><strong>竞价者不对称</strong> → 收入排序不确定</li>
-    <li><strong>可以设保留价</strong> → 加了保留价的一级/二级密封收入更高</li>
+    <li><strong>设保留价</strong> → 收入可以更高（见 7.4）。但这并非定理失效：只要各种拍卖用<em>同一个</em>保留价，它们之间依然收益等价——只是分配规则不再是"总给最高估值者"</li>
     <li><strong>有进入成本 / 预算约束</strong> → 结论全变</li>
   </ul>
-  Milgrom 的 Churchill Lectures<sup class="cite"><a href="refs.html#r25">[25]</a></sup>
-  系统讨论了这些失效情形——这也是他 2020 年拿诺奖的工作。
+  Milgrom 的《Putting Auction Theory to Work》<sup class="cite"><a href="refs.html#r25">[25]</a></sup>
+  系统讨论了这些失效情形；关联原则来自 Milgrom &amp; Weber (1982)<sup class="cite"><a href="refs.html#r112">[112]</a></sup>。
+  Milgrom 与 Wilson 因"改进拍卖理论并发明新的拍卖形式"获 2020 年诺奖。
 </div>
 
 <h2 id="s4">7.4 最优拍卖：虚拟估值与保留价</h2>
@@ -118,7 +120,8 @@ Riley &amp; Samuelson (1981)<sup class="cite"><a href="refs.html#r63">[63]</a></
   <li>让所有人报告估值（由显示原理，可以只考虑这种直接机制）；</li>
   <li>计算每个人的<strong>虚拟估值</strong> ψ(v<sub>i</sub>)；</li>
   <li>把物品交给<strong>虚拟估值最高且非负</strong>的人；</li>
-  <li>赢家支付使 ψ 恰好等于次高虚拟估值所对应的<strong>真实估值</strong>。</li>
+  <li>赢家支付<strong>他仍能获胜的最低报价</strong>：即使自己的虚拟估值恰好等于"次高虚拟估值与 0 中的较大者"时对应的真实估值
+     （对称正则情形下就是 max{次高估值, 保留价 r}）。</li>
 </ol>
 
 <h3>具体例子：均匀分布</h3>
@@ -153,17 +156,18 @@ Riley &amp; Samuelson (1981)<sup class="cite"><a href="refs.html#r63">[63]</a></
   如果你赢了，说明<strong>你的估计是所有竞拍者里最高的</strong>。
   这意味着——<strong>你很可能高估了</strong>。<br>
   不懂这件事的竞拍者会系统性地亏钱：他们赢的时候，正是自己最乐观的时候。
-  <br><strong>理性应对</strong>：出价时要<em>向下修正</em>，条件化在"我赢了"这个信息上：
+  <br><strong>理性应对</strong>：估价时要<em>向下修正</em>，条件化在"我赢了"这个信息上。直觉上，你愿意付的上限是
   <div class="formula" style="margin:10px 0 0">
-    b(v) = E[ 真实价值 | 我的信号 v，且我的信号是所有 n 个中最高的 ]
+    E[ 真实价值 | 我的信号 x，且 x 是所有 n 个信号中最高的 ]
   </div>
-  n 越大，修正幅度越大。上世纪 70 年代美国外大陆架石油租约拍卖中，
-  大量公司因忽视赢家诅咒而亏损，这直接推动了共同估值拍卖理论的发展。
+  （在二价拍卖的对称均衡里，精确的出价是 b(x) = E[ V | 我的信号 = x，其他人中最高信号也 = x ]，Milgrom &amp; Weber 1982<sup class="cite"><a href="refs.html#r112">[112]</a></sup>。）
+  n 越大，修正幅度越大。"赢家诅咒"一词来自 Capen, Clapp &amp; Campbell (1971)<sup class="cite"><a href="refs.html#r122">[122]</a></sup>：
+  他们发现石油公司在 1950–60 年代墨西哥湾外大陆架租约拍卖中系统性地赢了却亏钱，这推动了共同估值拍卖理论的发展。
 </div>
-<p>共同估值环境下的一个重要结论是<strong>关联原则（Linkage Principle）</strong>：
-<strong>卖方公开越多关于物品价值的信息，收入越高</strong>——
-因为信息减少了对赢家诅咒的恐惧，买家敢出更高价。
-这与"信息不对称让卖方吃亏"的直觉正好相反，是 Milgrom 的核心贡献之一<sup class="cite"><a href="refs.html#r25">[25]</a></sup>。</p>
+<p>共同估值（更一般地，估值"关联"affiliated）环境下的一个重要结论是<strong>关联原则（Linkage Principle）</strong>：
+<strong>卖方事先承诺公开与价值相关的信息，期望收入不降反升</strong>——
+因为信息减少了对赢家诅咒的恐惧，买家敢出更高价。同样的逻辑也解释了为什么英式拍卖（出价过程本身在公开信息）收入最高。
+这与"藏着信息对卖方更有利"的直觉正好相反，出自 Milgrom &amp; Weber (1982)<sup class="cite"><a href="refs.html#r112">[112]</a></sup>，是 Milgrom 的核心贡献之一<sup class="cite"><a href="refs.html#r25">[25]</a></sup>。</p>
 
 <h2 id="s6">7.6 VCG：让说真话成为占优策略</h2>
 <p>把拍卖推广到一般情形：政府要决定是否修一座桥，或者要分配一批频谱许可证。
@@ -195,7 +199,7 @@ Riley &amp; Samuelson (1981)<sup class="cite"><a href="refs.html#r63">[63]</a></
   ① <strong>可能亏损</strong>：收入不保证覆盖成本，政府修桥可能收不回钱；<br>
   ② <strong>易被合谋</strong>：几个参与者串通可以操纵支付；<br>
   ③ <strong>计算复杂</strong>：组合拍卖中计算 x* 是 NP-hard。<br>
-  所以 VCG 在理论上完美，实践中只在广告拍卖、频谱分配的特定环节被谨慎使用。
+  此外它的收入可能低得离谱，甚至随竞价者增加而下降。所以 VCG 在理论上优美，实践中只在少数场景（如部分广告平台）被谨慎使用。
 </div>
 
 <h2 id="s7">7.7 不可能定理：机制设计的边界</h2>
@@ -204,21 +208,21 @@ Riley &amp; Samuelson (1981)<sup class="cite"><a href="refs.html#r63">[63]</a></
 <h3>Myerson–Satterthwaite 不可能定理</h3>
 <div class="formula">
   <b>定理（1983）</b><sup class="cite"><a href="refs.html#r66">[66]</a></sup><br>
-  在双边交易（一个卖方成本 c，一个买方估值 v，都是私有信息）中，
+  在双边交易（一个卖方成本 c，一个买方估值 v，都是私有信息，且两者的取值区间有重叠）中，
   <strong>不存在任何机制</strong>能同时满足：<br>
   ① 事后效率（只要 v &gt; c 就一定成交）；<br>
   ② 贝叶斯激励相容（双方都说真话）；<br>
   ③ 个体理性（参与不亏）；<br>
   ④ 无预算赤字（机制不倒贴钱）。
 </div>
-<p>含义：<strong>只要双方都有私有信息，就一定有交易该发生却没发生的时候。</strong>
+<p>含义：<strong>只要双方都有私有信息（且是否该成交事先不确定），就一定有交易该发生却没发生的时候。</strong>
 这为"议价破裂、劳资谈判谈崩、并购谈不拢"提供了理论基础——
 不全是人的问题，是<em>机制上做不到</em>。</p>
 
 <h3>Gibbard–Satterthwaite 定理</h3>
 <div class="formula">
   <b>定理</b><sup class="cite"><a href="refs.html#r67">[67]</a></sup><sup class="cite"><a href="refs.html#r68">[68]</a></sup><br>
-  当有三个或更多候选方案时，任何<strong>非独裁</strong>的、值域包含三个以上结果的社会选择函数，
+  当有三个或更多候选方案时，任何<strong>非独裁</strong>的、值域至少包含三个结果的（确定性）社会选择函数，
   都不可能是<strong>防策略操纵</strong>的。
 </div>
 <p>即：<strong>任何投票规则都可以被操纵</strong>——除了独裁。
@@ -272,20 +276,22 @@ Roth 与 Shapley 因此获 2012 年诺贝尔奖。
 
 <h3>本章引用</h3>
 <ul class="reflist">
-  <li><span class="refnum">[61]</span>Vickrey, W. (1961). "Counterspeculation, Auctions, and Competitive Sealed Tenders." <em>Journal of Finance</em> 16, 8–37. — <b>二级密封拍卖，1996 年诺奖</b>。</li>
-  <li><span class="refnum">[62]</span>Myerson, R.B. (1981). "Optimal Auction Design." <em>Mathematics of Operations Research</em> 6, 58–73. — <b>最优拍卖、虚拟估值、显示原理</b>。</li>
-  <li><span class="refnum">[63]</span>Riley, J.G. &amp; Samuelson, W.F. (1981). "Optimal Auctions." <em>American Economic Review</em> 71, 381–392.</li>
+  <li><span class="refnum">[61]</span>Vickrey, W. (1961). "Counterspeculation, Auctions, and Competitive Sealed Tenders." <em>Journal of Finance</em> 16(1), 8–37. — <b>二级密封拍卖，1996 年诺奖</b>。</li>
+  <li><span class="refnum">[62]</span>Myerson, R.B. (1981). "Optimal Auction Design." <em>Mathematics of Operations Research</em> 6(1), 58–73. — <b>最优拍卖、虚拟估值</b>。</li>
+  <li><span class="refnum">[112]</span>Milgrom, P.R. &amp; Weber, R.J. (1982). "A Theory of Auctions and Competitive Bidding." <em>Econometrica</em> 50(5), 1089–1122. — 关联估值与关联原则。</li>
+  <li><span class="refnum">[122]</span>Capen, E.C., Clapp, R.V. &amp; Campbell, W.M. (1971). "Competitive Bidding in High-Risk Situations." <em>Journal of Petroleum Technology</em> 23(6), 641–653. — "赢家诅咒"一词的出处。</li>
+  <li><span class="refnum">[63]</span>Riley, J.G. &amp; Samuelson, W.F. (1981). "Optimal Auctions." <em>American Economic Review</em> 71(3), 381–392.</li>
   <li><span class="refnum">[24]</span>Krishna, V. (2009). <em>Auction Theory</em> (2nd ed.). Academic Press. — <b>拍卖理论标准研究生教材</b>。</li>
   <li><span class="refnum">[25]</span>Milgrom, P. (2004). <em>Putting Auction Theory to Work</em>. Cambridge University Press.（作者斯坦福大学，2020 年诺奖）</li>
   <li><span class="refnum">[26]</span>Börgers, T. (2015). <em>An Introduction to the Theory of Mechanism Design</em>. Oxford University Press. — <b>最好的机制设计入门</b>。</li>
-  <li><span class="refnum">[64]</span>Clarke, E.H. (1971). "Multipart Pricing of Public Goods." <em>Public Choice</em> 11, 17–33.</li>
-  <li><span class="refnum">[65]</span>Groves, T. (1973). "Incentives in Teams." <em>Econometrica</em> 41, 617–631.</li>
-  <li><span class="refnum">[66]</span>Myerson, R.B. &amp; Satterthwaite, M.A. (1983). "Efficient Mechanisms for Bilateral Trading." <em>JET</em> 28, 265–281.</li>
-  <li><span class="refnum">[67]</span>Gibbard, A. (1973). "Manipulation of Voting Schemes: A General Result." <em>Econometrica</em> 41, 587–601.</li>
-  <li><span class="refnum">[68]</span>Satterthwaite, M.A. (1975). "Strategy-proofness and Arrow's Conditions." <em>JET</em> 10, 187–217.</li>
-  <li><span class="refnum">[69]</span>Gale, D. &amp; Shapley, L.S. (1962). "College Admissions and the Stability of Marriage." <em>American Mathematical Monthly</em> 69, 9–15.</li>
-  <li><span class="refnum">[70]</span>Roth, A.E. &amp; Peranson, E. (1999). "The Redesign of the Matching Market for American Physicians: Some Engineering Aspects of Economic Design." <em>AER</em> 89, 748–780.</li>
-  <li><span class="refnum">[34]</span>Roth, A.E. &amp; Sotomayor, M. (1990). <em>Two-Sided Matching</em>. Cambridge University Press.（作者哈佛 / 斯坦福）</li>
+  <li><span class="refnum">[64]</span>Clarke, E.H. (1971). "Multipart Pricing of Public Goods." <em>Public Choice</em> 11(1), 17–33.</li>
+  <li><span class="refnum">[65]</span>Groves, T. (1973). "Incentives in Teams." <em>Econometrica</em> 41(4), 617–631.</li>
+  <li><span class="refnum">[66]</span>Myerson, R.B. &amp; Satterthwaite, M.A. (1983). "Efficient Mechanisms for Bilateral Trading." <em>JET</em> 29(2), 265–281.</li>
+  <li><span class="refnum">[67]</span>Gibbard, A. (1973). "Manipulation of Voting Schemes: A General Result." <em>Econometrica</em> 41(4), 587–601.</li>
+  <li><span class="refnum">[68]</span>Satterthwaite, M.A. (1975). "Strategy-proofness and Arrow's Conditions." <em>JET</em> 10(2), 187–217.</li>
+  <li><span class="refnum">[69]</span>Gale, D. &amp; Shapley, L.S. (1962). "College Admissions and the Stability of Marriage." <em>American Mathematical Monthly</em> 69(1), 9–15.</li>
+  <li><span class="refnum">[70]</span>Roth, A.E. &amp; Peranson, E. (1999). "The Redesign of the Matching Market for American Physicians: Some Engineering Aspects of Economic Design." <em>AER</em> 89(4), 748–780.</li>
+  <li><span class="refnum">[34]</span>Roth, A.E. &amp; Sotomayor, M. (1990). <em>Two-Sided Matching</em>. Cambridge University Press.（Roth 现任斯坦福，曾任哈佛）</li>
 </ul>
 
 <div class="pager">

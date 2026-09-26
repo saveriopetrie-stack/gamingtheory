@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>术语表 · 中英对照 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -68,7 +69,7 @@
   <tr><td><b>序贯理性</b></td><td>Sequential rationality</td><td>在任何可能被到达的地方都最优</td><td>CH3</td></tr>
   <tr><td><b>不可置信威胁</b></td><td>Incredible threat</td><td>真到了那一步不会真的执行的威胁</td><td>CH3</td></tr>
   <tr><td><b>颤抖手完美均衡</b></td><td>Trembling-hand perfect equilibrium</td><td>对手有小概率犯错时依然稳健的均衡</td><td>CH4</td></tr>
-  <tr><td><b>适当均衡</b></td><td>Proper equilibrium</td><td>犯错概率与损失严重程度成比例的更强精炼</td><td>CH4</td></tr>
+  <tr><td><b>适当均衡</b></td><td>Proper equilibrium</td><td>代价越大的错误概率越小（按损失排序）的更强精炼</td><td>CH4</td></tr>
   <tr><td><b>贝叶斯纳什均衡</b></td><td>Bayesian Nash equilibrium (BNE)</td><td>每种类型在给定信念下都最优</td><td><a href="ch6.html">CH6</a></td></tr>
   <tr><td><b>精炼贝叶斯均衡</b></td><td>Perfect Bayesian equilibrium (PBE)</td><td>信念 + 序贯理性，信念尽可能由贝叶斯法则给出</td><td>CH6</td></tr>
   <tr><td><b>直觉准则</b></td><td>Intuitive criterion</td><td>剔除信号博弈中不合理的均衡</td><td>CH6</td></tr>
@@ -89,7 +90,7 @@
   <tr><td><b>无名氏定理</b></td><td>Folk theorem</td><td>δ 足够大时任何可行且个体理性的支付都能被支撑</td><td>CH5</td></tr>
   <tr><td><b>声誉效应</b></td><td>Reputation effect</td><td>极小的"疯狂"概率就能改变有限重复的结论</td><td>CH5</td></tr>
   <tr><td><b>不完美监督</b></td><td>Imperfect monitoring</td><td>看不到对手真实行动，只看得到噪声信号</td><td>CH5</td></tr>
-  <tr><td><b>再谈判精炼</b></td><td>Renegotiation proofness</td><td>要求惩罚本身也是均衡，防止"惩罚者不想惩罚"</td><td>CH5</td></tr>
+  <tr><td><b>再谈判防御</b></td><td>Renegotiation-proofness</td><td>要求继续博弈中的均衡不能被另一个均衡帕累托改进，防止双方"集体原谅"使惩罚失效</td><td>CH5</td></tr>
   </tbody>
 </table>
 
@@ -128,9 +129,9 @@
   <tr><td><b>随机稳定</b></td><td>Stochastic stability</td><td>噪声趋于 0 时系统绝大多数时间所处的状态</td><td>CH8</td></tr>
   <tr><td><b>虚拟行动</b></td><td>Fictitious play</td><td>对对手历史频率做最佳响应</td><td>CH8</td></tr>
   <tr><td><b>无悔学习</b></td><td>No-regret learning</td><td>长期看不后悔没坚持用某个固定策略</td><td>CH8</td></tr>
-  <tr><td><b>后悔匹配</b></td><td>Regret matching</td><td>按累积后悔的正部决定下一期概率</td><td>CH8</td></tr>
+  <tr><td><b>后悔匹配</b></td><td>Regret matching</td><td>按（条件）累积后悔的正部决定下一期换用各动作的概率；全员使用时收敛到相关均衡集</td><td>CH8</td></tr>
   <tr><td><b>势博弈</b></td><td>Potential game</td><td>存在一个势函数，个体改进等同于改进势函数</td><td>CH8</td></tr>
-  <tr><td><b>无秩序代价</b></td><td>Price of anarchy (PoA)</td><td>最坏均衡的社会福利 / 社会最优</td><td>CH8</td></tr>
+  <tr><td><b>无秩序代价</b></td><td>Price of anarchy (PoA)</td><td>最坏均衡的社会成本 / 最优社会成本（≥ 1）</td><td>CH8</td></tr>
   <tr><td><b>自私路由</b></td><td>Selfish routing</td><td>每个司机选自己最快的路所导致的均衡</td><td>CH8</td></tr>
   </tbody>
 </table>

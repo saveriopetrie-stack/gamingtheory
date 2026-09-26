@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>06 · 不完全信息与贝叶斯博弈 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -36,7 +37,7 @@ Harsanyi 在 1967 年找到了把"不知道"变成可计算对象的方法——
   <tr><td><b>不完全信息<br>Incomplete info</b></td><td>不知道彼此的支付函数（例如不知道对手的成本、估值、偏好）</td><td>贝叶斯纳什均衡</td></tr>
   <tr><td><b>不完美信息<br>Imperfect info</b></td><td>不知道<strong>已经发生过的行动</strong></td><td>SPNE / 序贯均衡</td></tr>
 </table>
-<p>本章处理的是第一种"不知道"：<strong>我不知道你是谁</strong>。</p>
+<p>本章处理的是表中第二行的"不知道"：<strong>我不知道你是谁</strong>。</p>
 
 <h2 id="s2">6.2 Harsanyi 转换：让"自然"先出手</h2>
 <p>在 Harsanyi 之前，不完全信息博弈没法分析——因为一个人的支付取决于自己不知道的东西。
@@ -117,17 +118,18 @@ Harsanyi (1967–68) 的三篇论文给出了一个天才的技巧<sup class="ci
 <h2 id="s5">6.5 逆向选择：柠檬市场</h2>
 <p>Akerlof (1970) 的《柠檬市场》是信息经济学最著名的论文<sup class="cite"><a href="refs.html#r58">[58]</a></sup>，
 它本质上就是一个贝叶斯博弈。</p>
-<p><strong>设定</strong>：二手车 1/3 是好车（对买家值 9000），2/3 是柠檬（值 3000）。
-卖家知道车况，买家不知道。买家出价 P，卖家接受就成交。</p>
+<p><strong>设定</strong>：二手车 1/3 是好车，2/3 是柠檬。好车对买家值 9000、卖家的保留价 8000；
+柠檬对买家值 3000、卖家的保留价 2000。<em>每辆车都是买家比卖家更看重</em>——在完全信息下，所有车都应该成交。
+但卖家知道车况，买家不知道。买家出价 P，卖家只在 P 不低于自己的保留价时才卖。</p>
 <table class="plain">
-  <tr><th>买家的出价 P</th><th>谁会卖</th><th>车的期望价值</th><th>买家的期望收益</th></tr>
-  <tr><td>P ≤ 3000</td><td>没人（连柠檬车主都不愿）</td><td>—</td><td>—</td></tr>
-  <tr><td>3000 &lt; P ≤ 9000</td><td><b>只有柠檬车主</b></td><td>3000</td><td><b>3000 − P &lt; 0</b></td></tr>
-  <tr><td>P &gt; 9000</td><td>都卖</td><td>5000</td><td>5000 − P &lt; 0</td></tr>
+  <tr><th>买家的出价 P</th><th>谁会卖</th><th>成交车的期望价值</th><th>买家的期望收益</th></tr>
+  <tr><td>P &lt; 2000</td><td>没人</td><td>—</td><td>0（不成交）</td></tr>
+  <tr><td>2000 ≤ P &lt; 8000</td><td><b>只有柠檬车主</b></td><td>3000</td><td><b>3000 − P</b>（P ≤ 3000 时才不亏）</td></tr>
+  <tr><td>P ≥ 8000</td><td>都卖</td><td>⅓·9000 + ⅔·3000 = 5000</td><td>5000 − P ≤ −3000</td></tr>
 </table>
-<p><strong>结论：任何 P &gt; 3000 的出价都是亏的。</strong>
-唯一不亏的出价是 P = 3000，但此时<strong>只有柠檬会上市</strong>——
-好车被完全挤出市场。这就是<strong>逆向选择（adverse selection）</strong>。</p>
+<p><strong>结论：想买到好车就得出 ≥ 8000，但那时混进来的柠檬让车的平均价值只有 5000，必亏。</strong>
+所以买家只会出 2000–3000（买家之间竞争时价格被推到 3000），<strong>只有柠檬会成交</strong>——
+好车明明能带来 9000 − 8000 = 1000 的交易收益，却被完全挤出市场。这就是<strong>逆向选择（adverse selection）</strong>。</p>
 
 <div class="note warn">
   <span class="note-title">这是市场失灵，不是人的问题</span>
@@ -169,7 +171,7 @@ Harsanyi (1967–68) 的三篇论文给出了一个天才的技巧<sup class="ci
   教育在这种模型里<strong>没有任何生产性价值</strong>，它纯粹是一种<em>花费</em>。
   但这笔花费是社会性的浪费吗？在模型里是的——它只是把人区分开来。
   这"昂贵的信号"逻辑解释了大量现象：炫耀性消费、军备展示、
-  企业砸钱做广告（信号自己不会跑路）、求偶行为。
+  企业砸钱做广告（"烧得起钱"本身就是对质量有信心的信号）、求偶行为。
 </div>
 
 <h2 id="s7">6.7 精炼贝叶斯均衡与直觉准则</h2>
@@ -193,15 +195,17 @@ Harsanyi (1967–68) 的三篇论文给出了一个天才的技巧<sup class="ci
   <span class="note-title">直觉准则</span>
   考虑一个"均衡之外的"信号 m'。
   <ul style="margin:8px 0 0;padding-left:20px">
-    <li>找出那些<strong>无论接收者如何反应，发 m' 都不如均衡收益</strong>的类型，把它们<strong>删掉</strong>；</li>
-    <li>然后看剩下的类型里，有没有<strong>无论接收者如何反应，发 m' 都严格更好</strong>的；</li>
-    <li>如果有，接收者就应该把信念<strong>集中到这个类型上</strong>，
-        并给出相应的高反应 —— 于是原来的均衡被"打破"。</li>
+    <li>找出那些<strong>即使接收者给出对自己最有利的反应，发 m' 也不如均衡收益</strong>的类型——
+        它们绝不会发 m'，把它们<strong>从接收者的信念中删掉</strong>；</li>
+    <li>然后只考虑接收者在"信念只落在剩余类型上"时会用的最优反应。
+        若存在某个类型，<strong>对所有这些反应，发 m' 都严格好于它的均衡收益</strong>，</li>
+    <li>那么原均衡<strong>不满足直觉准则</strong>、被剔除——这个类型有理由偏离，而接收者也该理解它的偏离。</li>
   </ul>
   直觉是：<strong>如果只有某类人才能从这个偏离中获益，那看到这个信号就只可能是那类人。</strong>
 </div>
-<p>在经典的"啤酒 vs 乳蛋饼"例子里，直觉准则干净地剔除了不合理的混同均衡，
-只留下分离均衡。这是均衡精炼最漂亮的应用之一。</p>
+<p>在 Cho &amp; Kreps 经典的"啤酒 vs 乳蛋饼"例子里，<strong>只有两类混同均衡</strong>（都喝啤酒 / 都吃乳蛋饼），不存在分离均衡。
+直觉准则剔除了"都吃乳蛋饼"那一个（它靠"喝啤酒的一定是弱者"这种不合理信念撑着），
+只留下"都喝啤酒"的混同均衡。这是均衡精炼最漂亮的应用之一。</p>
 
 <h2 id="s8">6.8 通向机制设计：显示原理</h2>
 <p>不完全信息的自然延伸是：<strong>能不能设计规则，让别人说实话？</strong>
@@ -221,12 +225,13 @@ Harsanyi (1967–68) 的三篇论文给出了一个天才的技巧<sup class="ci
   <li><strong>激励相容（Incentive Compatibility, IC）</strong>：如实报告是最优的；</li>
   <li><strong>参与约束（Individual Rationality, IR）</strong>：参与比不参与好。</li>
 </ul>
-<p>Myerson (1979, 1981) 正是用这套框架解出了最优拍卖<sup class="cite"><a href="refs.html#r62">[62]</a></sup>。</p>
+<p>显示原理由 Gibbard (1973)、Myerson (1979) 等人逐步确立<sup class="cite"><a href="refs.html#r67">[67]</a></sup><sup class="cite"><a href="refs.html#r117">[117]</a></sup>；
+Myerson (1981) 正是用这套框架解出了最优拍卖<sup class="cite"><a href="refs.html#r62">[62]</a></sup>。</p>
 
 <h2>本章实验</h2>
 <div class="grid g2">
   <a class="chapter-card" href="labs.html#lab-signal">
-    <span class="num">LAB 09</span><h3>贝叶斯更新：二手车</h3>
+    <span class="num">LAB 09</span><h3>逆向选择：二手车</h3>
     <p>亲自出价，体验"你出的价越高，留下来的车越差"这个残酷的反馈环。</p>
   </a>
   <a class="chapter-card" href="labs.html#lab-auction">
@@ -238,16 +243,18 @@ Harsanyi (1967–68) 的三篇论文给出了一个天才的技巧<sup class="ci
 <h3>本章引用</h3>
 <ul class="reflist">
   <li><span class="refnum">[5]</span>Harsanyi, J. (1967–68). "Games with Incomplete Information Played by Bayesian Players." <em>Management Science</em> 14, 159–182 / 320–334 / 486–502. — <b>三篇论文，1994 年诺奖核心</b>。</li>
-  <li><span class="refnum">[58]</span>Akerlof, G. (1970). "The Market for 'Lemons': Quality Uncertainty and the Market Mechanism." <em>Quarterly Journal of Economics</em> 84, 488–500.</li>
-  <li><span class="refnum">[59]</span>Spence, M. (1973). "Job Market Signaling." <em>QJE</em> 87, 355–374.</li>
-  <li><span class="refnum">[60]</span>Cho, I.-K. &amp; Kreps, D.M. (1987). "Signaling Games and Stable Equilibria." <em>QJE</em> 102, 179–221. — <b>直觉准则</b>。</li>
+  <li><span class="refnum">[58]</span>Akerlof, G. (1970). "The Market for 'Lemons': Quality Uncertainty and the Market Mechanism." <em>Quarterly Journal of Economics</em> 84(3), 488–500.</li>
+  <li><span class="refnum">[59]</span>Spence, M. (1973). "Job Market Signaling." <em>QJE</em> 87(3), 355–374.</li>
+  <li><span class="refnum">[60]</span>Cho, I.-K. &amp; Kreps, D.M. (1987). "Signaling Games and Stable Equilibria." <em>QJE</em> 102(2), 179–221. — <b>直觉准则</b>。</li>
   <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 6、8 章贝叶斯博弈与 PBE。</li>
-  <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press. — 第 6 章，贝叶斯博弈最系统的处理。</li>
+  <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press. — 第 2.8–2.9、3.9 节（贝叶斯博弈与均衡）与第 6 章（通信与贝叶斯激励相容），处理最系统。</li>
   <li><span class="refnum">[24]</span>Krishna, V. (2009). <em>Auction Theory</em> (2nd ed.). Academic Press.</li>
   <li><span class="refnum">[25]</span>Milgrom, P. (2004). <em>Putting Auction Theory to Work</em>. Cambridge University Press.（作者斯坦福大学）</li>
-  <li><span class="refnum">[62]</span>Myerson, R.B. (1981). "Optimal Auction Design." <em>Mathematics of Operations Research</em> 6, 58–73. — <b>最优拍卖与显示原理</b>。</li>
-  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 5 章不完全信息。</li>
-  <li><span class="refnum">[16]</span>Kreps, D.M. (1990). <em>A Course in Microeconomic Theory</em>. Princeton University Press. — 第 11–12 章信息经济学。</li>
+  <li><span class="refnum">[62]</span>Myerson, R.B. (1981). "Optimal Auction Design." <em>Mathematics of Operations Research</em> 6(1), 58–73. — <b>最优拍卖</b>。</li>
+  <li><span class="refnum">[117]</span>Myerson, R.B. (1979). "Incentive Compatibility and the Bargaining Problem." <em>Econometrica</em> 47(1), 61–73. — <b>显示原理</b>。</li>
+  <li><span class="refnum">[67]</span>Gibbard, A. (1973). "Manipulation of Voting Schemes: A General Result." <em>Econometrica</em> 41(4), 587–601.</li>
+  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 2.6 节贝叶斯博弈，第 5 章知识与均衡，第 12 章序贯均衡。</li>
+  <li><span class="refnum">[16]</span>Kreps, D.M. (1990). <em>A Course in Microeconomic Theory</em>. Princeton University Press. — 第 13 章不完全信息，第 16–18 章信息经济学（道德风险、逆向选择与信号、显示原理）。</li>
 </ul>
 
 <div class="pager">

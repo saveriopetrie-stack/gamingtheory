@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>01 · 什么是博弈 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -93,8 +94,10 @@
 形式化的经典处理见 Aumann (1976)<sup class="cite"><a href="refs.html#r8">[8]</a></sup>。</p>
 <p>共同知识是极强的假设。很多实验之所以和理论不符，就是因为现实中的共同知识不成立。
 Aumann &amp; Brandenburger (1995) 给出了一个重要结论：在两人博弈中，
-<strong>只要支付和"理性"是共同知识，且一方的信念被另一方知道，那么实际选择的策略组合就是纳什均衡</strong><sup class="cite"><a href="refs.html#r10">[10]</a></sup>——
-这把纳什均衡从"大家都猜对了"降级成了"大家都知道大家在想什么"。</p>
+<strong>只要双方的支付函数、"理性"以及各自对对方的猜测（conjecture）都是<em>相互知识</em>（mutual knowledge，只需"我知道、你也知道"，不必无穷递归），
+那么这对猜测本身就构成一个纳什均衡</strong><sup class="cite"><a href="refs.html#r10">[10]</a></sup>——
+注意：结论说的是<strong>信念</strong>构成均衡，而不是"实际选出的策略"；而且两人情形下连共同知识都不需要。
+这把纳什均衡从"大家都猜对了"重新诠释为"大家都知道大家在想什么"。</p>
 
 <h3>假设三：共同先验（Common Prior）</h3>
 <p>所有人对"世界可能处于哪种状态"有<strong>同一个先验概率</strong>，分歧只来自各自看到的私有信息。
@@ -109,8 +112,8 @@ Aumann &amp; Brandenburger (1995) 给出了一个重要结论：在两人博弈�
 </div>
 
 <h2 id="s4">1.4 博弈的四种分类法</h2>
-<p>所有博弈可以按两个维度切成四类。这套分类是 Fudenberg &amp; Tirole 教材
-<sup class="cite"><a href="refs.html#r12">[12]</a></sup>开篇就给出的骨架。</p>
+<p>所有博弈可以按两个维度切成四类。这套"2×2"分类正是 Gibbons 入门教材
+<sup class="cite"><a href="refs.html#r17">[17]</a></sup>四章的骨架（Fudenberg &amp; Tirole<sup class="cite"><a href="refs.html#r12">[12]</a></sup> 等研究生教材也沿用这套划分）。</p>
 
 <table class="plain">
   <tr><th style="width:150px">维度一：时序</th><th>维度二：信息</th><th>名称</th><th>解概念</th><th>章节</th></tr>
@@ -132,7 +135,7 @@ Aumann &amp; Brandenburger (1995) 给出了一个重要结论：在两人博弈�
     这是新手的第一大误解：以为"我赢就一定是你输"。</li>
   <li><strong>合作 vs 非合作（Cooperative / Non-cooperative）</strong>：能不能签有约束力的合同。
     能签 → 合作博弈（研究怎么分、核 core、Shapley 值<sup class="cite"><a href="refs.html#r86">[86]</a></sup>）；
-    不能签 → 非合作博弈。<strong>现代博弈论 90% 的内容是非合作博弈</strong>，本教程也以它为主。</li>
+    不能签 → 非合作博弈。<strong>现代博弈论的主体是非合作博弈</strong>，本教程也以它为主。</li>
 </ul>
 
 <div class="note math">
@@ -150,10 +153,10 @@ Aumann &amp; Brandenburger (1995) 给出了一个重要结论：在两人博弈�
   <tr><th style="width:80px">年份</th><th>事件</th><th>意义</th></tr>
   <tr><td><b>1838</b></td><td>Cournot 双寡头模型<sup class="cite"><a href="refs.html#r83">[83]</a></sup></td>
       <td>纳什均衡的雏形，比纳什早了 112 年，只是没人意识到这是通用概念</td></tr>
-  <tr><td><b>1913</b></td><td>Zermelo 证明象棋有解<sup class="cite"><a href="refs.html#r82">[82]</a></sup></td>
-      <td>逆向归纳的最早形式</td></tr>
+  <tr><td><b>1913</b></td><td>Zermelo 分析国际象棋<sup class="cite"><a href="refs.html#r82">[82]</a></sup></td>
+      <td>证明有限棋局要么一方能强制取胜、要么双方都能强制和棋；常被视为逆向归纳思想的源头（严格说，原文论证方式并非逆向归纳）</td></tr>
   <tr><td><b>1944</b></td><td>von Neumann &amp; Morgenstern 出版奠基之作<sup class="cite"><a href="refs.html#r1">[1]</a></sup></td>
-      <td>博弈论作为一个学科诞生；顺便创立了期望效用理论</td></tr>
+      <td>博弈论作为一个学科诞生；第二版（1947）附录给出了期望效用的公理化</td></tr>
   <tr><td><b>1950–51</b></td><td>Nash 的两篇论文<sup class="cite"><a href="refs.html#r2">[2]</a></sup><sup class="cite"><a href="refs.html#r3">[3]</a></sup></td>
       <td>定义了 n 人非零和博弈的均衡点，并用不动点定理证明它存在。<strong>这是博弈论的地基</strong></td></tr>
   <tr><td><b>1953</b></td><td>Kuhn 系统整理扩展式博弈<sup class="cite"><a href="refs.html#r81">[81]</a></sup></td>
@@ -165,8 +168,10 @@ Aumann &amp; Brandenburger (1995) 给出了一个重要结论：在两人博弈�
   <tr><td><b>1973</b></td><td>Maynard Smith &amp; Price 提出 ESS<sup class="cite"><a href="refs.html#r38">[38]</a></sup></td>
       <td>博弈论进入生物学：不需要"理性"，自然选择就够了</td></tr>
   <tr><td><b>1994</b></td><td>诺贝尔经济学奖：Nash、Harsanyi、Selten</td><td>学科正式封神</td></tr>
+  <tr><td><b>1996</b></td><td>Vickrey、Mirrlees</td><td>不对称信息下的激励理论（含二价拍卖）<sup class="cite"><a href="refs.html#r61">[61]</a></sup></td></tr>
+  <tr><td><b>2001</b></td><td>Akerlof、Spence、Stiglitz</td><td>信息不对称市场：柠檬、信号、筛选<sup class="cite"><a href="refs.html#r58">[58]</a></sup><sup class="cite"><a href="refs.html#r59">[59]</a></sup></td></tr>
   <tr><td><b>2005</b></td><td>Aumann、Schelling</td><td>重复博弈与"聚点"<sup class="cite"><a href="refs.html#r7">[7]</a></sup></td></tr>
-  <tr><td><b>2007</b></td><td>Hurwicz、Maskin、Myerson</td><td>机制设计理论<sup class="cite"><a href="refs.html#r13">[13]</a></sup></td></tr>
+  <tr><td><b>2007</b></td><td>Hurwicz、Maskin、Myerson</td><td>机制设计理论<sup class="cite"><a href="refs.html#r117">[117]</a></sup><sup class="cite"><a href="refs.html#r62">[62]</a></sup></td></tr>
   <tr><td><b>2012</b></td><td>Roth、Shapley</td><td>匹配市场设计<sup class="cite"><a href="refs.html#r69">[69]</a></sup><sup class="cite"><a href="refs.html#r70">[70]</a></sup></td></tr>
   <tr><td><b>2014</b></td><td>Tirole</td><td>产业组织中的博弈论应用<sup class="cite"><a href="refs.html#r15">[15]</a></sup></td></tr>
   <tr><td><b>2020</b></td><td>Milgrom、Wilson</td><td>拍卖理论与新拍卖设计<sup class="cite"><a href="refs.html#r25">[25]</a></sup></td></tr>
@@ -193,16 +198,18 @@ Aumann &amp; Brandenburger (1995) 给出了一个重要结论：在两人博弈�
 
 <h3>本章引用</h3>
 <ul class="reflist">
-  <li><span class="refnum">[1]</span>von Neumann, J. &amp; Morgenstern, O. (1944). <em>Theory of Games and Economic Behavior</em>. Princeton University Press. — 学科奠基之作；第一章即给出博弈的公理化描述。</li>
+  <li><span class="refnum">[1]</span>von Neumann, J. &amp; Morgenstern, O. (1944). <em>Theory of Games and Economic Behavior</em>. Princeton University Press. — 学科奠基之作；第 II 章给出博弈的一般形式化描述，期望效用公理见第二版（1947）附录。</li>
   <li><span class="refnum">[8]</span>Aumann, R.J. (1976). "Agreeing to Disagree." <em>Annals of Statistics</em> 4(6), 1236–1239. — 共同知识的形式化。</li>
-  <li><span class="refnum">[10]</span>Aumann, R.J. &amp; Brandenburger, A. (1995). "Epistemic Conditions for Nash Equilibrium." <em>Econometrica</em> 63, 1161–1180. — 均衡的认识论基础。</li>
-  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — MIT 出版社；第 1 章给出全部分类体系。</li>
+  <li><span class="refnum">[10]</span>Aumann, R.J. &amp; Brandenburger, A. (1995). "Epistemic Conditions for Nash Equilibrium." <em>Econometrica</em> 63(5), 1161–1180. — 均衡的认识论基础。</li>
+  <li><span class="refnum">[17]</span>Gibbons, R. (1992). <em>Game Theory for Applied Economists</em>. Princeton University Press. — 全书四章即"静态/动态 × 完全/不完全信息"四类。</li>
+  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 研究生标准参考。</li>
   <li><span class="refnum">[5]</span>Harsanyi, J. (1967–68). "Games with Incomplete Information Played by Bayesian Players." <em>Management Science</em> 14, 159–182 / 320–334 / 486–502.</li>
   <li><span class="refnum">[7]</span>Schelling, T.C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press. — 聚点、承诺、威慑的源头。</li>
   <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press.</li>
   <li><span class="refnum">[15]</span>Tirole, J. (1988). <em>The Theory of Industrial Organization</em>. MIT Press.</li>
   <li><span class="refnum">[25]</span>Milgrom, P. (2004). <em>Putting Auction Theory to Work</em>. Cambridge University Press.（作者斯坦福大学）</li>
   <li><span class="refnum">[38]</span>Maynard Smith, J. &amp; Price, G.R. (1973). "The Logic of Animal Conflict." <em>Nature</em> 246, 15–18.</li>
+  <li><span class="refnum">[117]</span>Myerson, R.B. (1979). "Incentive Compatibility and the Bargaining Problem." <em>Econometrica</em> 47(1), 61–73. — 显示原理。</li>
 </ul>
 <p><small>完整文献库见 <a href="refs.html">参考文献页</a>，含 MIT / 耶鲁 / 斯坦福免费公开课程。</small></p>
 

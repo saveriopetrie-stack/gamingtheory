@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>08 · 演化博弈与学习 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -138,11 +139,12 @@
 <div class="note tip">
   <span class="note-title">ESS 与复制动态的关系（重要定理）</span>
   <ul style="margin:8px 0 0;padding-left:20px">
-    <li>ESS ⟹ 复制动态的<strong>渐近稳定</strong>不动点（在 2×2 中成立）；</li>
-    <li>反之<strong>不成立</strong>：存在渐近稳定但不是 ESS 的点；</li>
+    <li>ESS ⟹ 复制动态的<strong>渐近稳定</strong>不动点（对任意有限对称博弈成立；Taylor &amp; Jonker 1978，Hofbauer, Schuster &amp; Sigmund 1979<sup class="cite"><a href="refs.html#r130">[130]</a></sup>）；</li>
+    <li>反之<strong>不成立</strong>：三个及以上策略时，存在渐近稳定但不是 ESS 的点；</li>
     <li>纳什均衡 ⟹ 复制动态的<strong>不动点</strong>（但可能不稳定）。</li>
   </ul>
-  直觉：ESS 要求"抵挡任何入侵"，渐近稳定只要求"抵挡足够小的入侵"。
+  直觉：ESS 要求抵挡<em>任何</em>突变策略（包括混合策略）的小规模入侵；而复制动态里只有纯策略类型在繁殖，
+  渐近稳定只要求种群状态受到小扰动后能回来——要求更弱，所以范围更大。
 </div>
 
 <p>更一般的种群博弈与演化动力学，标准参考是
@@ -156,15 +158,15 @@ Sandholm 的《Population Games and Evolutionary Dynamics》<sup class="cite"><a
 然后问：当噪声趋于 0 时，系统<strong>绝大多数时间待在哪个状态</strong>？
 这个状态叫<strong>随机稳定均衡（stochastically stable equilibrium）</strong>。
 Foster &amp; Young (1990) 提出这个概念<sup class="cite"><a href="refs.html#r40">[40]</a></sup>，
-Young (1993) 给出了关键的应用<sup class="cite"><a href="refs.html#r41">[41]</a></sup>。</p>
+Kandori, Mailath &amp; Rob (1993) 与 Young (1993) 给出了关键的应用<sup class="cite"><a href="refs.html#r114">[114]</a></sup><sup class="cite"><a href="refs.html#r41">[41]</a></sup>。</p>
 
 <div class="note math">
-  <span class="note-title">Young 的关键洞察</span>
+  <span class="note-title">KMR 与 Young 的关键洞察</span>
   选择均衡的不是"哪个均衡更好"，而是<strong>从某个均衡跳到另一个均衡需要多少次同时突变</strong>。
   需要的突变越少，越容易被到达，也就越可能成为随机稳定状态。<br>
   在猎鹿博弈中，"抓兔"（风险占优均衡）通常更容易到达——
   因为它只需要较少的个体同时偏离就能把整个种群拉过去。
-  <br><strong>结论：长期来看，风险占优往往会战胜支付占优。</strong>
+  <br><strong>结论：在 2×2 对称协调博弈中，风险占优均衡是唯一的随机稳定状态——长期来看，风险占优战胜支付占优。</strong>
   这为 Schelling 的惯例形成理论提供了动态基础。
 </div>
 <p>Young 的《Individual Strategy and Social Structure》<sup class="cite"><a href="refs.html#r33">[33]</a></sup>
@@ -179,12 +181,12 @@ Young (1993) 给出了关键的应用<sup class="cite"><a href="refs.html#r41">[
 <p>名字里的"虚拟"来自：他表现得<em>好像</em>对手在按历史频率随机化。</p>
 <p><strong>收敛性</strong>（好消息）：以下情形虚拟行动一定收敛到纳什均衡：</p>
 <ul>
-  <li>零和博弈（Robinson 1951）；</li>
-  <li>2×2 的常和/合作博弈（Miyasawa 1961）；</li>
-  <li><strong>势博弈（potential games）</strong>（Monderer &amp; Shapley 1996）；</li>
-  <li>有严格纳什均衡的博弈，一旦到达就锁定。</li>
+  <li>两人零和博弈（Robinson 1951<sup class="cite"><a href="refs.html#r131">[131]</a></sup>）；</li>
+  <li>（非退化的）2×2 博弈（Miyasawa 1961）；</li>
+  <li>共同利益博弈 / <strong>势博弈（potential games）</strong>（Monderer &amp; Shapley 1996<sup class="cite"><a href="refs.html#r133">[133]</a></sup>）；</li>
+  <li>另外：严格纳什均衡一旦被达到就会被"锁定"（吸收状态）。</li>
 </ul>
-<p><strong>不收敛</strong>（坏消息）：Shapley (1964) 构造了一个 3×3 的例子，
+<p><strong>不收敛</strong>（坏消息）：Shapley (1964)<sup class="cite"><a href="refs.html#r132">[132]</a></sup> 构造了一个 3×3 的例子，
 虚拟行动会<strong>永远绕圈</strong>，经验频率不收敛。<strong>学习不一定带来均衡。</strong></p>
 <p>Fudenberg &amp; Levine 的《The Theory of Learning in Games》<sup class="cite"><a href="refs.html#r35">[35]</a></sup>（MIT Press）
 是这个领域的标准参考。</p>
@@ -196,34 +198,38 @@ Young (1993) 给出了关键的应用<sup class="cite"><a href="refs.html#r41">[
   <b>无悔</b>：lim<sub>T→∞</sub> (1/T) · max<sub>a′</sub>
   [ Σ<sub>t</sub> u(a′, a<sub>−i</sub><sup>t</sup>) − Σ<sub>t</sub> u(a<sub>i</sub><sup>t</sup>, a<sub>−i</sub><sup>t</sup>) ] ≤ 0
 </div>
-<p>即：事后看，坚持用任何一个固定策略都不比我这 T 期的实际表现好。</p>
+<p>即：事后看，坚持用任何一个固定策略都不比我这 T 期的实际表现好。这叫<em>外部后悔</em>（external regret）为零，
+思想可追溯到 Hannan (1957) 与 Blackwell (1956) 的逼近性定理<sup class="cite"><a href="refs.html#r125">[125]</a></sup><sup class="cite"><a href="refs.html#r88">[88]</a></sup>。
+如果所有人都做到外部无悔，经验联合频率会收敛到<strong>粗相关均衡</strong>（coarse correlated equilibrium）——比相关均衡更宽的集合。</p>
 
 <p>Hart &amp; Mas-Colell (2000) 给出了一个优美的算法<strong>后悔匹配（regret matching）</strong><sup class="cite"><a href="refs.html#r43">[43]</a></sup>：</p>
 <div class="formula">
-  下一期选择动作 a′ 的概率 ∝ 到目前为止"没用 a′ 而累积的后悔"的正部
+  若上一期用了 j，则下一期<em>换成</em> k 的概率 ∝ "过去每次用 j 的时候，如果都换成 k 会多拿多少"的平均值的正部<br>
+  <small>（这是<em>条件后悔 / 内部后悔</em>；其余概率留在 j 上）</small>
 </div>
 <p>惊人结论：</p>
 <div class="note math">
   <span class="note-title">Hart–Mas-Colell 定理</span>
-  如果所有参与者都使用<strong>后悔匹配</strong>（一种完全去中心化、只用自己的历史、不需要知道对手支付的规则），
+  如果所有参与者都使用<strong>后悔匹配</strong>（一种完全去中心化、只用自己的历史与自己的支付、不需要知道对手支付的规则），
   那么<strong>经验联合行动频率必然收敛到相关均衡集合</strong>。<br><br>
   这非常重要：它说明<strong>纳什均衡不是唯一能自发涌现的结果</strong>——
   相关均衡（Aumann 1974 提出的概念<sup class="cite"><a href="refs.html#r9">[9]</a></sup>）
   比纳什均衡更容易由简单的自适应行为产生，而且它是一个凸集、计算上更好处理。
 </div>
 <p><strong>相关均衡</strong>的直觉：有个"交通信号灯"（相关装置）给每个人发一个私人建议，
-没有人在听到建议后想偏离。它能实现纳什均衡实现不了的支付组合（比如性别之战里的轮流看歌剧/球赛）。</p>
+没有人在听到建议后想偏离。它能实现纳什均衡实现不了的支付组合——比如性别之战里抛一枚公共硬币决定去歌剧还是球赛，双方期望各得 2.5，
+而唯一的混合纳什均衡只给每人 1.2。</p>
 <p>这个算法也是现代 AI 求解大规模不完全信息博弈（如 Libratus、Pluribus 打德扑）的核心工具之一
-——<strong>反事实后悔最小化（CFR）</strong>就是它在扩展式博弈上的推广。</p>
+——<strong>反事实后悔最小化（CFR，Zinkevich et al. 2007）</strong><sup class="cite"><a href="refs.html#r115">[115]</a></sup>就是把后悔匹配用在扩展式博弈每个信息集的"反事实后悔"上；在两人零和博弈中，它的平均策略收敛到纳什均衡。</p>
 
 <h2 id="s8">8.8 无秩序代价：自私有多坏</h2>
 <p>最后一个问题：如果每个人都自私地追求自己最优，整体会差多少？
 这叫<strong>无秩序代价（Price of Anarchy, PoA）</strong>，
 由 Koutsoupias &amp; Papadimitriou (1999) 提出<sup class="cite"><a href="refs.html#r71">[71]</a></sup>：</p>
 <div class="formula">
-  PoA = (最坏纳什均衡的社会福利) / (社会最优的社会福利)　≤ 1
+  PoA = (最坏纳什均衡的社会成本) / (社会最优的社会成本)　≥ 1
 </div>
-<p>PoA 越接近 1，自私的代价越小。</p>
+<p>PoA 越接近 1，自私的代价越小。（以"福利"而不是"成本"衡量的问题，文献常取倒数，使 PoA ≥ 1 的约定保持一致。）</p>
 
 <h3>经典结果：自私路由</h3>
 <p>Roughgarden &amp; Tardos (2002) 研究了交通网络中的自私路由<sup class="cite"><a href="refs.html#r72">[72]</a></sup>：</p>
@@ -231,7 +237,7 @@ Young (1993) 给出了关键的应用<sup class="cite"><a href="refs.html#r41">[
   <li>每个司机选自己最快的路 → 形成一个<strong>Wardrop 均衡</strong>（等价于一个势博弈的纳什均衡）；</li>
   <li>结果是<strong>存在且唯一</strong>（在总延迟的意义上），但可能比社会最优差很多；</li>
   <li>对<strong>线性</strong>延迟函数：PoA ≤ <strong>4/3</strong>——即自私最多让总延迟增加 33%；</li>
-  <li>对<strong>多项式</strong>延迟函数（次数 d）：PoA 随 d 增长而变差，无界。</li>
+  <li>对<strong>多项式</strong>延迟函数（次数 ≤ d）：PoA 有界，但随 d 增长为 Θ(d / ln d)，d → ∞ 时无界。</li>
 </ul>
 <p>这个方向催生了整个<strong>算法博弈论（Algorithmic Game Theory）</strong>领域，
 标准教材是 Nisan, Roughgarden, Tardos &amp; Vazirani (2007) 的同名巨著<sup class="cite"><a href="refs.html#r27">[27]</a></sup>（Cambridge UP），
@@ -262,18 +268,26 @@ Young (1993) 给出了关键的应用<sup class="cite"><a href="refs.html#r41">[
 <ul class="reflist">
   <li><span class="refnum">[38]</span>Maynard Smith, J. &amp; Price, G.R. (1973). "The Logic of Animal Conflict." <em>Nature</em> 246, 15–18. — <b>ESS 概念的原创论文</b>。</li>
   <li><span class="refnum">[37]</span>Maynard Smith, J. (1982). <em>Evolution and the Theory of Games</em>. Cambridge University Press.</li>
-  <li><span class="refnum">[39]</span>Taylor, P.D. &amp; Jonker, L.B. (1978). "Evolutionary Stable Strategies and Game Dynamics." <em>Mathematical Biosciences</em> 40, 145–156. — <b>复制动态</b>。</li>
+  <li><span class="refnum">[39]</span>Taylor, P.D. &amp; Jonker, L.B. (1978). "Evolutionarily Stable Strategies and Game Dynamics." <em>Mathematical Biosciences</em> 40(1–2), 145–156. — <b>复制动态</b>。</li>
   <li><span class="refnum">[22]</span>Weibull, J.W. (1995). <em>Evolutionary Game Theory</em>. MIT Press. — <b>MIT 出版社，标准教材</b>。</li>
   <li><span class="refnum">[23]</span>Sandholm, W.H. (2010). <em>Population Games and Evolutionary Dynamics</em>. MIT Press.</li>
-  <li><span class="refnum">[40]</span>Foster, D. &amp; Young, P. (1990). "Stochastic Evolutionary Game Dynamics." <em>Theoretical Population Biology</em> 38, 219–232.</li>
-  <li><span class="refnum">[41]</span>Young, H.P. (1993). "The Evolution of Conventions." <em>Econometrica</em> 61, 57–84.</li>
+  <li><span class="refnum">[40]</span>Foster, D. &amp; Young, P. (1990). "Stochastic Evolutionary Game Dynamics." <em>Theoretical Population Biology</em> 38(2), 219–232.</li>
+  <li><span class="refnum">[41]</span>Young, H.P. (1993). "The Evolution of Conventions." <em>Econometrica</em> 61(1), 57–84.</li>
+  <li><span class="refnum">[114]</span>Kandori, M., Mailath, G.J. &amp; Rob, R. (1993). "Learning, Mutation, and Long Run Equilibria in Games." <em>Econometrica</em> 61(1), 29–56.</li>
   <li><span class="refnum">[33]</span>Young, H.P. (1998). <em>Individual Strategy and Social Structure</em>. Princeton University Press.</li>
   <li><span class="refnum">[42]</span>Brown, G.W. (1951). "Iterative Solution of Games by Fictitious Play." In <em>Activity Analysis of Production and Allocation</em>. Wiley.</li>
-  <li><span class="refnum">[43]</span>Hart, S. &amp; Mas-Colell, A. (2000). "A Simple Adaptive Procedure Leading to Correlated Equilibrium." <em>Econometrica</em> 68, 1127–1150.</li>
-  <li><span class="refnum">[9]</span>Aumann, R.J. (1974). "Subjectivity and Correlation in Randomized Strategies." <em>Journal of Mathematical Economics</em> 1, 67–96. — <b>相关均衡</b>。</li>
+  <li><span class="refnum">[43]</span>Hart, S. &amp; Mas-Colell, A. (2000). "A Simple Adaptive Procedure Leading to Correlated Equilibrium." <em>Econometrica</em> 68(5), 1127–1150.</li>
+  <li><span class="refnum">[125]</span>Hannan, J. (1957). "Approximation to Bayes Risk in Repeated Play." In <em>Contributions to the Theory of Games III</em>, Princeton University Press, 97–139.</li>
+  <li><span class="refnum">[88]</span>Blackwell, D. (1956). "An Analog of the Minimax Theorem for Vector Payoffs." <em>Pacific Journal of Mathematics</em> 6(1), 1–8.</li>
+  <li><span class="refnum">[115]</span>Zinkevich, M., Johanson, M., Bowling, M. &amp; Piccione, C. (2007). "Regret Minimization in Games with Incomplete Information." <em>Advances in Neural Information Processing Systems 20</em>, 1729–1736. — CFR。</li>
+  <li><span class="refnum">[130]</span>Hofbauer, J., Schuster, P. &amp; Sigmund, K. (1979). "A Note on Evolutionary Stable Strategies and Game Dynamics." <em>Journal of Theoretical Biology</em> 81(3), 609–612.</li>
+  <li><span class="refnum">[131]</span>Robinson, J. (1951). "An Iterative Method of Solving a Game." <em>Annals of Mathematics</em> 54(2), 296–301.</li>
+  <li><span class="refnum">[132]</span>Shapley, L.S. (1964). "Some Topics in Two-Person Games." In <em>Advances in Game Theory</em>, Annals of Mathematics Studies 52, 1–28.</li>
+  <li><span class="refnum">[133]</span>Monderer, D. &amp; Shapley, L.S. (1996). "Fictitious Play Property for Games with Identical Interests." <em>JET</em> 68(1), 258–265.</li>
+  <li><span class="refnum">[9]</span>Aumann, R.J. (1974). "Subjectivity and Correlation in Randomized Strategies." <em>Journal of Mathematical Economics</em> 1(1), 67–96. — <b>相关均衡</b>。</li>
   <li><span class="refnum">[35]</span>Fudenberg, D. &amp; Levine, D.K. (1998). <em>The Theory of Learning in Games</em>. MIT Press.</li>
   <li><span class="refnum">[71]</span>Koutsoupias, E. &amp; Papadimitriou, C. (1999). "Worst-case Equilibria." <em>STACS</em> 99, 404–413. — <b>无秩序代价</b>。</li>
-  <li><span class="refnum">[72]</span>Roughgarden, T. &amp; Tardos, É. (2002). "How Bad Is Selfish Routing?" <em>Journal of the ACM</em> 49, 236–259.</li>
+  <li><span class="refnum">[72]</span>Roughgarden, T. &amp; Tardos, É. (2002). "How Bad Is Selfish Routing?" <em>Journal of the ACM</em> 49(2), 236–259.</li>
   <li><span class="refnum">[27]</span>Nisan, N., Roughgarden, T., Tardos, É. &amp; Vazirani, V. (eds.) (2007). <em>Algorithmic Game Theory</em>. Cambridge University Press.</li>
   <li><span class="refnum">[29]</span>Roughgarden, T. (2016). <em>Twenty Lectures on Algorithmic Game Theory</em>. Cambridge University Press.（作者斯坦福大学）</li>
   <li><span class="refnum">[21]</span>Gintis, H. (2009). <em>Game Theory Evolving</em> (2nd ed.). Princeton University Press. — 演化视角的入门教材。</li>

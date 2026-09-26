@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>03 · 动态博弈与逆向归纳 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -33,24 +34,24 @@ Selten 在 1965 年用一个概念修好了它——子博弈精炼。这章讲�
 <p>看一个经典例子：<strong>市场进入博弈</strong>。一家新公司想进入某市场，在位者可以容忍或打价格战。</p>
 
 <svg viewBox="0 0 680 250" style="width:100%;max-width:680px;display:block;margin:30px auto">
-  <g fill="none" stroke="var(--hairline)" stroke-width="1.6">
-    <line x1="60" y1="125" x2="250" y2="55"/>
-    <line x1="60" y1="125" x2="250" y2="195"/>
-    <line x1="290" y1="195" x2="455" y2="130"/>
-    <line x1="290" y1="195" x2="455" y2="215"/>
+  <g fill="none" stroke="var(--text-3)" stroke-width="1.6">
+    <line x1="80" y1="125" x2="470" y2="55"/>
+    <line x1="80" y1="125" x2="270" y2="195"/>
+    <line x1="270" y1="195" x2="470" y2="130"/>
+    <line x1="270" y1="195" x2="470" y2="215"/>
   </g>
-  <circle cx="60" cy="125" r="9" fill="var(--accent)"/>
+  <circle cx="80" cy="125" r="9" fill="var(--accent)"/>
   <circle cx="270" cy="195" r="9" fill="var(--accent-2)"/>
   <circle cx="470" cy="130" r="6" fill="var(--text-3)"/>
   <circle cx="470" cy="215" r="6" fill="var(--text-3)"/>
   <circle cx="470" cy="55" r="6" fill="var(--text-3)"/>
   <g font-family="-apple-system,PingFang SC,sans-serif" font-size="13" fill="var(--text)">
-    <text x="18" y="120">进入者</text>
-    <text x="235" y="240" fill="var(--text-2)">在位者</text>
-    <text x="150" y="72">不进入</text>
-    <text x="150" y="180">进入</text>
-    <text x="355" y="118">容忍</text>
-    <text x="355" y="238">开战</text>
+    <text x="62" y="152">进入者</text>
+    <text x="250" y="226" fill="var(--text-2)">在位者</text>
+    <text x="250" y="78">不进入</text>
+    <text x="150" y="178">进入</text>
+    <text x="355" y="150">容忍</text>
+    <text x="355" y="224">开战</text>
   </g>
   <g font-family="ui-monospace,SF Mono,monospace" font-size="14" fill="var(--text)">
     <text x="492" y="58">0 , 10</text>
@@ -59,18 +60,18 @@ Selten 在 1965 年用一个概念修好了它——子博弈精炼。这章讲�
   </g>
   <text x="492" y="20" font-size="10.5" fill="var(--text-3)">（进入者 , 在位者）</text>
 </svg>
-<p class="matrix-cap">博弈树：强调色点是进入者决策，紫点是在位者决策，灰点是终点。支付顺序为 (进入者, 在位者)。</p>
+<p class="matrix-cap">博弈树：大的彩色点是决策节点（左为进入者，中为在位者），小灰点是终点。支付顺序为 (进入者, 在位者)。</p>
 
 <p>把它写成标准式（记住：策略＝完整计划）：</p>
 <div class="matrix-wrap">
 <table class="matrix">
   <thead><tr><th></th><th>在位者：容忍</th><th>在位者：开战</th></tr></thead>
   <tbody>
-    <tr><th>进入者：进入</th><td class="br brc">5, 5</td><td class="brc">−1, 0</td></tr>
-    <tr><th>进入者：不进入</th><td class="br">0, 10</td><td class="br brc">0, 10</td></tr>
+    <tr><th>进入者：进入</th><td class="br brc">5, 5</td><td>−1, 0</td></tr>
+    <tr><th>进入者：不进入</th><td class="brc">0, 10</td><td class="br brc">0, 10</td></tr>
   </tbody>
 </table>
-<p class="matrix-cap">下划线法给出两个纳什均衡：(进入, 容忍) 和 (不进入, 开战)。</p>
+<p class="matrix-cap">下划线法给出两个纳什均衡：(进入, 容忍) 和 (不进入, 开战)。进入者不进入时，在位者容忍或开战都得 10，所以两格都是在位者的最佳响应。</p>
 </div>
 
 <p>第二个均衡荒谬在哪？它说：<em>"在位者威胁说你敢进来我就打价格战"，进入者信了，于是没进来。</em>
@@ -114,7 +115,7 @@ Selten 在 1965 年用一个概念修好了它——子博弈精炼。这章讲�
 <p>这个思想最早见于 Zermelo (1913) 对国际象棋的分析<sup class="cite"><a href="refs.html#r82">[82]</a></sup>，
 由 Kuhn (1953) 系统化为扩展式博弈的一般方法<sup class="cite"><a href="refs.html#r81">[81]</a></sup>。</p>
 
-<p>用进入博弈验证：在位者的节点是最后一步，他在 5（容忍）和 0（开战）之间选 5。
+<p>用进入博弈验证：在位者的节点是最后一步，在位者在 5（容忍）和 0（开战）之间选 5。
 把该节点替换成 (5,5)，剩下进入者在 5（进入）和 0（不进入）之间选 —— <strong>进入</strong>。
 唯一答案是 (进入, 容忍)，那个空洞威胁被消掉了。</p>
 
@@ -166,7 +167,8 @@ Selten 在 1965 年用一个概念修好了它——子博弈精炼。这章讲�
 </div>
 
 <h2 id="s6">3.6 蜈蚣博弈：逆向归纳最尴尬的时刻</h2>
-<p>两个人轮流决定"拿走"还是"继续"。继续会让总盘子变大，但对方可能先下手。</p>
+<p>两个人轮流决定"拿走"还是"继续"。继续会让总盘子变大，但对方可能先下手。
+这个博弈由 Rosenthal (1981) 提出<sup class="cite"><a href="refs.html#r48">[48]</a></sup>，下表支付取自 McKelvey &amp; Palfrey (1992) 六节点版本（×10）。</p>
 <table class="plain">
   <tr><th>节点</th><th>决策者</th><th>在此拿走的支付 (P1, P2)</th><th>逆向归纳的预测</th></tr>
   <tr><td>N1</td><td>玩家 1</td><td>(4, 1)</td><td><b>← 立即拿走</b></td></tr>
@@ -175,15 +177,16 @@ Selten 在 1965 年用一个概念修好了它——子博弈精炼。这章讲�
   <tr><td>N4</td><td>玩家 2</td><td>(8, 32)</td><td>不会到达</td></tr>
   <tr><td>N5</td><td>玩家 1</td><td>(64, 16)</td><td>不会到达</td></tr>
   <tr><td>N6</td><td>玩家 2</td><td>(32, 128)</td><td>不会到达</td></tr>
+  <tr><td>终点</td><td>—</td><td>N6 也继续：(256, 64)</td><td>不会到达</td></tr>
 </table>
-<p>倒推：N6 时 P2 会拿走 → 所以 N5 时 P1 知道继续只能拿 32，不如现在拿 64 →
+<p>倒推：N6 时 P2 拿走得 128、继续只得 64，所以会拿走 → 于是 N5 时 P1 知道继续只能拿 32，不如现在拿 64 →
 N4 时 P2 知道继续只能拿 16，不如现在拿 32 → …… → <strong>N1 时 P1 立即拿走，得 4</strong>。</p>
-<p>结果：两人各拿 4 和 1，而如果合作到最后，能拿 32 和 128。</p>
+<p>结果：两人各拿 4 和 1；而如果一路继续到 N6，哪怕最后由 P2 拿走，也有 (32, 128)——双方都远好于 (4, 1)。</p>
 
 <div class="note warn">
   <span class="note-title">但实验完全不这么跑</span>
   McKelvey &amp; Palfrey (1992) 的经典实验里，四节点版本的蜈蚣博弈中
-  <strong>只有极少数参与者在第一个节点就拿走</strong>，大多数人会继续，不少人一直走到最后<sup class="cite"><a href="refs.html#r50">[50]</a></sup>。
+  <strong>只有约 7% 的对局在第一个节点就结束</strong>，大多数人会继续若干步，也有少数人一直走到最后<sup class="cite"><a href="refs.html#r50">[50]</a></sup>。
   这说明逆向归纳依赖的假设——"我知道你知道我知道……大家都理性"——在真人身上不成立。
   <br><br>去 <a href="labs.html#lab-centipede">实验 4</a> 亲自试试：把对手的"继续概率"调到 60%，
   你会发现<strong>立即拿走其实不是最佳策略</strong>——前提变了，结论就变了。
@@ -198,7 +201,8 @@ N4 时 P2 知道继续只能拿 16，不如现在拿 32 → …… → <strong>N
 两种解法：</p>
 <ol>
   <li><strong>声誉效应</strong>：引入一点点"在位者可能是疯子（就是喜欢打仗）"的不确定性，
-    逆向归纳的结论就会反转。Kreps, Milgrom, Roberts &amp; Wilson (1982) 证明了这一点<sup class="cite"><a href="refs.html#r54">[54]</a></sup>——
+    逆向归纳的结论就会反转。Kreps &amp; Wilson (1982) 与 Milgrom &amp; Roberts (1982) 证明了这一点<sup class="cite"><a href="refs.html#r110">[110]</a></sup><sup class="cite"><a href="refs.html#r111">[111]</a></sup>
+    （同期的 Kreps, Milgrom, Roberts &amp; Wilson (1982) 对有限次囚徒困境给出了同一逻辑<sup class="cite"><a href="refs.html#r54">[54]</a></sup>）——
     这是博弈论最优雅的结果之一，第五章会详讲。</li>
   <li><strong>放弃逆向归纳</strong>：承认真人不做这么深的递归推理（第九章的 k 层推理）。</li>
 </ol>
@@ -241,18 +245,20 @@ Osborne &amp; Rubinstein《A Course in Game Theory》<sup class="cite"><a href="
 
 <h3>本章引用</h3>
 <ul class="reflist">
-  <li><span class="refnum">[4]</span>Selten, R. (1965). "Spieltheoretische Behandlung eines Oligopolmodells mit Nachfrageträgheit." <em>Zeitschrift für die gesamte Staatswissenschaft</em> 12, 301–324. — <b>子博弈精炼的原创论文</b>。</li>
+  <li><span class="refnum">[4]</span>Selten, R. (1965). "Spieltheoretische Behandlung eines Oligopolmodells mit Nachfrageträgheit." <em>Zeitschrift für die gesamte Staatswissenschaft</em> 121, 301–324, 667–689. — <b>子博弈精炼的原创论文</b>。</li>
   <li><span class="refnum">[81]</span>Kuhn, H.W. (1953). "Extensive Games and the Problem of Information." In Kuhn &amp; Tucker (eds.), <em>Contributions to the Theory of Games II</em>. Princeton University Press.</li>
   <li><span class="refnum">[82]</span>Zermelo, E. (1913). "Über eine Anwendung der Mengenlehre auf die Theorie des Schachspiels." <em>Proceedings of the Fifth International Congress of Mathematicians</em>.</li>
   <li><span class="refnum">[7]</span>Schelling, T.C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press.</li>
   <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 6 章扩展式博弈。</li>
-  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 3–4 章扩展式与精炼。</li>
-  <li><span class="refnum">[19]</span>Dixit, A., Skeath, S. &amp; Reiley, D. (2020). <em>Games of Strategy</em> (5th ed.). W.W. Norton. — 第 3 章，最易读的博弈树讲解。</li>
-  <li><span class="refnum">[49]</span>Selten, R. (1978). "The Chain Store Paradox." <em>Theory and Decision</em> 9, 127–159.</li>
-  <li><span class="refnum">[50]</span>McKelvey, R.D. &amp; Palfrey, T.R. (1992). "An Experimental Study of the Centipede Game." <em>Econometrica</em> 60, 803–836.</li>
-  <li><span class="refnum">[54]</span>Kreps, D., Milgrom, P., Roberts, J. &amp; Wilson, R. (1982). "Rational Cooperation in the Finitely Repeated Prisoners' Dilemma." <em>Journal of Economic Theory</em> 27, 245–252.</li>
-  <li><span class="refnum">[51]</span>Rubinstein, A. (1982). "Perfect Equilibrium in a Bargaining Model." <em>Econometrica</em> 50, 97–109.</li>
-  <li><span class="refnum">[48]</span>Rosenthal, R. (1981). "Games of Perfect Information, Predatory Pricing and the Chain-Store Paradox." <em>JET</em> 25, 92–100.</li>
+  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 3 章扩展式博弈与子博弈精炼，第 4 章多阶段博弈应用。</li>
+  <li><span class="refnum">[19]</span>Dixit, A., Skeath, S. &amp; Reiley, D. (2015). <em>Games of Strategy</em> (4th ed.). W.W. Norton. — 第 3 章，最易读的博弈树讲解。</li>
+  <li><span class="refnum">[49]</span>Selten, R. (1978). "The Chain Store Paradox." <em>Theory and Decision</em> 9(2), 127–159.</li>
+  <li><span class="refnum">[50]</span>McKelvey, R.D. &amp; Palfrey, T.R. (1992). "An Experimental Study of the Centipede Game." <em>Econometrica</em> 60(4), 803–836.</li>
+  <li><span class="refnum">[110]</span>Kreps, D.M. &amp; Wilson, R. (1982). "Reputation and Imperfect Information." <em>Journal of Economic Theory</em> 27(2), 253–279. — 连锁店悖论的声誉解。</li>
+  <li><span class="refnum">[111]</span>Milgrom, P. &amp; Roberts, J. (1982). "Predation, Reputation, and Entry Deterrence." <em>Journal of Economic Theory</em> 27(2), 280–312.</li>
+  <li><span class="refnum">[54]</span>Kreps, D., Milgrom, P., Roberts, J. &amp; Wilson, R. (1982). "Rational Cooperation in the Finitely Repeated Prisoners' Dilemma." <em>Journal of Economic Theory</em> 27(2), 245–252.</li>
+  <li><span class="refnum">[51]</span>Rubinstein, A. (1982). "Perfect Equilibrium in a Bargaining Model." <em>Econometrica</em> 50(1), 97–109.</li>
+  <li><span class="refnum">[48]</span>Rosenthal, R. (1981). "Games of Perfect Information, Predatory Pricing and the Chain-Store Paradox." <em>JET</em> 25(1), 92–100. — 蜈蚣博弈的出处。</li>
 </ul>
 
 <div class="pager">

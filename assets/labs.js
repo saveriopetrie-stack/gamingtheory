@@ -160,15 +160,21 @@ function lab_pd(root) {
   }
   function finish() {
     const cc = hist.filter(h => h.me === "C").length / hist.length;
+    const iDefected = hist.some(h => h.me === "D");
     let m = "";
-    if (opp === "ALLD") m = "对「永远背叛」，任何策略下你最好的结果也就是一直背叛。理性对手不会让你占到便宜——这就是一次性博弈的困境。";
-    else if (opp === "ALLC") m = "对「永远合作」，背叛能榨取 5 分。但这只在对方不反击时成立——纯粹剥削不稳定。";
+    if (opp === "ALLD") m = "对「永远背叛」，你最好的应对就是也一直背叛——合作只会让你每轮得 0。";
+    else if (opp === "ALLC") m = "对「永远合作」，背叛能每轮榨取 5 分。但这只在对方永不反击时成立——现实中这样的对手活不长。";
     else if (opp === "TFT") m = cc > .6
       ? "你合作了，TFT 也回报合作，双方都拿到接近 3/轮。TFT 的核心是<strong>善良、可报复、宽容</strong>。"
       : "你背叛了，TFT 下一轮立刻报复。<strong>一报还一报</strong>让背叛的短期收益被未来的损失抵消。";
-    else if (opp === "GRIM") m = "冷酷触发只给你一次机会：一旦背叛，永久 1 分/轮。它是最强的威慑，但也最不宽容。";
-    else if (opp === "WSLS") m = "赢定输变（Pavlov）：赢了就重复，输了就改变。它在有噪声的环境里比 TFT 更能自我修复。";
-    else m = "总轮数有限且已知时，<strong>逆向归纳</strong>说最后一轮必背叛，于是倒数第二轮也该背叛……一直推到第一轮。这就是 Selten 的连锁店悖论。";
+    else if (opp === "GRIM") m = iDefected
+      ? "你背叛过一次，冷酷触发从此永远背叛，你之后每轮最多只能拿 1 分。它是最强的威慑，但也最不宽容。"
+      : "你一直合作，冷酷触发也一直合作。但只要背叛一次，它就再也不会原谅你。";
+    else if (opp === "WSLS") m = "赢定输变（Pavlov）：赢了就重复，输了就改变。它在有噪声的环境里比 TFT 更能从误会中自我修复。";
+    else if (opp === "TF2T") m = "两报还一报只在你<strong>连续</strong>背叛两次后才报复——隔一轮背叛一次它永远不会惩罚你。宽容能抗噪声，但也容易被精明的对手剥削。";
+    else m = "随机对手不理会你做了什么，所以对它来说背叛始终更划算——对手不对你的行为做出反应，就没有「未来的影子」，也就没有合作的理由。";
+    if (maxRounds === 1) m += "<br><small>这是一次性博弈：背叛是严格占优策略。</small>";
+    else if (maxRounds > 1) m += "<br><small>理论提示：轮数有限且已知、且双方完全理性时，<strong>逆向归纳</strong>会让合作从最后一轮开始逐轮瓦解（与第三、五章的连锁店悖论同一逻辑）。</small>";
     sel("[data-msg]").innerHTML = m;
   }
   root.querySelectorAll("[data-move]").forEach(b =>
@@ -236,7 +242,7 @@ function lab_solver(root) {
           <h4>最佳响应图</h4>
           <canvas class="plot" data-br height="250" style="height:250px"></canvas>
           <p class="matrix-cap" style="text-align:left">横轴 p＝行选 U 的概率，纵轴 q＝列选 L 的概率。
-            强调色＝行的最佳响应，红＝列的最佳响应，交点即纳什均衡。</p>
+            强调色＝行的最佳响应，红＝列的最佳响应，交点（黑点）即纳什均衡。</p>
         </div>
       </div>
     </div>`;
@@ -279,7 +285,8 @@ function lab_solver(root) {
     } else {
       a += `<p style="margin:0 0 8px"><b>纯策略纳什均衡</b>：<span class="badge no">无</span></p>`;
     }
-    if (p !== null && q !== null) {
+    const inside = x => x !== null && x > 1e-9 && x < 1 - 1e-9;
+    if (inside(p) && inside(q)) {
       const vRow = q * rp[0][0] + (1 - q) * rp[0][1];
       const vCol = p * cp[0][0] + (1 - p) * cp[1][0];
       a += `<p style="margin:0"><b>混合策略纳什均衡</b>：行以 <code>p=${fmt(p)}</code> 选 U，
@@ -293,6 +300,21 @@ function lab_solver(root) {
       由 von Neumann 极小极大定理，其值存在且等于混合均衡值。</small></p>`;
     sel("[data-answer]").innerHTML = a;
     drawBR(sel("[data-br]"), rp, cp);
+  }
+  // 最佳响应是分段常数：对手概率 t 越过无差异点 t* 时跳变，t* 处画一整条"无差异"线
+  function brSegments(d0, d1) {        // d(t) = 我选第 1 个策略减去选第 2 个策略的期望差，t∈[0,1] 线性
+    const eps = 1e-9, segs = [], ind = [];
+    if (Math.abs(d0) < eps && Math.abs(d1) < eps) return { all: true, segs, ind };
+    const cuts = [0, 1];
+    if (Math.abs(d1 - d0) > eps) { const t = d0 / (d0 - d1); if (t > eps && t < 1 - eps) cuts.splice(1, 0, t); }
+    for (let k = 0; k + 1 < cuts.length; k++) {
+      const a = cuts[k], b = cuts[k + 1], v = d0 + (d1 - d0) * (a + b) / 2;
+      segs.push({ a, b, choice: v > 0 ? 1 : 0 });
+    }
+    [0, 1].concat(cuts.slice(1, -1)).forEach(t => {
+      if (Math.abs(d0 + (d1 - d0) * t) < 1e-7) ind.push(t);
+    });
+    return { all: false, segs, ind };
   }
   function drawBR(cv, rp, cp) {
     const c = C();
@@ -309,29 +331,26 @@ function lab_solver(root) {
     g.save(); g.translate(11, y0 - size / 2 + 20); g.rotate(-Math.PI / 2);
     g.fillText("q (列选L)", 0, 0); g.restore();
 
-    const N = 400;
-    // 行的最佳响应（对 q 的反应 → 竖向线段）
-    g.strokeStyle = c.accent; g.lineWidth = 2.6; g.lineCap = "round";
-    for (let k = 0; k < N; k++) {
-      const q = k / N, q2 = (k + 1) / N;
-      const euU = q * rp[0][0] + (1 - q) * rp[0][1];
-      const euD = q * rp[1][0] + (1 - q) * rp[1][1];
-      g.beginPath();
-      if (Math.abs(euU - euD) < 1e-9) { g.moveTo(X(0), Y(q)); g.lineTo(X(1), Y(q)); }
-      else { const pp = euU > euD ? 1 : 0; g.moveTo(X(pp), Y(q)); g.lineTo(X(pp), Y(q2)); }
-      g.stroke();
-    }
-    // 列的最佳响应（对 p 的反应 → 横向线段）
+    const line = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    g.lineCap = "round";
+    // 行的最佳响应：p*(q)。d(q) = EU(U) − EU(D)
+    const rb = brSegments(rp[0][1] - rp[1][1], rp[0][0] - rp[1][0]);
+    g.strokeStyle = c.accent; g.lineWidth = 2.6;
+    if (rb.all) { g.globalAlpha = .18; g.fillStyle = c.accent; g.fillRect(X(0), Y(1), size, size); g.globalAlpha = 1; }
+    rb.segs.forEach(s => line(X(s.choice), Y(s.a), X(s.choice), Y(s.b)));
+    rb.ind.forEach(t => line(X(0), Y(t), X(1), Y(t)));
+    // 列的最佳响应：q*(p)。d(p) = EU(L) − EU(R)
+    const cb = brSegments(cp[1][0] - cp[1][1], cp[0][0] - cp[0][1]);
     g.strokeStyle = c.red; g.lineWidth = 2.6;
-    for (let k = 0; k < N; k++) {
-      const p = k / N, p2 = (k + 1) / N;
-      const euL = p * cp[0][0] + (1 - p) * cp[1][0];
-      const euR = p * cp[0][1] + (1 - p) * cp[1][1];
-      g.beginPath();
-      if (Math.abs(euL - euR) < 1e-9) { g.moveTo(X(p), Y(0)); g.lineTo(X(p), Y(1)); }
-      else { const qq = euL > euR ? 1 : 0; g.moveTo(X(p), Y(qq)); g.lineTo(X(p2), Y(qq)); }
-      g.stroke();
-    }
+    if (cb.all) { g.globalAlpha = .18; g.fillStyle = c.red; g.fillRect(X(0), Y(1), size, size); g.globalAlpha = 1; }
+    cb.segs.forEach(s => line(X(s.a), Y(s.choice), X(s.b), Y(s.choice)));
+    cb.ind.forEach(t => line(X(t), Y(0), X(t), Y(1)));
+    // 标出纳什均衡（交点）
+    const dots = pureNE(rp, cp).ne.map(([i, j]) => [i === 0 ? 1 : 0, j === 0 ? 1 : 0]);
+    const { p, q } = mixedNE(rp, cp);
+    if (p !== null && q !== null && p > 1e-9 && p < 1 - 1e-9 && q > 1e-9 && q < 1 - 1e-9) dots.push([p, q]);
+    g.fillStyle = c.text; 
+    dots.forEach(([pp, qq]) => { g.beginPath(); g.arc(X(pp), Y(qq), 4.5, 0, Math.PI * 2); g.fill(); });
   }
   sel("[data-preset]").addEventListener("change", e => {
     const v = e.target.value;
@@ -394,13 +413,13 @@ function lab_ultimatum(root) {
           <h4>文献基准</h4>
           <p style="font-size:13.5px;margin:0;color:var(--text-2)">
             Güth, Schmittberger &amp; Schwarze (1982)：众数出价 50%，中位数 40–50%；出价低于 20% 时约有一半被拒绝。
-            15 个小规模社会的跨文化研究（Henrich et al. 2001）显示均值在 25%–50% 之间，且市场一体化程度越高出价越接近公平。
+            15 个小规模社会的跨文化研究（Henrich et al. 2001）显示平均出价在约 26%–58% 之间，且市场一体化程度越高、平均出价越高。
           </p>
         </div>
       </div>
     </div>`;
   const sel = s => root.querySelector(s);
-  let proposer = true, n = 0, accN = 0, sumOffer = 0, total = 0, series = [];
+  let proposer = true, n = 0, accN = 0, sumOffer = 0, total = 0, series = [], pending = false;
 
   sel("[data-offer]").addEventListener("input", e => {
     sel("[data-offerv]").textContent = e.target.value + " 元";
@@ -411,10 +430,11 @@ function lab_ultimatum(root) {
       { height: 170, min: 0 });
   }
   function reset() {
-    n = 0; accN = 0; sumOffer = 0; total = 0; series = [];
+    n = 0; accN = 0; sumOffer = 0; total = 0; series = []; pending = false;
+    sel("[data-send]").disabled = false;
     sel("[data-n]").textContent = 0; sel("[data-avg]").textContent = 0;
     sel("[data-acc]").textContent = "0%"; sel("[data-tot]").textContent = 0;
-    sel("[data-msg]").textContent = "拖动滑块，发出你的方案。";
+    sel("[data-msg]").textContent = proposer ? "拖动滑块，发出你的方案。" : "点「抽取对方方案」，看看对方给你分多少。";
     chart();
   }
   function botRespond(offer) {                       // 人类式回应者：带噪声的公平阈值
@@ -431,9 +451,11 @@ function lab_ultimatum(root) {
       sel("[data-msg]").innerHTML = r.accept
         ? `对方<b style="color:var(--green)">接受</b>（公平阈值约 ${r.thr} 元）。你拿到 <b>${100 - offer}</b> 元。`
         : `对方<b style="color:var(--red)">拒绝</b>（公平阈值约 ${r.thr} 元，你给得太少）。双方拿到 <b>0</b> 元。`;
+      upd();
     } else {
+      if (pending) return;                           // 上一个方案还没回应
+      pending = true; sel("[data-send]").disabled = true;
       const offer = Math.floor(Math.random() * 51);  // 0–50
-      n++; accN++;
       sel("[data-msg]").innerHTML = `对方提议：给你 <b>${offer}</b> 元、自己留 ${100 - offer} 元。
         <div class="row" style="margin:12px 0 4px">
           <button class="pill coop" data-accbtn>接受（你得 ${offer}）</button>
@@ -442,14 +464,14 @@ function lab_ultimatum(root) {
       sel("[data-msg]").querySelector("[data-accbtn]").onclick = () => resolve(offer, true);
       sel("[data-msg]").querySelector("[data-rejbtn]").onclick = () => resolve(offer, false);
     }
-    upd();
   }
   function resolve(offer, a) {
-    sumOffer += offer;
-    if (a) { total += offer;
+    pending = false; sel("[data-send]").disabled = false;
+    n++; sumOffer += offer;
+    if (a) { accN++; total += offer;
       sel("[data-msg]").innerHTML = `你<b style="color:var(--green)">接受</b>了 ${offer} 元。
         <small>理性人应当接受任何正数——但多少人真的会接受 1 元？</small>`; }
-    else { accN--;
+    else {
       sel("[data-msg]").innerHTML = `你<b style="color:var(--red)">拒绝</b>了 ${offer} 元，付出代价维护公平。
         <small>这正是 Rabin (1993)、Fehr &amp; Schmidt (1999) 等「社会偏好」理论要解释的行为。</small>`; }
     upd();
@@ -464,9 +486,10 @@ function lab_ultimatum(root) {
   }
   sel("[data-send]").addEventListener("click", act);
   sel("[data-switch]").addEventListener("click", () => {
-    proposer = !proposer;
+    proposer = !proposer; reset();
     sel("[data-mode]").textContent = "模式：" + (proposer ? "你是提议者" : "你是回应者");
     sel("[data-send]").textContent = proposer ? "发出方案" : "抽取对方方案";
+    sel("[data-switch]").textContent = proposer ? "切换为回应者" : "切换为提议者";
   });
   sel("[data-reset]").addEventListener("click", reset);
   reset();
@@ -480,6 +503,7 @@ const CENT = [
   { who: 1, stop: [4, 1] }, { who: 2, stop: [2, 8] }, { who: 1, stop: [16, 4] },
   { who: 2, stop: [8, 32] }, { who: 1, stop: [64, 16] }, { who: 2, stop: [32, 128] },
 ];
+const CENT_END = [256, 64];   // N6 也继续时的终点支付（McKelvey & Palfrey 1992 六节点版 ×10）
 function lab_centipede(root) {
   root.innerHTML = `
     <div class="lab-head"><h3>实验 4 · 蜈蚣博弈</h3><span class="badge">逆向归纳的尴尬</span></div>
@@ -514,7 +538,7 @@ function lab_centipede(root) {
           </p>
           <p style="font-size:13.5px;margin:12px 0 0;color:var(--text-2)">
             <b>实验事实</b>：McKelvey &amp; Palfrey (1992) 的四节点蜈蚣博弈中，只有约
-            <b>7%</b> 的首轮参与者选择立即拿走；绝大多数人会继续至少两步，很多人走到最后。
+            <b>7%</b> 的对局在第一个节点就结束；大多数人会继续若干步，也有少数人一直走到最后。
           </p>
         </div>
         <div class="lab-panel" style="margin-top:14px">
@@ -534,7 +558,8 @@ function lab_centipede(root) {
       const cls = i === node ? "background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px"
                 : i < node ? "color:var(--text-3);text-decoration:line-through" : "color:var(--text-2)";
       return `<span style="${cls}">N${i + 1}(P${s.who})→(${s.stop[0]},${s.stop[1]})</span>`;
-    }).join('<span style="color:var(--text-3)"> › </span>');
+    }).concat(`<span style="color:var(--text-2)">终点→(${CENT_END[0]},${CENT_END[1]})</span>`)
+      .join('<span style="color:var(--text-3)"> › </span>');
   }
   function reset() {
     node = 0; paint();
@@ -558,8 +583,8 @@ function lab_centipede(root) {
     node++;
     const botPass = Math.random() < +sel("[data-bot]").value;
     if (botPass) {
-      // 最后一个节点（N6）也被跳过 → 走到终点，支付 (128, 64)
-      if (node >= CENT.length - 1) { end(128, "对手一直继续，走到终点。"); return; }
+      // 最后一个节点（N6）也被跳过 → 走到终点
+      if (node >= CENT.length - 1) { node = CENT.length; end(CENT_END[0], "对手在 N6 也选择了继续，走到终点。"); return; }
       node++;
       paint();
       sel("[data-status]").textContent = `对手也继续了。现在节点 ${node + 1}，又轮到你。`;
@@ -641,23 +666,19 @@ function lab_replicator(root) {
     sel("[data-xv]").textContent = fmt(x, 2);
 
     const c = C();
+    const xstar = xs === null ? null : Math.min(1, xs);      // V ≥ C 时理论稳定点是全鹰 x* = 1
     drawLines(sel("[data-chart]"), [
       { name: "鹰占比 x(t)", color: c.accent, data: traj.length ? traj : [x] },
-    ], { height: 210, min: 0, max: 1 });
-    // 叠加理论均衡线
-    const cv = sel("[data-chart]"), g = cv.getContext("2d");
-    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = 210;
-    const pad = { l: 42, r: 14, t: 16, b: 28 };
-    const Y = v => pad.t + (H - pad.t - pad.b) * (1 - v);
-    if (xs !== null && xs >= 0 && xs <= 1 && g) {
-      g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ], { height: 210, min: 0, max: 1, after: (g, { Y, W, pad }) => {
+      if (xstar === null) return;                             // 叠加理论均衡线
+      g.save();
       g.strokeStyle = c.red; g.setLineDash([5, 4]); g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(pad.l, Y(xs)); g.lineTo(W - pad.r, Y(xs)); g.stroke();
+      g.beginPath(); g.moveTo(pad.l, Y(xstar)); g.lineTo(W - pad.r, Y(xstar)); g.stroke();
       g.setLineDash([]);
       g.fillStyle = c.red; g.font = "11px -apple-system,sans-serif";
-      g.fillText("x* = " + fmt(xs, 2), W - pad.r - 62, Y(xs) - 6);
+      g.fillText("x* = " + fmt(xstar, 2), W - pad.r - 62, Y(xstar) + (xstar > .9 ? 14 : -6));
       g.restore();
-    }
+    } });
   }
   function step() {
     // 标准复制动态：ẋ = x · (f_H − f̄) = x(1−x)(W_H − W_D)，这里用离散步长逼近
@@ -824,12 +845,15 @@ function lab_repeated(root) {
         <tr><td>临界折现因子 δ*</td><td><b>${dstar === null ? "—" : fmt(dstar, 3)}</b></td></tr>
         <tr><td>当前 δ</td><td><b>${fmt(d, 2)}</b></td></tr>
       </table>`;
-    sel("[data-verdict]").innerHTML = dstar === null ? "" :
+    const notPD = !(T > R && R > P && P > S);
+    sel("[data-verdict]").innerHTML = (notPD ? `<p style="font-size:13px;color:var(--red);margin:0 0 10px">
+        注意：当前参数不满足囚徒困境的 T &gt; R &gt; P &gt; S，下面的判据只作参考。</p>` : "") +
+      (dstar === null ? "" :
       (ok ? `<span class="badge ok">δ ≥ δ*：合作可被冷酷触发维持</span>`
           : `<span class="badge no">δ &lt; δ*：背叛更划算，合作崩溃</span>`)
       + `<p style="font-size:13px;color:var(--text-2);margin:10px 0 0">
            ${ok ? "未来足够重要，惩罚的威胁就足以约束当下。"
-                : "参与者太没有耐心，眼前的诱惑比未来的回报更值钱。"}</p>`;
+                : "参与者太没有耐心，眼前的诱惑比未来的回报更值钱。"}</p>`);
   }
   root.querySelectorAll("input[type=range]").forEach(i => i.addEventListener("input", upd));
   upd();
@@ -884,13 +908,16 @@ function lab_penny(root) {
     const mode = sel("[data-mode]").value;
     if (mode === "rand") return Math.random() < .5 ? "H" : "T";
     if (!me.length) return Math.random() < .5 ? "H" : "T";
+    const flip = m => m === "H" ? "T" : "H";
     if (mode === "fp") {
       const fH = me.filter(m => m === "H").length / me.length;   // 虚拟行动：估计你出 H 的概率
-      return fH >= .5 ? "H" : "T";                                // 相同则机器赢 → 出你的高频面
+      if (fH === .5) return Math.random() < .5 ? "H" : "T";
+      return flip(fH > .5 ? "H" : "T");                           // 不同则机器赢 → 出你高频面的反面
     }
     if (me.length < 2) return Math.random() < .5 ? "H" : "T";
     const [a, b] = me.slice(-2);
-    return a === b ? b : (b === "H" ? "T" : "H");
+    const guess = a === b ? b : flip(b);                          // 预测你会延续「重复」或「交替」
+    return flip(guess);                                           // 再出与预测相反的一面
   }
   function chart() {
     drawLines(sel("[data-chart]"),
@@ -943,9 +970,9 @@ function lab_penny(root) {
    ============================================================ */
 function lab_signal(root) {
   root.innerHTML = `
-    <div class="lab-head"><h3>实验 9 · 贝叶斯更新：二手车与信号</h3><span class="badge">贝叶斯纳什均衡</span></div>
-    <p class="lab-sub">二手车 1/3 是好车（值 9000），2/3 是柠檬（值 3000）。卖家知道，买家不知道。
-      买家出价 P，卖家接受则成交。你会出多少钱？</p>
+    <div class="lab-head"><h3>实验 9 · 逆向选择：二手车市场</h3><span class="badge">柠檬市场 · 不完全信息</span></div>
+    <p class="lab-sub">二手车 1/3 是好车，2/3 是柠檬。好车对你（买家）值 9000，卖家的保留价 8000；
+      柠檬对你值 3000，卖家的保留价 2000。卖家知道车况，你不知道。你出价 P，卖家只在 P 不低于保留价时才卖。你会出多少钱？</p>
     <div class="lab-body">
       <div>
         <div class="row">
@@ -958,7 +985,7 @@ function lab_signal(root) {
           <span style="flex:1"></span>
           <button class="pill" data-reset>重开</button>
         </div>
-        <div class="result-box" data-out>拖动滑块出价。均衡价是 5000 —— 只有柠檬车主会卖。</div>
+        <div class="result-box" data-out>拖动滑块出价。先想一想：出多少钱才不亏？</div>
         <canvas class="plot" data-chart height="180" style="margin-top:16px"></canvas>
         <p class="matrix-cap">你的累计收益（成交时＝车的真实价值 − 出价）</p>
       </div>
@@ -966,15 +993,15 @@ function lab_signal(root) {
         <div class="lab-panel">
           <h4>推理</h4>
           <div class="formula" style="font-size:13px">
-            E[价值 | 愿意卖] 随 P 上升而变化<br>
-            P ≤ 3000：无人卖<br>
-            3000 &lt; P ≤ 9000：只有柠檬车主卖 → E = 3000<br>
-            P &gt; 9000：都卖 → E = 5000
+            E[价值 | 卖家愿意卖] 随 P 变化<br>
+            P &lt; 2000：无人卖<br>
+            2000 ≤ P &lt; 8000：只有柠檬车主卖 → E = 3000<br>
+            P ≥ 8000：都卖 → E = ⅓·9000 + ⅔·3000 = 5000
           </div>
           <p style="font-size:13.5px;color:var(--text-2);margin:0">
-            若买家出 5000，期望价值只有 3000 → 亏 2000。唯一不亏的出价是 <b>P = 3000</b>：
-            此时柠檬车主无所谓、好车主不卖，市场只剩柠檬。<br>
-            这就是 Akerlof (1970) 的<b>逆向选择</b>，也是 Harsanyi 转换最经典的教学例子。
+            出 5000：只有柠檬会卖，每次成交平均亏 2000。出到 8000 才买得到好车，但柠檬也一起卖，平均价值 5000 → 亏 3000。
+            不亏的出价只有 <b>2000–3000</b>：只有柠檬成交，而好车（你值 9000、卖家只要 8000）明明值得交易却永远卖不出去。<br>
+            这就是 Akerlof (1970) 的<b>逆向选择</b>：信息不对称让好车被挤出市场。
           </p>
         </div>
         <div class="lab-panel" style="margin-top:14px">
@@ -997,13 +1024,14 @@ function lab_signal(root) {
   sel("[data-buy]").addEventListener("click", () => {
     const P = +sel("[data-p]").value;
     const isGood = Math.random() < 1 / 3;
-    const val = isGood ? 9000 : 3000;
-    if (P >= val) {
+    const val = isGood ? 9000 : 3000, reserve = isGood ? 8000 : 2000;
+    if (P >= reserve) {
       n++; if (isGood) good++; tot += val - P;
-      sel("[data-out]").innerHTML = `成交！这是一辆<b>${isGood ? "好车" : "柠檬车"}</b>（真实价值 ${val}）。
+      sel("[data-out]").innerHTML = `成交！这是一辆<b>${isGood ? "好车" : "柠檬车"}</b>（对你值 ${val}）。
         你的收益 <b style="color:${val - P >= 0 ? "var(--green)" : "var(--red)"}">${val - P}</b>。`;
     } else {
-      sel("[data-out]").innerHTML = `卖家<b>拒绝</b>。这辆车的真实价值是 ${val}，你的出价 ${P} 太低。`;
+      sel("[data-out]").innerHTML = `卖家<b>拒绝</b>了（这是一辆${isGood ? "好车" : "柠檬车"}，卖家至少要 ${reserve}）。
+        ${isGood ? "注意：愿意接受你这个价的，只会是柠檬车主。" : ""}`;
     }
     sel("[data-n]").textContent = n; sel("[data-good]").textContent = good;
     sel("[data-tot]").textContent = tot;

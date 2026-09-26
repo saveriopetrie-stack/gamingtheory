@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>09 · 行为博弈论与前沿 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -55,7 +56,7 @@ Camerer 的《Behavioral Game Theory》<sup class="cite"><a href="refs.html#r31"
 
 <h2 id="s2">9.2 最后通牒：最著名的反例</h2>
 <p>Güth, Schmittberger &amp; Schwarze (1982) 的这个实验<sup class="cite"><a href="refs.html#r73">[73]</a></sup>
-只用了两页纸，却改变了整个学科。</p>
+设计极其简单，却深刻地改变了整个学科。</p>
 <div class="grid g2">
   <div class="card-quiet">
     <h4 style="margin-top:0">子博弈精炼的预测</h4>
@@ -71,7 +72,7 @@ Camerer 的《Behavioral Game Theory》<sup class="cite"><a href="refs.html#r31"
 
 <h3>跨文化证据</h3>
 <p>Henrich 等人 (2001) 在 15 个小规模社会做了同一实验<sup class="cite"><a href="refs.html#r74">[74]</a></sup>：
-平均出价从 25% 到 50% 不等，<strong>没有一组的行为接近"理性人"预测</strong>。
+平均出价从约 26%（秘鲁 Machiguenga 人）到约 58%（印尼 Lamalera 捕鲸人）不等，<strong>没有一组的行为接近"理性人"预测</strong>。
 更关键的是，<strong>市场一体化程度越高、日常合作规模越大的社会，出价越接近公平</strong>。
 这说明公平感不是"天生的常数"，而是<em>与经济结构共同演化出来的规范</em>——
 这正好接上第八章 Young 的惯例演化理论。</p>
@@ -117,8 +118,8 @@ Nagel (1995) 把它变成实验<sup class="cite"><a href="refs.html#r78">[78]</a
 所有人报一个 0–100 的数，最接近平均数的 p 倍（p = 2/3 或 1/2）的人获胜。</p>
 <ul>
   <li>纳什均衡：<strong>所有人都报 0</strong>（无限层推理）；</li>
-  <li>实际：绝大多数人报 <strong>1 到 3 层</strong>的数（如 50 → 33 → 22 → 15…），
-    众数集中在 2 层和 3 层。</li>
+  <li>实际：多数人的推理只有 <strong>0 到 3 层</strong>（p = 2/3 时对应 50 → 33 → 22 → 15…），
+    选择的尖峰集中在 <strong>1 层和 2 层</strong>（约 33 和 22），很少有人超过 3 层。</li>
 </ul>
 
 <h3>层级推理（Level-k）与认知层级（Cognitive Hierarchy）</h3>
@@ -129,8 +130,9 @@ Nagel (1995) 把它变成实验<sup class="cite"><a href="refs.html#r78">[78]</a
 </div>
 <p>Stahl &amp; Wilson (1995)<sup class="cite"><a href="refs.html#r80">[80]</a></sup> 提出 level-k 模型；
 Camerer, Ho &amp; Chong (2004)<sup class="cite"><a href="refs.html#r79">[79]</a></sup> 提出
-<strong>认知层级（CH）模型</strong>，假设人群中不同层级的人按泊松分布混合，
-且每个人知道这个分布。<strong>CH 模型在大量一次性博弈中的预测优于纳什均衡</strong>——
+<strong>认知层级（CH）模型</strong>，假设人群中不同层级的人按泊松分布混合；
+第 k 层的人对<em>所有更低层级</em>（0 到 k−1）做最佳响应，并按泊松分布的相对比例估计他们的占比——
+也就是说，每个人都<strong>低估了别人的推理深度</strong>，而不是知道真实分布。<strong>CH 模型在大量一次性博弈中的预测优于纳什均衡</strong>——
 包括那些纳什均衡预测得很差的博弈。</p>
 
 <div class="note math">
@@ -164,13 +166,15 @@ McKelvey &amp; Palfrey (1995) 的<strong>量化反应均衡（Quantal Response E
   <span class="note-title">Daskalakis–Goldberg–Papadimitriou (2009)</span>
   计算一个纳什均衡是 <strong>PPAD-完全</strong>的<sup class="cite"><a href="refs.html#r96">[96]</a></sup>。
   <br>PPAD 是一类"解一定存在，但不一定好找"的问题。
-  这意味着：<strong>没有通用的多项式时间算法能算出一般博弈的纳什均衡</strong>（除非 P = PPAD）。
+  Chen, Deng &amp; Teng (2009) 进一步证明<strong>连两人博弈也是 PPAD-完全的</strong><sup class="cite"><a href="refs.html#r116">[116]</a></sup>。
+  这意味着：<strong>很可能不存在通用的多项式时间算法能算出一般博弈的纳什均衡</strong>（除非 PPAD ⊆ P，通常认为不太可能）。
 </div>
 <p>这对博弈论是个哲学冲击：<strong>如果连最强大的计算机都算不出均衡，
 凭什么认为参与者能"达到"均衡？</strong>
 这直接推动了对学习算法、近似均衡、以及"哪些博弈结构是可处理的"的研究。</p>
-<p>可处理的重要子类：<strong>势博弈</strong>、<strong>零和博弈</strong>（可用线性规划）、
-<strong>congestion games</strong>、以及一些低秩结构博弈。
+<p>可处理的重要情形：<strong>两人零和博弈</strong>（线性规划）、<strong>相关均衡</strong>（本身就是线性规划的可行解）、
+以及一些有特殊结构的博弈（如低秩博弈、对称网络拥塞博弈）。
+但要小心：一般的<strong>势博弈 / 拥塞博弈</strong>虽然保证有纯策略均衡，找到它却是 <strong>PLS-完全</strong>的（Fabrikant, Papadimitriou &amp; Talwar 2004<sup class="cite"><a href="refs.html#r123">[123]</a></sup>）。
 这也是算法博弈论兴起的技术根源<sup class="cite"><a href="refs.html#r27">[27]</a></sup><sup class="cite"><a href="refs.html#r29">[29]</a></sup>。</p>
 
 <h2 id="s7">9.7 前沿二：AI 与多智能体</h2>
@@ -187,7 +191,7 @@ Brown &amp; Sandholm 的 <strong>Libratus</strong>（2017，一对一无限注�
 和 <strong>Pluribus</strong>（2019，六人桌）都击败了人类顶级职业选手<sup class="cite"><a href="refs.html#r91">[91]</a></sup><sup class="cite"><a href="refs.html#r97">[97]</a></sup>。</p>
 <p>核心技术是 <strong>CFR（Counterfactual Regret Minimization）</strong>——
 它正是第八章讲的<strong>后悔匹配</strong>在扩展式博弈上的推广。
-<strong>60 年前 Hart &amp; Mas-Colell 的理论，成了今天打败人类扑克冠军的算法核心。</strong>
+<strong>从 1950 年代 Hannan 与 Blackwell 的无悔思想，到 2000 年 Hart &amp; Mas-Colell 的后悔匹配，再到 2007 年的 CFR<sup class="cite"><a href="refs.html#r115">[115]</a></sup>，理论成了今天打败人类扑克冠军的算法核心。</strong>
 理论与应用之间这条长链，是博弈论最迷人的地方。</p>
 
 <h3>多智能体：协作与涌现</h3>
@@ -211,7 +215,7 @@ Brown &amp; Sandholm 的 <strong>Libratus</strong>（2017，一对一无限注�
 企业设计产品信息披露策略。<strong>这是近十年机制设计最热门的方向。</strong></p>
 
 <h3>全局博弈（Global Games）</h3>
-<p>前面说过，一点点不确定性可以彻底改变结论。Morris &amp; Shin 的
+<p>前面说过，一点点不确定性可以彻底改变结论。由 Carlsson &amp; van Damme (1993) 提出<sup class="cite"><a href="refs.html#r120">[120]</a></sup>、经 Morris &amp; Shin 发展的
 <strong>全局博弈</strong>框架<sup class="cite"><a href="refs.html#r98">[98]</a></sup>
 把这个想法用到极致：给博弈加上极小的"基本面噪声 + 私有信号噪声"，
 多重均衡就会<strong>塌缩成唯一均衡</strong>。
@@ -281,25 +285,29 @@ Brown &amp; Sandholm 的 <strong>Libratus</strong>（2017，一对一无限注�
 <h3>本章引用</h3>
 <ul class="reflist">
   <li><span class="refnum">[31]</span>Camerer, C.F. (2003). <em>Behavioral Game Theory: Experiments in Strategic Interaction</em>. Princeton University Press. — <b>行为博弈论的标准教科书</b>。</li>
-  <li><span class="refnum">[73]</span>Güth, W., Schmittberger, R. &amp; Schwarze, B. (1982). "An Experimental Analysis of Ultimatum Bargaining." <em>Journal of Economic Behavior &amp; Organization</em> 3, 367–388.</li>
+  <li><span class="refnum">[73]</span>Güth, W., Schmittberger, R. &amp; Schwarze, B. (1982). "An Experimental Analysis of Ultimatum Bargaining." <em>Journal of Economic Behavior &amp; Organization</em> 3(4), 367–388.</li>
   <li><span class="refnum">[74]</span>Henrich, J. et al. (2001). "In Search of Homo Economicus: Behavioral Experiments in 15 Small-Scale Societies." <em>AER</em> 91(2), 73–78.</li>
-  <li><span class="refnum">[75]</span>Rabin, M. (1993). "Incorporating Fairness into Game Theory and Economics." <em>AER</em> 83, 1281–1302.</li>
-  <li><span class="refnum">[76]</span>Fehr, E. &amp; Schmidt, K.M. (1999). "A Theory of Fairness, Competition and Cooperation." <em>QJE</em> 114, 817–868.</li>
-  <li><span class="refnum">[99]</span>Bolton, G.E. &amp; Ockenfels, A. (2000). "ERC: A Theory of Equity, Reciprocity, and Competition." <em>AER</em> 90, 166–193.</li>
-  <li><span class="refnum">[78]</span>Nagel, R. (1995). "Unraveling in Guessing Games: An Experimental Study." <em>AER</em> 85, 1313–1326.</li>
-  <li><span class="refnum">[80]</span>Stahl, D.O. &amp; Wilson, P.W. (1995). "On Players' Models of Other Players: Theory and Experimental Evidence." <em>Games and Economic Behavior</em> 10, 218–254.</li>
-  <li><span class="refnum">[79]</span>Camerer, C.F., Ho, T.-H. &amp; Chong, J.-K. (2004). "A Cognitive Hierarchy Model of Games." <em>QJE</em> 119, 861–898.</li>
-  <li><span class="refnum">[77]</span>McKelvey, R.D. &amp; Palfrey, T.R. (1995). "Quantal Response Equilibria for Normal Form Games." <em>Games and Economic Behavior</em> 10, 6–38.</li>
+  <li><span class="refnum">[75]</span>Rabin, M. (1993). "Incorporating Fairness into Game Theory and Economics." <em>AER</em> 83(5), 1281–1302.</li>
+  <li><span class="refnum">[76]</span>Fehr, E. &amp; Schmidt, K.M. (1999). "A Theory of Fairness, Competition and Cooperation." <em>QJE</em> 114(3), 817–868.</li>
+  <li><span class="refnum">[99]</span>Bolton, G.E. &amp; Ockenfels, A. (2000). "ERC: A Theory of Equity, Reciprocity, and Competition." <em>AER</em> 90(1), 166–193.</li>
+  <li><span class="refnum">[78]</span>Nagel, R. (1995). "Unraveling in Guessing Games: An Experimental Study." <em>AER</em> 85(5), 1313–1326.</li>
+  <li><span class="refnum">[80]</span>Stahl, D.O. &amp; Wilson, P.W. (1995). "On Players' Models of Other Players: Theory and Experimental Evidence." <em>Games and Economic Behavior</em> 10(1), 218–254.</li>
+  <li><span class="refnum">[79]</span>Camerer, C.F., Ho, T.-H. &amp; Chong, J.-K. (2004). "A Cognitive Hierarchy Model of Games." <em>QJE</em> 119(3), 861–898.</li>
+  <li><span class="refnum">[77]</span>McKelvey, R.D. &amp; Palfrey, T.R. (1995). "Quantal Response Equilibria for Normal Form Games." <em>Games and Economic Behavior</em> 10(1), 6–38.</li>
   <li><span class="refnum">[96]</span>Daskalakis, C., Goldberg, P.W. &amp; Papadimitriou, C.H. (2009). "The Complexity of Computing a Nash Equilibrium." <em>SIAM Journal on Computing</em> 39(1), 195–259. — <b>PPAD-完全性</b>。</li>
   <li><span class="refnum">[91]</span>Brown, N. &amp; Sandholm, T. (2018). "Superhuman AI for Heads-Up No-Limit Poker: Libratus Beats Top Professionals." <em>Science</em> 359(6374), 418–424.</li>
   <li><span class="refnum">[97]</span>Brown, N. &amp; Sandholm, T. (2019). "Superhuman AI for Multiplayer Poker." <em>Science</em> 365(6456), 885–890.</li>
   <li><span class="refnum">[92]</span>Silver, D. et al. (2018). "A General Reinforcement Learning Algorithm That Masters Chess, Shogi, and Go Through Self-Play." <em>Science</em> 362(6419), 1140–1144.</li>
   <li><span class="refnum">[93]</span>Vinyals, O. et al. (2019). "Grandmaster Level in StarCraft II Using Multi-Agent Reinforcement Learning." <em>Nature</em> 575, 350–354.</li>
   <li><span class="refnum">[94]</span>Dafoe, A. et al. (2020). "Open Problems in Cooperative AI." <em>arXiv:2012.08630</em>.</li>
-  <li><span class="refnum">[95]</span>Kamenica, E. &amp; Gentzkow, M. (2011). "Bayesian Persuasion." <em>American Economic Review</em> 101, 2590–2615.</li>
-  <li><span class="refnum">[98]</span>Morris, S. &amp; Shin, H.S. (2003). "Global Games: Theory and Applications." In <em>Advances in Economics and Econometrics: Theory and Applications I</em>. Cambridge University Press, 56–114.</li>
+  <li><span class="refnum">[95]</span>Kamenica, E. &amp; Gentzkow, M. (2011). "Bayesian Persuasion." <em>American Economic Review</em> 101(6), 2590–2615.</li>
+  <li><span class="refnum">[98]</span>Morris, S. &amp; Shin, H.S. (2003). "Global Games: Theory and Applications." In <em>Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress</em>, Vol. 1. Cambridge University Press, 56–114.</li>
+  <li><span class="refnum">[120]</span>Carlsson, H. &amp; van Damme, E. (1993). "Global Games and Equilibrium Selection." <em>Econometrica</em> 61(5), 989–1018.</li>
+  <li><span class="refnum">[116]</span>Chen, X., Deng, X. &amp; Teng, S.-H. (2009). "Settling the Complexity of Computing Two-Player Nash Equilibria." <em>Journal of the ACM</em> 56(3), Article 14.</li>
+  <li><span class="refnum">[123]</span>Fabrikant, A., Papadimitriou, C. &amp; Talwar, K. (2004). "The Complexity of Pure Nash Equilibria." <em>STOC 2004</em>, 604–612.</li>
+  <li><span class="refnum">[115]</span>Zinkevich, M., Johanson, M., Bowling, M. &amp; Piccione, C. (2007). "Regret Minimization in Games with Incomplete Information." <em>NIPS 20</em>, 1729–1736.</li>
   <li><span class="refnum">[36]</span>Kagel, J.H. &amp; Roth, A.E. (eds.) (1995). <em>The Handbook of Experimental Economics</em>. Princeton University Press.</li>
-  <li><span class="refnum">[100]</span>Roth, A.E. (2002). "The Economist as Engineer: Game Theory, Experimentation, and Computation as Tools for Design Economics." <em>Econometrica</em> 70, 1341–1378. — 市场设计的宣言。</li>
+  <li><span class="refnum">[100]</span>Roth, A.E. (2002). "The Economist as Engineer: Game Theory, Experimentation, and Computation as Tools for Design Economics." <em>Econometrica</em> 70(4), 1341–1378. — 市场设计的宣言。</li>
 </ul>
 
 <div class="pager">

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>05 · 重复博弈与合作 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -92,7 +93,7 @@
 <div class="note tip">
   <span class="note-title">去亲手拖一下滑块</span>
   <a href="labs.html#lab-repeated">实验 7 · 折现因子与合作边界</a> 让你改 T、R、P、S 和 δ，
-  实时看左边和右边谁大。把 T 从 5 调到 3.5，δ* 会掉到 0.125——
+  实时看左边和右边谁大。把 T 从 5 调到 3.5，δ* 会从 0.5 掉到 0.2——
   <strong>降低背叛的诱惑，比提高耐心更有效。</strong>
 </div>
 
@@ -106,17 +107,19 @@
   <tr><td><b>两报还一报<br>Tit-for-Two-Tats</b></td><td>连续两次背叛才报复</td>
       <td>更宽容，能容忍噪声，但容易被持续剥削</td></tr>
   <tr><td><b>赢定输变<br>Win-Stay Lose-Shift</b></td><td>上轮结果好就重复，不好就改</td>
-      <td>在有噪声的环境中自我修复能力最强</td></tr>
-  <tr><td><b>胡萝卜加大棒<br>Carrot and Stick</b></td><td>惩罚一段时间后回到合作，若对方不回到合作则再惩罚</td>
-      <td>惩罚期有限，比冷酷触发更"再精炼"（renegotiation-proof）</td></tr>
+      <td>在有噪声的环境中能从误会中自我修复（Nowak &amp; Sigmund 1993<sup class="cite"><a href="refs.html#r124">[124]</a></sup>），但会被"永远背叛"反复占便宜</td></tr>
+  <tr><td><b>胡萝卜加大棒<br>Carrot and Stick</b></td><td>偏离后先接受一段短而狠的惩罚，被惩罚者配合就回到合作，不配合则重新开始惩罚</td>
+      <td>惩罚期有限、力度可以比"永远回到阶段均衡"更狠；是 Abreu (1986) 最优惩罚的典型形式<sup class="cite"><a href="refs.html#r121">[121]</a></sup></td></tr>
 </table>
 
 <div class="note warn">
   <span class="note-title">冷酷触发的一个隐患：惩罚者自己也在受苦</span>
   一旦进入惩罚阶段，惩罚者每期只拿 1（而不是 3）。
-  <strong>理性的惩罚者其实没有动力执行惩罚</strong>——除非他能承诺。
-  这就是"再谈判精炼（renegotiation proofness）"要解决的问题，
-  也是胡萝卜加大棒策略被提出的原因：让惩罚期有限、且惩罚本身也构成均衡。
+  注意：在囚徒困境里，<em>单个人</em>执行惩罚是可信的——(背叛,背叛) 本身就是阶段博弈的纳什均衡，
+  所以冷酷触发是子博弈精炼的。真正的隐患在<strong>集体层面</strong>：惩罚开始后，
+  双方都宁愿"既往不咎"重新合作，而预期到会被原谅，惩罚的威慑就打了折扣。
+  这就是<strong>再谈判防御（renegotiation-proofness）</strong>要处理的问题<sup class="cite"><a href="refs.html#r118">[118]</a></sup>：
+  要求任何继续博弈中的均衡都不能被另一个均衡帕累托改进。
 </div>
 
 <h2 id="s5">5.5 无名氏定理：均衡太多了</h2>
@@ -124,14 +127,14 @@
 <div class="formula">
   <b>无名氏定理（Folk Theorem）</b><br>
   考虑一个有 Nash 均衡支付向量 e 的阶段博弈。令 V = 可行支付集合的凸包，
-  定义"个体理性"支付集合 V* = { v ∈ V : v<sub>i</sub> &gt; e<sub>i</sub> 对所有 i }。<br>
+  定义"严格优于阶段均衡"的支付集合 V* = { v ∈ V : v<sub>i</sub> &gt; e<sub>i</sub> 对所有 i }。<br>
   则对任意 v ∈ V*，<strong>存在 δ̄ &lt; 1，使得当 δ &gt; δ̄ 时，存在一个 SPNE 实现支付 v</strong>。
 </div>
 <p>白话版：<strong>只要大家足够有耐心，任何"可行且比纳什均衡好"的结果，都能被某个均衡实现。</strong></p>
 <p>两个版本：</p>
 <ul>
   <li><strong>Friedman (1971)</strong><sup class="cite"><a href="refs.html#r52">[52]</a></sup>：用纳什均衡（一次性博弈的均衡）作为惩罚，结论较弱但简洁；</li>
-  <li><strong>Fudenberg &amp; Maskin (1986)</strong><sup class="cite"><a href="refs.html#r53">[53]</a></sup>：用"minimax 支付"作为惩罚下限，把可实现集合扩大到全部个体理性支付，是标准版本。</li>
+  <li><strong>Fudenberg &amp; Maskin (1986)</strong><sup class="cite"><a href="refs.html#r53">[53]</a></sup>：用"minimax 支付"作为惩罚下限，把可实现集合扩大到<strong>全部严格个体理性支付</strong>（高于各自 minimax 值），是标准版本（三人及以上时需要一个"满维"条件）。</li>
 </ul>
 
 <div class="note math">
@@ -143,16 +146,16 @@
   应对办法是引入更多结构（声誉、有限理性、学习），或者转向实验。
 </div>
 
-<p>关于"最严厉可信惩罚"的结构，Abreu (1988) 给出了优雅刻画：
-任何最优惩罚都可以用<strong>简单的两阶段递归结构</strong>实现——
-先执行一个"惩罚路径"，若被惩罚者不配合则重启惩罚<sup class="cite"><a href="refs.html#r55">[55]</a></sup>。
-这被称为<strong>最优惩罚码（optimal penal code）</strong>。</p>
+<p>关于"最严厉可信惩罚"的结构，Abreu (1988) 给出了优雅刻画<sup class="cite"><a href="refs.html#r55">[55]</a></sup>：
+任何子博弈精炼的结果都可以用<strong>简单策略组合</strong>支撑——一条均衡路径，加上<em>每个参与人各一条</em>惩罚路径；
+谁偏离（包括在惩罚进行中偏离），就从头启动针对谁的那条惩罚路径。
+这套结构被称为<strong>最优惩罚码（optimal penal code）</strong>，前面的"胡萝卜加大棒"就是它在对称寡头中的具体形态。</p>
 
 <h2 id="s6">5.6 Axelrod 锦标赛：什么策略真正赢</h2>
 <p>1980 年，政治学家 Robert Axelrod 做了一件著名的事：
 邀请学者提交程序参加<strong>重复囚徒困境的计算机锦标赛</strong>，
 让所有策略相互对局<sup class="cite"><a href="refs.html#r56">[56]</a></sup>。
-结果：<strong>最简单的 Tit-for-Tat 赢了</strong>（只有四行代码）。</p>
+结果：<strong>最简单的 Tit-for-Tat 赢了</strong>——它由 Anatol Rapoport 提交，程序只有四行，而且在第二届锦标赛中再次夺冠。</p>
 
 <h3>TFT 成功的四条经验</h3>
 <ol>
@@ -167,22 +170,25 @@ TFT 会因为"误会的连锁报复"而崩盘，此时 <strong>TF2T</strong> 或
 结果高度依赖初始种群构成——没有永远的赢家。</p>
 
 <div class="note tip">
-  <span class="note-title">Axelrod 后来给出的五条建议</span>
+  <span class="note-title">Axelrod 给参与者的四条建议 + 给制度设计者的一条</span>
   ① 不要嫉妒（别追求比对手得分高，追求自己的绝对分）；
-  ② 不要首先背叛；③ 对合作和背叛都要回报；④ 不要耍小聪明；
-  ⑤ 提高未来的权重（增大 δ、延长互动、增进信息）。
+  ② 不要首先背叛；③ 对合作和背叛都要回报；④ 不要耍小聪明。<br>
+  此外，关于<em>如何促进合作</em>，他首推<strong>扩大"未来的影子"</strong>（增大 δ、延长互动、增加互动频率）。
   <br>去 <a href="labs.html#lab-pd">实验 1</a> 挨个试试这七种策略，你会立刻感受到它们性格的差异。
 </div>
 
 <h2 id="s7">5.7 声誉：一点点疯狂就够</h2>
-<p>回到连锁店悖论。Kreps, Milgrom, Roberts &amp; Wilson (1982) 问了这样一个问题：
+<p>回到连锁店悖论。Kreps &amp; Wilson (1982) 与 Milgrom &amp; Roberts (1982) 问了这样一个问题：
 如果在位者有极小的概率 p 是<strong>"疯子"</strong>——
-即他的支付不是利润最大化，而是<em>天生喜欢打价格战</em>——会怎样？<sup class="cite"><a href="refs.html#r54">[54]</a></sup></p>
+即他的支付不是利润最大化，而是<em>天生喜欢打价格战</em>——会怎样？<sup class="cite"><a href="refs.html#r110">[110]</a></sup><sup class="cite"><a href="refs.html#r111">[111]</a></sup>
+（同一期的 Kreps, Milgrom, Roberts &amp; Wilson (1982) 用同样的思路证明：只要有一点点"对手可能是 TFT 型"的不确定性，
+有限次囚徒困境里双方会一直合作到接近结束<sup class="cite"><a href="refs.html#r54">[54]</a></sup>。）</p>
 <p>结论是戏剧性的：</p>
 <div class="formula">
   只要 p &gt; 0（哪怕 p = 0.001），在足够长的有限重复博弈中，
-  <strong>理性的</strong>在位者也会在前几乎所有期都选择开战，
-  进入者在绝大多数期都不敢进入。<br>
+  除了最后少数几期（期数只取决于 p，与总期数无关），
+  <strong>理性的</strong>在位者一旦遇到进入都会开战，
+  于是进入者在绝大多数期都不敢进入。<br>
   威慑在有限重复中复活了。
 </div>
 <p><strong>机制</strong>：进入者不知道在位者是不是疯子，只能靠观察更新信念。
@@ -199,7 +205,7 @@ TFT 会因为"误会的连锁报复"而崩盘，此时 <strong>TF2T</strong> 或
 <p>后果：</p>
 <ul>
   <li>无法用"看见背叛就立刻惩罚"的简单策略，因为可能误伤；</li>
-  <li>经典解法是 <strong>Green–Porter 式的触发策略</strong>：
+  <li>经典解法是 <strong>Green–Porter 式的触发策略</strong><sup class="cite"><a href="refs.html#r113">[113]</a></sup>：
     当信号差于某个阈值时，进入一段<strong>固定的惩罚期</strong>（所有人一起受苦），
     惩罚期结束后重新开始合作；</li>
   <li>代价是：即使所有人都合作，也会<strong>周期性地崩塌</strong>——
@@ -214,7 +220,7 @@ Mailath &amp; Samuelson 的专著<sup class="cite"><a href="refs.html#r32">[32]<
   合作能否维持，答案完全浓缩在一个不等式里：<br>
   <strong>短期背叛的收益 &lt; 未来损失的贴现值</strong><br>
   要提高合作概率，你有三个杠杆：① 降低背叛的诱惑 T−R（惩罚、法律、合同条款）；
-  ② 加重惩罚 P（让它更疼）；③ 提高 δ（延长关系、增加透明度、建立长期机制）。
+  ② 加重惩罚（压低互相背叛时的 P，让它更疼）；③ 提高 δ（延长关系、增加透明度、建立长期机制）。
   三个杠杆里，第三个最容易被忽视，但往往最有效。
 </div>
 
@@ -232,16 +238,22 @@ Mailath &amp; Samuelson 的专著<sup class="cite"><a href="refs.html#r32">[32]<
 
 <h3>本章引用</h3>
 <ul class="reflist">
-  <li><span class="refnum">[52]</span>Friedman, J.W. (1971). "A Non-cooperative Equilibrium for Supergames." <em>Review of Economic Studies</em> 38, 1–12. — <b>无名氏定理最早版本</b>。</li>
-  <li><span class="refnum">[53]</span>Fudenberg, D. &amp; Maskin, E. (1986). "The Folk Theorem in Repeated Games with Discounting or with Incomplete Information." <em>Econometrica</em> 54, 533–554. — <b>标准版本，用 minimax 惩罚</b>。</li>
-  <li><span class="refnum">[55]</span>Abreu, D. (1988). "On the Theory of Infinitely Repeated Games with Discounting." <em>Econometrica</em> 56, 383–396. — 最优惩罚码的递归刻画。</li>
-  <li><span class="refnum">[54]</span>Kreps, D., Milgrom, P., Roberts, J. &amp; Wilson, R. (1982). "Rational Cooperation in the Finitely Repeated Prisoners' Dilemma." <em>JET</em> 27, 245–252. — <b>声誉效应，博弈论最优雅的结果之一</b>。</li>
-  <li><span class="refnum">[49]</span>Selten, R. (1978). "The Chain Store Paradox." <em>Theory and Decision</em> 9, 127–159.</li>
+  <li><span class="refnum">[52]</span>Friedman, J.W. (1971). "A Non-cooperative Equilibrium for Supergames." <em>Review of Economic Studies</em> 38(1), 1–12. — <b>无名氏定理最早版本</b>。</li>
+  <li><span class="refnum">[53]</span>Fudenberg, D. &amp; Maskin, E. (1986). "The Folk Theorem in Repeated Games with Discounting or with Incomplete Information." <em>Econometrica</em> 54(3), 533–554. — <b>标准版本，用 minimax 惩罚</b>。</li>
+  <li><span class="refnum">[55]</span>Abreu, D. (1988). "On the Theory of Infinitely Repeated Games with Discounting." <em>Econometrica</em> 56(2), 383–396. — 最优惩罚码的递归刻画。</li>
+  <li><span class="refnum">[121]</span>Abreu, D. (1986). "Extremal Equilibria of Oligopolistic Supergames." <em>JET</em> 39(1), 191–225. — 胡萝卜加大棒。</li>
+  <li><span class="refnum">[118]</span>Farrell, J. &amp; Maskin, E. (1989). "Renegotiation in Repeated Games." <em>Games and Economic Behavior</em> 1(4), 327–360.</li>
+  <li><span class="refnum">[54]</span>Kreps, D., Milgrom, P., Roberts, J. &amp; Wilson, R. (1982). "Rational Cooperation in the Finitely Repeated Prisoners' Dilemma." <em>JET</em> 27(2), 245–252. — 有限次囚徒困境中的声誉与合作。</li>
+  <li><span class="refnum">[110]</span>Kreps, D.M. &amp; Wilson, R. (1982). "Reputation and Imperfect Information." <em>JET</em> 27(2), 253–279. — <b>声誉效应，博弈论最优雅的结果之一</b>。</li>
+  <li><span class="refnum">[111]</span>Milgrom, P. &amp; Roberts, J. (1982). "Predation, Reputation, and Entry Deterrence." <em>JET</em> 27(2), 280–312.</li>
+  <li><span class="refnum">[113]</span>Green, E.J. &amp; Porter, R.H. (1984). "Noncooperative Collusion under Imperfect Price Information." <em>Econometrica</em> 52(1), 87–100.</li>
+  <li><span class="refnum">[124]</span>Nowak, M. &amp; Sigmund, K. (1993). "A Strategy of Win-Stay, Lose-Shift That Outperforms Tit-for-Tat in the Prisoner's Dilemma Game." <em>Nature</em> 364, 56–58.</li>
+  <li><span class="refnum">[49]</span>Selten, R. (1978). "The Chain Store Paradox." <em>Theory and Decision</em> 9(2), 127–159.</li>
   <li><span class="refnum">[56]</span>Axelrod, R. (1984). <em>The Evolution of Cooperation</em>. Basic Books. — 锦标赛与 TFT。</li>
-  <li><span class="refnum">[57]</span>Axelrod, R. &amp; Hamilton, W.D. (1981). "The Evolution of Cooperation." <em>Science</em> 211, 1390–1396.</li>
+  <li><span class="refnum">[57]</span>Axelrod, R. &amp; Hamilton, W.D. (1981). "The Evolution of Cooperation." <em>Science</em> 211(4489), 1390–1396.</li>
   <li><span class="refnum">[32]</span>Mailath, G.J. &amp; Samuelson, L. (2006). <em>Repeated Games and Reputations: Long-Run Relationships</em>. Oxford University Press. — <b>该领域的标准专著</b>。</li>
   <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 5 章重复博弈。</li>
-  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 8–9 章。</li>
+  <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 8 章重复博弈，第 9 章重复博弈中的复杂性。</li>
   <li><span class="refnum">[15]</span>Tirole, J. (1988). <em>The Theory of Industrial Organization</em>. MIT Press. — 默契合谋的应用。</li>
 </ul>
 

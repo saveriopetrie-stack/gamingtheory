@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>02 · 标准式博弈与纳什均衡 | 博弈论从入门到顶级</title>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var m=localStorage.getItem("gt-mode")||"auto",e=document.documentElement;e.setAttribute("data-accent",localStorage.getItem("gt-accent")||"blue");if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))e.setAttribute("data-theme","dark")}catch(x){}</script>
 </head>
 <body>
 <main>
@@ -56,11 +57,11 @@
   u<sub>i</sub>(s<sub>i</sub>*, s<sub>−i</sub>) &gt; u<sub>i</sub>(s<sub>i</sub>′, s<sub>−i</sub>)
 </div>
 <p>注意严格不等号。<strong>弱占优</strong>用 ≥ 且至少一处严格 &gt;。
-这个区别很要命：严格占优剔除不掉任何均衡，弱占优剔除的顺序会影响结果（详见 2.7）。</p>
+这个区别很要命：剔除严格劣策略不会删掉任何纳什均衡，而剔除弱劣策略时顺序会影响结果（详见 2.7）。</p>
 
 <div class="note math">
   <span class="note-title">为什么"严格"这么重要</span>
-  严格占优策略如果是唯一的，那<strong>所有理性人都会选它，而且大家都知道大家会选它</strong>——
+  如果存在严格占优策略（它必然唯一），那<strong>所有理性人都会选它，而且大家都知道大家会选它</strong>——
   不需要任何关于对手的信念。这就是为什么它是博弈论里最稳健的预测。
   弱占优做不到这点：因为"等于"的时候你无所谓，别人就猜不透你。
 </div>
@@ -186,8 +187,10 @@
 </div>
 <p>关键洞察：<strong>(猎鹿,猎鹿) 更好，但更危险</strong>——只要对方动摇，你就从 4 掉到 0（损失 4）；
 而选抓兔，对方动摇你也只从 3 掉到 3（损失 0）。所以抓兔叫<strong>风险占优（risk dominant）</strong>，
-猎鹿叫<strong>支付占优（payoff dominant）</strong>。这个区分由 Harsanyi &amp; Selten 的均衡选择理论系统化，
-也是 Schelling 讨论"默契"的核心例子<sup class="cite"><a href="refs.html#r7">[7]</a></sup>。</p>
+猎鹿叫<strong>支付占优（payoff dominant）</strong>。这个区分由 Harsanyi &amp; Selten (1988) 的均衡选择理论系统化<sup class="cite"><a href="refs.html#r108">[108]</a></sup>。</p>
+<p>上面"损失 4 vs 损失 0"只是直觉。正式的<strong>风险占优</strong>判据是比较<em>偏离损失之积</em>：
+在 (猎鹿,猎鹿)，每人单方面改抓兔的损失是 4−3＝1，乘积 1×1＝1；在 (抓兔,抓兔)，每人改猎鹿的损失是 3−0＝3，乘积 3×3＝9。
+乘积更大的 (抓兔,抓兔) 风险占优——等价地说，只要你认为对方猎鹿的概率低于 3/4，抓兔就是你的最佳响应。</p>
 
 <h3>③ 斗鸡博弈（Chicken / Hawk-Dove）— 谁先怂</h3>
 <p>两辆车对撞，谁先转向谁是胆小鬼；都不转则同归于尽。</p>
@@ -238,14 +241,16 @@
 </div>
 
 <h3>可理性化（Rationalizability）</h3>
-<p>比 IESDS 更彻底的概念：一个策略是<strong>可理性化的</strong>，
+<p>与 IESDS 密切相关的概念：一个策略是<strong>可理性化的</strong>，
 如果存在某个关于对手的信念（概率分布），使得它是最佳响应——
 并且这个信念本身只给对手的可理性化策略赋正概率，如此递归。</p>
 <p>这是 Bernheim (1984)<sup class="cite"><a href="refs.html#r44">[44]</a></sup> 与
 Pearce (1984)<sup class="cite"><a href="refs.html#r45">[45]</a></sup> 各自独立提出的，
-是"共同知识 + 理性"单独能推出的最强预测。</p>
+是"共同知识 + 理性"单独能推出的最强预测。
+<strong>两人博弈中</strong>，可理性化策略恰好等于 IESDS 的幸存者（剔除时允许被混合策略严格占优）；
+三人及以上时，由于原始定义要求对不同对手的信念相互独立，可理性化集合可能更小。</p>
 <p><strong>包含关系</strong>：IESDS 幸存策略 ⊇ 可理性化策略 ⊇ 纳什均衡策略。
-也就是说，纳什均衡是最强的要求，可理性化最弱。</p>
+也就是说，<strong>纳什均衡是最强的要求，IESDS 最弱</strong>（剩下的策略最多），可理性化介于两者之间。</p>
 
 <h2 id="s8">2.8 均衡的困境：效率、多重性与聚点</h2>
 <h3>困境一：均衡不等于好结果</h3>
@@ -294,14 +299,15 @@ Pearce (1984)<sup class="cite"><a href="refs.html#r45">[45]</a></sup> 各自独�
 <h3>本章引用</h3>
 <ul class="reflist">
   <li><span class="refnum">[2]</span>Nash, J. (1950). "Equilibrium Points in N-Person Games." <em>PNAS</em> 36(1), 48–49.</li>
-  <li><span class="refnum">[3]</span>Nash, J. (1951). "Non-Cooperative Games." <em>Annals of Mathematics</em> 54(2), 286–295. — 存在性定理（Kakutani 不动点）。</li>
+  <li><span class="refnum">[3]</span>Nash, J. (1951). "Non-Cooperative Games." <em>Annals of Mathematics</em> 54(2), 286–295. — 存在性定理（Brouwer 不动点证明；1950 年 PNAS 版用的是 Kakutani 不动点）。</li>
   <li><span class="refnum">[11]</span>Osborne, M.J. &amp; Rubinstein, A. (1994). <em>A Course in Game Theory</em>. MIT Press. — 第 2 章策略式博弈，最简洁的标准参考。</li>
-  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 1 章 IESDS 与可理性化。</li>
-  <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press. — 第 2 章占优与均衡。</li>
+  <li><span class="refnum">[12]</span>Fudenberg, D. &amp; Tirole, J. (1991). <em>Game Theory</em>. MIT Press. — 第 1 章策略式与纳什均衡，第 2 章 IESDS 与可理性化。</li>
+  <li><span class="refnum">[13]</span>Myerson, R.B. (1991). <em>Game Theory: Analysis of Conflict</em>. Harvard University Press. — 第 3 章占优、可理性化与均衡。</li>
   <li><span class="refnum">[17]</span>Gibbons, R. (1992). <em>Game Theory for Applied Economists</em>. Princeton University Press. — 第 1 章，应用导向的最短路径。</li>
-  <li><span class="refnum">[19]</span>Dixit, A., Skeath, S. &amp; Reiley, D. (2020). <em>Games of Strategy</em> (5th ed.). W.W. Norton.（作者普林斯顿大学）</li>
-  <li><span class="refnum">[44]</span>Bernheim, B.D. (1984). "Rationalizable Strategic Behavior." <em>Econometrica</em> 52, 1007–1028.</li>
-  <li><span class="refnum">[45]</span>Pearce, D.G. (1984). "Rationalizable Strategic Behavior and the Problem of Perfection." <em>Econometrica</em> 52, 1029–1050.</li>
+  <li><span class="refnum">[19]</span>Dixit, A., Skeath, S. &amp; Reiley, D. (2015). <em>Games of Strategy</em> (4th ed.). W.W. Norton.（第一作者普林斯顿大学）</li>
+  <li><span class="refnum">[108]</span>Harsanyi, J.C. &amp; Selten, R. (1988). <em>A General Theory of Equilibrium Selection in Games</em>. MIT Press. — 风险占优与支付占优。</li>
+  <li><span class="refnum">[44]</span>Bernheim, B.D. (1984). "Rationalizable Strategic Behavior." <em>Econometrica</em> 52(4), 1007–1028.</li>
+  <li><span class="refnum">[45]</span>Pearce, D.G. (1984). "Rationalizable Strategic Behavior and the Problem of Perfection." <em>Econometrica</em> 52(4), 1029–1050.</li>
   <li><span class="refnum">[7]</span>Schelling, T.C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press. — 聚点、承诺。</li>
   <li><span class="refnum">[14]</span>Mas-Colell, A., Whinston, M.D. &amp; Green, J.R. (1995). <em>Microeconomic Theory</em>. Oxford University Press. — 第 8 章博弈论基础。</li>
 </ul>

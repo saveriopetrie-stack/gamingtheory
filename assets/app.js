@@ -344,6 +344,8 @@ function drawLines(canvas, series, opts = {}) {
       }
     });
     g.restore();
+    // 调用方的叠加层（如理论均衡虚线）——每帧都画，避免被描线动画清掉
+    if (opts.after) opts.after(g, { X, Y, W, H, pad });
     // 图例
     g.font = "11.5px -apple-system, sans-serif";
     let lx = pad.l + 2;
